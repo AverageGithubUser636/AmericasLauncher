@@ -97,7 +97,7 @@ public partial class MainWindow
         }
     }
 
-    private void ViceNetGitHub_Click(object sender, RoutedEventArgs e) => OpenUrl(ViceNetPage);
+    private void ViceNetGitHub_Click(object sender, RoutedEventArgs e) => ExternalLink.Open(ViceNetPage);
 
     private List<ViseTarget>? ViceNetAskRunners()
     {
