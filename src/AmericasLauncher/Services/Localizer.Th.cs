@@ -2687,5 +2687,24 @@ Updated: ||| อัปเดตแล้ว:
 Could not check or update: ||| ตรวจสอบหรืออัปเดตไม่สำเร็จ:
 All installed mods are up to date. ||| ม็อดที่ติดตั้งทั้งหมดเป็นเวอร์ชันล่าสุด
 Music in the game's radio ||| เพลงในวิทยุของเกม
+AI NPCs (VISE plugin) ||| NPC AI (ปลั๊กอิน VISE)
+AI NPCs for GTA VI story mode ||| NPC AI สำหรับโหมดเนื้อเรื่อง GTA VI
+ViceNET is a VISE plugin. Vise Mod must be installed in the runner first. ||| ViceNET เป็นปลั๊กอิน VISE ต้องติดตั้ง Vise Mod ก่อน
+NPC styles in shops ||| สไตล์ NPC ในร้านค้า
+NPC styles and clothes in shops ||| สไตล์และเสื้อผ้า NPC ในร้านค้า
+ExtendedShops is a VISE plugin (0.9.8+). Vise Mod must be installed in the runner first. ||| ExtendedShops เป็นปลั๊กอิน VISE (0.9.8+) ต้องติดตั้ง Vise Mod ก่อน
+TRAP phone app ||| แอปโทรศัพท์ TRAP
+TRAP phone app & street career ||| แอป TRAP และอาชีพข้างถนน
+VICEHUSTLING is a VISE plugin. Vise Mod must be installed in the runner first. ||| VICEHUSTLING เป็นปลั๊กอิน VISE ต้องติดตั้ง Vise Mod ก่อน
+More phone app slots ||| ช่องแอปโทรศัพท์เพิ่มมากขึ้น
+64 custom phone app slots ||| ช่องแอปโทรศัพท์ที่กำหนดเอง 64 ช่อง
+VISE More Tiles is a VISE plugin. Vise Mod must be installed in the runner first. ||| VISE More Tiles เป็นปลั๊กอิน VISE ต้องติดตั้ง Vise Mod ก่อน
+Emote wheel (VISE plugin) ||| วงล้ออิโมต (ปลั๊กอิน VISE)
+157 emotes, wheel & party mode ||| 157 อิโมต วงล้อ และโหมดปาร์ตี้
+VI Emotes is a VISE plugin. The latest Vise Mod must be installed in the runner first. ||| VI Emotes เป็นปลั๊กอิน VISE ต้องติดตั้ง Vise Mod เวอร์ชันล่าสุดก่อน
+Classic (3.x) | Native ||| คลาสสิก (3.x) | เนทีฟ
+Suspect is not installed. Click Install first. ||| ยังไม่ได้ติดตั้ง Suspect คลิก Install ก่อน
+Use Suspect Classic (3.x) ||| ใช้ Suspect Classic (3.x)
+Use Suspect Native ||| ใช้ Suspect Native
 """;
 }

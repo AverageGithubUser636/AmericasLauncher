@@ -2772,5 +2772,24 @@ Updated: ||| تم التحديث:
 Could not check or update: ||| تعذّر التحقق أو التحديث:
 All installed mods are up to date. ||| كل التعديلات المثبتة محدّثة.
 Music in the game's radio ||| موسيقى في راديو اللعبة
+AI NPCs (VISE plugin) ||| شخصيات ذكاء اصطناعي (إضافة VISE)
+AI NPCs for GTA VI story mode ||| شخصيات ذكاء اصطناعي لطور القصة في GTA VI
+ViceNET is a VISE plugin. Vise Mod must be installed in the runner first. ||| ViceNET هي إضافة VISE. يجب تثبيت Vise Mod أولاً في المشغّل.
+NPC styles in shops ||| أنماط الشخصيات في المتاجر
+NPC styles and clothes in shops ||| أنماط وملابس الشخصيات في المتاجر
+ExtendedShops is a VISE plugin (0.9.8+). Vise Mod must be installed in the runner first. ||| ExtendedShops هي إضافة VISE (0.9.8+). يجب تثبيت Vise Mod أولاً.
+TRAP phone app ||| تطبيق هاتف TRAP
+TRAP phone app & street career ||| تطبيق TRAP ومسيرة الشارع
+VICEHUSTLING is a VISE plugin. Vise Mod must be installed in the runner first. ||| VICEHUSTLING هي إضافة VISE. يجب تثبيت Vise Mod أولاً.
+More phone app slots ||| المزيد من خانات التطبيقات
+64 custom phone app slots ||| 64 خانة تطبيقات مخصصة
+VISE More Tiles is a VISE plugin. Vise Mod must be installed in the runner first. ||| VISE More Tiles هي إضافة VISE. يجب تثبيت Vise Mod أولاً.
+Emote wheel (VISE plugin) ||| عجلة الرقصات (إضافة VISE)
+157 emotes, wheel & party mode ||| 157 حركة، عجلة وطور الحفلة
+VI Emotes is a VISE plugin. The latest Vise Mod must be installed in the runner first. ||| VI Emotes هي إضافة VISE. يجب تثبيت أحدث نسخة من Vise Mod أولاً.
+Classic (3.x) | Native ||| كلاسيكي (3.x) | أصلي
+Suspect is not installed. Click Install first. ||| Suspect غير مثبت. انقر على تثبيت أولاً.
+Use Suspect Classic (3.x) ||| استخدام Suspect Classic (3.x)
+Use Suspect Native ||| استخدام Suspect Native
 """;
 }

@@ -2686,5 +2686,24 @@ Updated: ||| 已更新：
 Could not check or update: ||| 無法檢查或更新：
 All installed mods are up to date. ||| 所有已安裝的模組都是最新版本。
 Music in the game's radio ||| 遊戲電台中的音樂
+AI NPCs (VISE plugin) ||| AI NPC（VISE 外掛）
+AI NPCs for GTA VI story mode ||| GTA VI 故事模式 AI NPC
+ViceNET is a VISE plugin. Vise Mod must be installed in the runner first. ||| ViceNET 是 VISE 外掛，必須先安裝 Vise Mod。
+NPC styles in shops ||| 商店中的 NPC 造型
+NPC styles and clothes in shops ||| 商店中的 NPC 造型與服裝
+ExtendedShops is a VISE plugin (0.9.8+). Vise Mod must be installed in the runner first. ||| ExtendedShops 是 VISE 外掛（0.9.8+），必須先安裝 Vise Mod。
+TRAP phone app ||| TRAP 手機應用程式
+TRAP phone app & street career ||| TRAP 手機應用程式與街頭生涯
+VICEHUSTLING is a VISE plugin. Vise Mod must be installed in the runner first. ||| VICEHUSTLING 是 VISE 外掛，必須先安裝 Vise Mod。
+More phone app slots ||| 更多手機應用程式欄位
+64 custom phone app slots ||| 64 個自訂手機應用程式欄位
+VISE More Tiles is a VISE plugin. Vise Mod must be installed in the runner first. ||| VISE More Tiles 是 VISE 外掛，必須先安裝 Vise Mod。
+Emote wheel (VISE plugin) ||| 表情輪盤（VISE 外掛）
+157 emotes, wheel & party mode ||| 157 個表情、輪盤與派對模式
+VI Emotes is a VISE plugin. The latest Vise Mod must be installed in the runner first. ||| VI Emotes 是 VISE 外掛，必須先安裝最新版 Vise Mod。
+Classic (3.x) | Native ||| 經典版 (3.x) | 原生版
+Suspect is not installed. Click Install first. ||| 尚未安裝 Suspect，請先點擊安裝。
+Use Suspect Classic (3.x) ||| 使用 Suspect Classic (3.x)
+Use Suspect Native ||| 使用 Suspect Native
 """;
 }

@@ -2773,5 +2773,24 @@ Updated: ||| Оновлено:
 Could not check or update: ||| Не вдалося перевірити або оновити:
 All installed mods are up to date. ||| Усі встановлені моди оновлені.
 Music in the game's radio ||| Музика в ігровому радіо
+AI NPCs (VISE plugin) ||| ШІ NPC (плагін VISE)
+AI NPCs for GTA VI story mode ||| ШІ NPC для сюжетного режиму GTA VI
+ViceNET is a VISE plugin. Vise Mod must be installed in the runner first. ||| ViceNET — це плагін VISE. Спочатку встановіть Vise Mod.
+NPC styles in shops ||| Стилі NPC у магазинах
+NPC styles and clothes in shops ||| Стилі та одяг NPC у магазинах
+ExtendedShops is a VISE plugin (0.9.8+). Vise Mod must be installed in the runner first. ||| ExtendedShops — це плагін VISE (0.9.8+). Спочатку встановіть Vise Mod.
+TRAP phone app ||| Застосунок TRAP
+TRAP phone app & street career ||| Застосунок TRAP і вулична кар'єра
+VICEHUSTLING is a VISE plugin. Vise Mod must be installed in the runner first. ||| VICEHUSTLING — це плагін VISE. Спочатку встановіть Vise Mod.
+More phone app slots ||| Більше слотів застосунків
+64 custom phone app slots ||| 64 власні слоти застосунків
+VISE More Tiles is a VISE plugin. Vise Mod must be installed in the runner first. ||| VISE More Tiles — це плагін VISE. Спочатку встановіть Vise Mod.
+Emote wheel (VISE plugin) ||| Колесо емоцій (плагін VISE)
+157 emotes, wheel & party mode ||| 157 емоцій, колесо та режим вечірки
+VI Emotes is a VISE plugin. The latest Vise Mod must be installed in the runner first. ||| VI Emotes — це плагін VISE. Спочатку встановіть найновіший Vise Mod.
+Classic (3.x) | Native ||| Класичний (3.x) | Нативний
+Suspect is not installed. Click Install first. ||| Suspect не встановлено. Спочатку натисніть «Встановити».
+Use Suspect Classic (3.x) ||| Використовувати Suspect Classic (3.x)
+Use Suspect Native ||| Використовувати Suspect Native
 """;
 }

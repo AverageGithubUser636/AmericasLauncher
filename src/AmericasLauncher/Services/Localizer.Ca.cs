@@ -2686,5 +2686,24 @@ Updated: ||| Actualitzats:
 Could not check or update: ||| No s'ha pogut comprovar o actualitzar:
 All installed mods are up to date. ||| Tots els mods instal·lats estan al dia.
 Music in the game's radio ||| Música a la ràdio del joc
+AI NPCs (VISE plugin) ||| NPC amb IA (connector VISE)
+AI NPCs for GTA VI story mode ||| NPC amb IA per al mode història de GTA VI
+ViceNET is a VISE plugin. Vise Mod must be installed in the runner first. ||| ViceNET és un connector VISE. Primer s'ha d'instal·lar Vise Mod.
+NPC styles in shops ||| Estils d'NPC a les botigues
+NPC styles and clothes in shops ||| Estils i roba d'NPC a les botigues
+ExtendedShops is a VISE plugin (0.9.8+). Vise Mod must be installed in the runner first. ||| ExtendedShops és un connector VISE (0.9.8+). Primer s'ha d'instal·lar Vise Mod.
+TRAP phone app ||| App de telèfon TRAP
+TRAP phone app & street career ||| App TRAP i carrera de carrer
+VICEHUSTLING is a VISE plugin. Vise Mod must be installed in the runner first. ||| VICEHUSTLING és un connector VISE. Primer s'ha d'instal·lar Vise Mod.
+More phone app slots ||| Més espais per a apps
+64 custom phone app slots ||| 64 espais personalitzats per a apps
+VISE More Tiles is a VISE plugin. Vise Mod must be installed in the runner first. ||| VISE More Tiles és un connector VISE. Primer s'ha d'instal·lar Vise Mod.
+Emote wheel (VISE plugin) ||| Roda d'emotes (connector VISE)
+157 emotes, wheel & party mode ||| 157 emotes, roda i mode festa
+VI Emotes is a VISE plugin. The latest Vise Mod must be installed in the runner first. ||| VI Emotes és un connector VISE. Primer s'ha d'instal·lar l'última versió de Vise Mod.
+Classic (3.x) | Native ||| Clàssic (3.x) | Natiu
+Suspect is not installed. Click Install first. ||| Suspect no està instal·lat. Fes clic a Instal·lar primer.
+Use Suspect Classic (3.x) ||| Usa Suspect Classic (3.x)
+Use Suspect Native ||| Usa Suspect Native
 """;
 }

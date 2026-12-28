@@ -2685,5 +2685,24 @@ Updated: ||| Actualizate:
 Could not check or update: ||| Nu s-a putut verifica sau actualiza:
 All installed mods are up to date. ||| Toate modurile instalate sunt la zi.
 Music in the game's radio ||| Muzică în radioul jocului
+AI NPCs (VISE plugin) ||| NPC-uri cu AI (plugin VISE)
+AI NPCs for GTA VI story mode ||| NPC-uri cu AI pentru modul poveste din GTA VI
+ViceNET is a VISE plugin. Vise Mod must be installed in the runner first. ||| ViceNET este un plugin VISE. Vise Mod trebuie instalat mai întâi.
+NPC styles in shops ||| Stiluri NPC în magazine
+NPC styles and clothes in shops ||| Stiluri și haine NPC în magazine
+ExtendedShops is a VISE plugin (0.9.8+). Vise Mod must be installed in the runner first. ||| ExtendedShops este un plugin VISE (0.9.8+). Vise Mod trebuie instalat mai întâi.
+TRAP phone app ||| Aplicație de telefon TRAP
+TRAP phone app & street career ||| Aplicația TRAP și carieră de stradă
+VICEHUSTLING is a VISE plugin. Vise Mod must be installed in the runner first. ||| VICEHUSTLING este un plugin VISE. Vise Mod trebuie instalat mai întâi.
+More phone app slots ||| Mai multe sloturi pentru aplicații
+64 custom phone app slots ||| 64 sloturi personalizate pentru aplicații
+VISE More Tiles is a VISE plugin. Vise Mod must be installed in the runner first. ||| VISE More Tiles este un plugin VISE. Vise Mod trebuie instalat mai întâi.
+Emote wheel (VISE plugin) ||| Roată de emote-uri (plugin VISE)
+157 emotes, wheel & party mode ||| 157 emote-uri, roată și mod petrecere
+VI Emotes is a VISE plugin. The latest Vise Mod must be installed in the runner first. ||| VI Emotes este un plugin VISE. Ultima versiune Vise Mod trebuie instalată mai întâi.
+Classic (3.x) | Native ||| Clasic (3.x) | Nativ
+Suspect is not installed. Click Install first. ||| Suspect nu este instalat. Apasă mai întâi Instalare.
+Use Suspect Classic (3.x) ||| Folosește Suspect Classic (3.x)
+Use Suspect Native ||| Folosește Suspect Native
 """;
 }

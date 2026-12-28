@@ -2686,5 +2686,24 @@ Updated: ||| Bijgewerkt:
 Could not check or update: ||| Controleren of bijwerken mislukt:
 All installed mods are up to date. ||| Alle geïnstalleerde mods zijn bijgewerkt.
 Music in the game's radio ||| Muziek op de radio in het spel
+AI NPCs (VISE plugin) ||| AI-NPC's (VISE-plug-in)
+AI NPCs for GTA VI story mode ||| AI-NPC's voor de verhaalmodus van GTA VI
+ViceNET is a VISE plugin. Vise Mod must be installed in the runner first. ||| ViceNET is een VISE-plug-in. Vise Mod moet eerst worden geïnstalleerd.
+NPC styles in shops ||| NPC-stijlen in winkels
+NPC styles and clothes in shops ||| NPC-stijlen en kleding in winkels
+ExtendedShops is a VISE plugin (0.9.8+). Vise Mod must be installed in the runner first. ||| ExtendedShops is een VISE-plug-in (0.9.8+). Vise Mod moet eerst worden geïnstalleerd.
+TRAP phone app ||| TRAP-telefoonapp
+TRAP phone app & street career ||| TRAP-app en straatcarrière
+VICEHUSTLING is a VISE plugin. Vise Mod must be installed in the runner first. ||| VICEHUSTLING is een VISE-plug-in. Vise Mod moet eerst worden geïnstalleerd.
+More phone app slots ||| Meer app-plekken op de telefoon
+64 custom phone app slots ||| 64 aangepaste app-plekken
+VISE More Tiles is a VISE plugin. Vise Mod must be installed in the runner first. ||| VISE More Tiles is een VISE-plug-in. Vise Mod moet eerst worden geïnstalleerd.
+Emote wheel (VISE plugin) ||| Emote-wiel (VISE-plug-in)
+157 emotes, wheel & party mode ||| 157 emotes, wiel en feestmodus
+VI Emotes is a VISE plugin. The latest Vise Mod must be installed in the runner first. ||| VI Emotes is een VISE-plug-in. De nieuwste Vise Mod moet eerst worden geïnstalleerd.
+Classic (3.x) | Native ||| Klassiek (3.x) | Natief
+Suspect is not installed. Click Install first. ||| Suspect is niet geïnstalleerd. Klik eerst op Installeren.
+Use Suspect Classic (3.x) ||| Suspect Classic (3.x) gebruiken
+Use Suspect Native ||| Suspect Native gebruiken
 """;
 }

@@ -2779,5 +2779,24 @@ Updated: ||| به‌روز شد:
 Could not check or update: ||| بررسی یا به‌روزرسانی ناموفق بود:
 All installed mods are up to date. ||| همه مادهای نصب‌شده به‌روز هستند.
 Music in the game's radio ||| موسیقی در رادیوی بازی
+AI NPCs (VISE plugin) ||| NPCهای هوش مصنوعی (افزونه VISE)
+AI NPCs for GTA VI story mode ||| NPCهای هوش مصنوعی برای بخش داستانی GTA VI
+ViceNET is a VISE plugin. Vise Mod must be installed in the runner first. ||| ViceNET یک افزونه VISE است. ابتدا باید Vise Mod نصب شود.
+NPC styles in shops ||| استایل‌های NPC در فروشگاه‌ها
+NPC styles and clothes in shops ||| استایل‌ها و لباس‌های NPC در فروشگاه‌ها
+ExtendedShops is a VISE plugin (0.9.8+). Vise Mod must be installed in the runner first. ||| ExtendedShops یک افزونه VISE (0.9.8+) است. ابتدا باید Vise Mod نصب شود.
+TRAP phone app ||| برنامه تلفن TRAP
+TRAP phone app & street career ||| برنامه TRAP و مسیر خیابانی
+VICEHUSTLING is a VISE plugin. Vise Mod must be installed in the runner first. ||| VICEHUSTLING یک افزونه VISE است. ابتدا باید Vise Mod نصب شود.
+More phone app slots ||| فضای بیشتر برای برنامه‌های گوشی
+64 custom phone app slots ||| 64 جایگاه سفارشی برنامه گوشی
+VISE More Tiles is a VISE plugin. Vise Mod must be installed in the runner first. ||| VISE More Tiles یک افزونه VISE است. ابتدا باید Vise Mod نصب شود.
+Emote wheel (VISE plugin) ||| چرخ ایموت (افزونه VISE)
+157 emotes, wheel & party mode ||| 157 ایموت، چرخ و حالت مهمانی
+VI Emotes is a VISE plugin. The latest Vise Mod must be installed in the runner first. ||| VI Emotes یک افزونه VISE است. ابتدا باید آخرین نسخه Vise Mod نصب شود.
+Classic (3.x) | Native ||| کلاسیک (3.x) | نیتیو
+Suspect is not installed. Click Install first. ||| Suspect نصب نیست. ابتدا روی Install کلیک کنید.
+Use Suspect Classic (3.x) ||| استفاده از Suspect Classic (3.x)
+Use Suspect Native ||| استفاده از Suspect Native
 """;
 }
