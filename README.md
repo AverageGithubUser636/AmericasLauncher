@@ -31,6 +31,9 @@
   Americas Launcher sets up, updates, builds and launches the runners for the game on your own PC, with live port progress tracking built in.
 </p>
 
+> [!CAUTION]
+> **Beware of a fake download site.** Download the Windows launcher only from the [Releases page of this repository](https://github.com/isaac-btw/AmericasLauncher/releases). The lookalike site `americaslauncher[.]org` is **not ours**: it was reported to serve a modified build that steals data. Used it? See [how to tell a fake build and what to do](docs/known-issues.md#fake-download-site).
+
 > [!IMPORTANT]
 > This project is intended **only for games you legally own**, unpacked on your own PC. Americas Launcher does **not** include, download, or distribute games, keys, or console SDK files.
 
