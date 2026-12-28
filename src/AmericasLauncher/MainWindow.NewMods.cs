@@ -111,6 +111,9 @@ public partial class MainWindow
         RefreshFolderModPanel(_config.SnowInstalled, _snowBusy, _snowLatestTag,
             SnowInstallButton, SnowCheckButton, SnowDeleteButton, SnowRunnersText, SnowStatusText);
 
+        RefreshFolderModPanel(_config.InfernoInstalled, _infernoBusy, _infernoLatestTag,
+            InfernoInstallButton, InfernoCheckButton, InfernoDeleteButton, InfernoRunnersText, InfernoStatusText);
+
         var installed = File.Exists(SawgrassExe);
         SawgrassInstallButton.IsEnabled = SawgrassCheckButton.IsEnabled = !_sawgrassBusy;
         SawgrassLaunchButton.IsEnabled = SawgrassDeleteButton.IsEnabled = !_sawgrassBusy && installed;
