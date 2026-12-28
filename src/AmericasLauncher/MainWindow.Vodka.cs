@@ -761,6 +761,11 @@ public partial class MainWindow
     private static string? VodkaProfileExe(RunnerProfile profile)
     {
         if (!profile.Supports(RunnerCapability.NvidiaProfile) || profile.IsCustom) return null;
+        if (profile.Definition.Id == RunnerIds.Suspect)
+        {
+            var suspectExe = SuspectPackage.ExePathFor(SuspectIsNative);
+            return suspectExe != null && File.Exists(suspectExe) ? suspectExe : null;
+        }
         // Vodka's vodka.exe and Project-Kovak's kovak.exe both take "nvprofile" (Kovak's own setup check runs it too).
         var exe = RunnerService.ExePath(profile);
         if (!File.Exists(exe) || !Path.IsPathFullyQualified(exe)) return null;

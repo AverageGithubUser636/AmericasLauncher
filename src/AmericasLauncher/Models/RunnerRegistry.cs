@@ -66,7 +66,7 @@ internal sealed class RunnerRegistry
             existingInstallation: new(Folder, "darner.exe", AllowEmptyFolder: true)),
         new(RunnerIds.Suspect, RunnerPage.LaunchGame, [DedicatedRelease],
             launcherOptions: new(CanCloseOnStart: true, CanCloseOnExit: true),
-            capabilities: DirectRuntime),
+            capabilities: DirectRuntime | NvidiaProfile),
 
         new(RunnerIds.Sandbar, RunnerPage.OtherRunners, [GitSource],
             launcherOptions: new(CanCloseOnStart: true, CanCloseOnExit: true),
