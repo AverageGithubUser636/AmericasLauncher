@@ -1090,6 +1090,23 @@ public partial class MainWindow
 
     private async Task<bool> RunVodkaRuntimeDownloadAsync(RunnerProfile profile, string[] keys, Action<string> log, string? destination)
     {
+        if (profile.Id == RunnerIds.Suspect)
+        {
+            var suspectDir = destination ?? (SuspectPackage.IsInstalled(SuspectIsNative) ? SuspectPackage.DirFor(SuspectIsNative) : null);
+            if (suspectDir == null)
+            {
+                log("[!!] Suspect is not installed. Click Install first.");
+                return false;
+            }
+            var vodka = _runnerRegistry.FindProfile(RunnerIds.Vodka);
+            if (vodka == null || !File.Exists(Path.Combine(RuntimeScriptRoot(vodka), "scripts", "get-runtimes.ps1")))
+            {
+                log("[!!] Suspect runtime downloads require Vodka's scripts/get-runtimes.ps1. Download Vodka first.");
+                return false;
+            }
+            return await RunVodkaRuntimeDownloadAsync(vodka, keys, log, suspectDir);
+        }
+
         if (IsBogdy(profile))
         {
             // AMD and Intel files: the package's own script. NVIDIA files (DLSS, Streamline, MFG): the same downloads Vodka
