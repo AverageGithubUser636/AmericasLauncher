@@ -332,10 +332,14 @@ public partial class MainWindow
                 SetSuspectPrompt(plain);
                 Dispatcher.BeginInvoke(() => RunnerConsole.FocusInputFor(RunnerIds.Suspect));
             }
+            var launchEnv = _launchStore.Get(RunnerIds.Suspect)?.Env is { Count: > 0 } saved
+                ? saved.ToDictionary(kv => kv.Key, kv => (string?)kv.Value, StringComparer.OrdinalIgnoreCase)
+                : null;
             var code = await ProcessRunner.RunInteractiveAsync(
                 exe, args, Path.GetDirectoryName(exe), Line,
                 send => { _suspectSend = send; },
                 cts.Token,
+                environment: launchEnv,
                 partial: Partial);
             SuspectLog($"{Path.GetFileName(exe)} exited with code {code}.");
             ShowRunProblem(diagnosis.Finish(code), SuspectLog);

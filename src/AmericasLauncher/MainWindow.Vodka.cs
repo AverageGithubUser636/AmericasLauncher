@@ -827,7 +827,15 @@ public partial class MainWindow
     {
         var options = _launchStore.Get(profile.Id);
         var env = new Dictionary<string, string>(options?.Env ?? new(), StringComparer.OrdinalIgnoreCase);
-        env[EnvPrefix(profile) + "OWNED"] = VodkaOwnedIds;
+        if (profile.Id == RunnerIds.Suspect)
+        {
+            env["SUSPECT_OWNED"] = VodkaOwnedIds;
+            env["SUSPECT_NATIVE_OWNED"] = VodkaOwnedIds;
+        }
+        else
+        {
+            env[EnvPrefix(profile) + "OWNED"] = VodkaOwnedIds;
+        }
         _launchStore.Set(profile.Id, new RunnerLaunchOptions { Env = env, ExtraArgs = options?.ExtraArgs ?? "" });
         if (_launchStore.Save() is { } saveError)
         {
