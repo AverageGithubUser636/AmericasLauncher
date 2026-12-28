@@ -795,7 +795,7 @@ public partial class MainWindow
         // Where to: every place that has a saves folder (or a data folder we can create data\7952987A\saves in).
         var targets = SaveBackupSources()
             .Select(s => s.Saves != null && Directory.Exists(s.Saves) ? s
-                : Directory.Exists(s.Location) ? s with { Saves = Path.Combine(s.Location, "7952987A", "saves") }
+                : Directory.Exists(s.Hint) ? s with { Saves = Path.Combine(s.Hint, "7952987A", "saves") }
                 : null)
             .OfType<BackupSource>()
             .ToList();
