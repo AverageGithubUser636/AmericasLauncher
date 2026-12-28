@@ -11,33 +11,49 @@ using AmericasLauncher.Services;
 namespace AmericasLauncher;
 
 /// <summary>
-/// Real Brands VI (ZBGC, a VISE mod). The release zip is unpacked into the launcher's data folder and its own
+/// ZBGC's VISE mods (Real Brands VI, Real iPhone). The release zip is unpacked into the launcher's data folder and its own
 /// Install.ps1 runs in text mode, which does what the window's Install, Update and Uninstall buttons do:
 /// -RunnerDir names the folder with vise_core.dll, so nothing has to be picked by hand, and -Uninstall removes.
 /// </summary>
 public partial class MainWindow
 {
+    /// <summary>A mod with ZBGC's installer. Id is its name in real-florida-setup.json.</summary>
+    private sealed record ZbgcPack(string Caption, string Id, string Page, string Api, string ZipPrefix, string Folder, string Script)
+    {
+        public string Root => Path.Combine(
+            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "AmericasLauncher", Folder);
+    }
+
     private const string BrandsCaption = "Real Brands VI";
-    private const string BrandsPage = "https://github.com/ZBGC/Real-Brands-VI";
-    private const string BrandsLatestApi = "https://api.github.com/repos/ZBGC/Real-Brands-VI/releases/latest";
+    private const string IPhoneCaption = "iPhone / iOS Phone";
+
+    private static readonly ZbgcPack BrandsPack = new(BrandsCaption, "Real Brands VI", "https://github.com/ZBGC/Real-Brands-VI",
+        "https://api.github.com/repos/ZBGC/Real-Brands-VI/releases/latest", "Real-Brands-VI-", "real-brands-vi", "real_brands_vi.luau");
+    private static readonly ZbgcPack IPhonePack = new(IPhoneCaption, "Real iPhone", "https://github.com/ZBGC/Real-iPhone",
+        "https://api.github.com/repos/ZBGC/Real-iPhone/releases/latest", "Real-iPhone-", "real-iphone", "");
 
     private string? _brandsLatestTag;
-    private bool _brandsBusy;
+    private string? _iphoneLatestTag;
+    // Both installers write the same record file in a runner folder, so only one runs at a time.
+    private bool _zbgcBusy;
 
-    private static string BrandsRoot => Path.Combine(
-        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "AmericasLauncher", "real-brands-vi");
+    private Task<(string Tag, string Url)> ZbgcLatestAsync(ZbgcPack p) => ReadAssetReleaseAsync(p.Api,
+        n => n.StartsWith(p.ZipPrefix, StringComparison.OrdinalIgnoreCase) && n.EndsWith(".zip", StringComparison.OrdinalIgnoreCase),
+        p.Caption + " zip");
 
-    private Task<(string Tag, string Url)> BrandsLatestAsync() => ReadAssetReleaseAsync(BrandsLatestApi,
-        n => n.StartsWith("Real-Brands-VI-", StringComparison.OrdinalIgnoreCase) && n.EndsWith(".zip", StringComparison.OrdinalIgnoreCase),
-        "Real Brands VI zip");
+    private void ZbgcBusy(bool busy)
+    {
+        _zbgcBusy = busy;
+        RefreshZbgcPanels();
+    }
 
     /// <summary>The version the mod's installer recorded in a runner folder; null when it recorded none.</summary>
-    private static string? BrandsVersion(string dir)
+    private static string? ZbgcVersion(ZbgcPack p, string dir)
     {
         try
         {
             using var doc = JsonDocument.Parse(File.ReadAllText(Path.Combine(dir, "real-florida-setup.json")));
-            return doc.RootElement.TryGetProperty(BrandsCaption, out var version) ? version.GetString() : null;
+            return doc.RootElement.TryGetProperty(p.Id, out var version) ? version.GetString() : null;
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException or InvalidOperationException)
         {
@@ -45,35 +61,41 @@ public partial class MainWindow
         }
     }
 
-    private static bool BrandsIn(string dir) =>
-        BrandsVersion(dir) != null || File.Exists(Path.Combine(dir, "scripts", "real_brands_vi.luau"));
+    private static bool ZbgcIn(ZbgcPack p, string dir) =>
+        ZbgcVersion(p, dir) != null || (p.Script.Length > 0 && File.Exists(Path.Combine(dir, "scripts", p.Script)));
 
-    private List<(ViseTarget T, string Dir)> BrandsInstalledRows() => ViseTargets()
+    private List<(ViseTarget T, string Dir)> ViseRowsWhere(Func<string, bool> installed) => ViseTargets()
         .Select(t => (T: t, Dir: ViseRunnerDir(t)))
-        .Where(r => r.Dir != null && BrandsIn(r.Dir))
+        .Where(r => r.Dir != null && installed(r.Dir))
         .Select(r => (r.T, r.Dir!))
         .ToList();
 
-    private void RefreshBrandsPanel()
+    private void RefreshZbgcPanels()
     {
         if (BrandsInstallButton == null) return;
-        var rows = BrandsInstalledRows();
-        BrandsInstallButton.IsEnabled = BrandsCheckButton.IsEnabled = !_brandsBusy;
-        BrandsDeleteButton.IsEnabled = !_brandsBusy && rows.Count > 0;
-        BrandsRunnersText.Text = rows.Count == 0
+        RefreshZbgcPanel(BrandsPack, _brandsLatestTag, BrandsInstallButton, BrandsCheckButton, BrandsDeleteButton, BrandsRunnersText, BrandsStatusText);
+        RefreshZbgcPanel(IPhonePack, _iphoneLatestTag, IPhoneInstallButton, IPhoneCheckButton, IPhoneDeleteButton, IPhoneRunnersText, IPhoneStatusText);
+    }
+
+    private void RefreshZbgcPanel(ZbgcPack p, string? latest, Button install, Button check, Button delete, TextBlock runners, TextBlock status)
+    {
+        var rows = ViseRowsWhere(d => ZbgcIn(p, d));
+        install.IsEnabled = check.IsEnabled = !_zbgcBusy;
+        delete.IsEnabled = !_zbgcBusy && rows.Count > 0;
+        runners.Text = rows.Count == 0
             ? "Not installed for any runner."
-            : "Installed for: " + string.Join(", ", rows.Select(r => $"{r.T.Runner.Title} ({BrandsVersion(r.Dir) ?? "?"})"));
-        BrandsStatusText.Text = ModPanelStatus(_brandsBusy, _brandsLatestTag, rows.Select(r => BrandsVersion(r.Dir) ?? "?").ToList());
+            : "Installed for: " + string.Join(", ", rows.Select(r => $"{r.T.Runner.Title} ({ZbgcVersion(p, r.Dir) ?? "?"})"));
+        status.Text = ModPanelStatus(_zbgcBusy, latest, rows.Select(r => ZbgcVersion(p, r.Dir) ?? "?").ToList());
     }
 
     /// <summary>The folder with Install.ps1 of a release, downloading and unpacking it when it is not there yet.</summary>
-    private async Task<string> BrandsPackageAsync(string tag, string url)
+    private async Task<string> ZbgcPackageAsync(ZbgcPack p, string tag, string url)
     {
-        var folder = Path.Combine(BrandsRoot, string.Concat(tag.Split(Path.GetInvalidFileNameChars())));
-        if (Directory.Exists(folder) && BrandsScriptFolder(folder) is { } ready) return ready;
-        Directory.CreateDirectory(BrandsRoot);
-        var zip = Path.Combine(BrandsRoot, Path.GetRandomFileName() + ".zip");
-        var stage = Path.Combine(BrandsRoot, Path.GetRandomFileName());
+        var folder = Path.Combine(p.Root, string.Concat(tag.Split(Path.GetInvalidFileNameChars())));
+        if (Directory.Exists(folder) && ZbgcScriptFolder(folder) is { } ready) return ready;
+        Directory.CreateDirectory(p.Root);
+        var zip = Path.Combine(p.Root, Path.GetRandomFileName() + ".zip");
+        var stage = Path.Combine(p.Root, Path.GetRandomFileName());
         try
         {
             await using (var output = File.Create(zip))
@@ -84,10 +106,10 @@ public partial class MainWindow
             }
             await DownloadCheck.EnsureFileAsync(DownloadHttp, url, zip);
             await Task.Run(() => ZipFile.ExtractToDirectory(zip, stage));
-            if (BrandsScriptFolder(stage) == null) throw new InvalidDataException("The release zip has no Install.ps1.");
+            if (ZbgcScriptFolder(stage) == null) throw new InvalidDataException("The release zip has no Install.ps1.");
             if (Directory.Exists(folder)) Directory.Delete(folder, recursive: true);
             Directory.Move(stage, folder);
-            return BrandsScriptFolder(folder)!;
+            return ZbgcScriptFolder(folder)!;
         }
         finally
         {
@@ -96,7 +118,7 @@ public partial class MainWindow
         }
     }
 
-    private static string? BrandsScriptFolder(string root) =>
+    private static string? ZbgcScriptFolder(string root) =>
         Directory.EnumerateFiles(root, "Install.ps1", SearchOption.AllDirectories)
             .Where(f => File.Exists(Path.Combine(Path.GetDirectoryName(f)!, "installer", "engine.ps1")))
             .Select(Path.GetDirectoryName).FirstOrDefault();
@@ -106,7 +128,7 @@ public partial class MainWindow
     /// can be read. The script looks for the game folder in launchers' launcher-config.json files under APPDATA; it
     /// is given one with the launcher's game folder, because it cannot ask for it in text mode.
     /// </summary>
-    private async Task<int> BrandsRunScriptAsync(string package, string runnerDir, bool uninstall)
+    private async Task<int> ZbgcRunScriptAsync(ZbgcPack p, string package, string runnerDir, bool uninstall)
     {
         var psi = new ProcessStartInfo("powershell.exe") { UseShellExecute = false, WorkingDirectory = package };
         foreach (var arg in new[] { "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", Path.Combine(package, "Install.ps1"),
@@ -118,7 +140,7 @@ public partial class MainWindow
             .FirstOrDefault(g => _config.GameFolder.Length > 0 && Directory.Exists(Path.Combine(g, "data", "ttdb")));
         if (game != null)
         {
-            var appData = Path.Combine(BrandsRoot, "appdata");
+            var appData = Path.Combine(p.Root, "appdata");
             var config = Path.Combine(appData, "app.americaslauncher");
             Directory.CreateDirectory(config);
             File.WriteAllText(Path.Combine(config, "launcher-config.json"),
@@ -132,21 +154,21 @@ public partial class MainWindow
     }
 
     /// <summary>Install and Update are the same run; the installer remembers the parts the player left out.</summary>
-    private async Task BrandsInstallIntoAsync(string tag, string url, List<(ViseTarget T, string Dir)> targets)
+    private async Task ZbgcInstallIntoAsync(ZbgcPack p, string tag, string url, List<(ViseTarget T, string Dir)> targets)
     {
-        var package = await BrandsPackageAsync(tag, url);
+        var package = await ZbgcPackageAsync(p, tag, url);
         var failed = new List<string>();
         foreach (var (t, dir) in targets)
         {
-            var code = await BrandsRunScriptAsync(package, dir, uninstall: false);
-            _runnerLogs.Get(t.Runner.Id).Write($"[Real Brands VI] install into {dir}: exit {code}");
-            if (code != 0 || !BrandsIn(dir)) failed.Add(t.Runner.Title);
+            var code = await ZbgcRunScriptAsync(p, package, dir, uninstall: false);
+            _runnerLogs.Get(t.Runner.Id).Write($"[{p.Caption}] install into {dir}: exit {code}");
+            if (code != 0 || !ZbgcIn(p, dir)) failed.Add(t.Runner.Title);
         }
         if (failed.Count > 0)
             throw new InvalidOperationException("The mod was not installed for: " + string.Join(", ", failed));
     }
 
-    private List<(ViseTarget T, string Dir)>? BrandsAskRunners()
+    private List<(ViseTarget T, string Dir)>? ViseAskRunners(string caption, Func<string, bool> isInstalled)
     {
         var installed = ViseTargets()
             .Select(t => (T: t, Dir: ViseRunnerDir(t)))
@@ -155,97 +177,107 @@ public partial class MainWindow
             .ToList();
         if (!installed.Any(r => r.Vise))
         {
-            LocBox.Show("Real Brands VI is a VISE mod, and VISE is not installed. Download Vise Mod (Trainers group) into a runner first.",
-                BrandsCaption, MessageBoxButton.OK, MessageBoxImage.Warning);
+            LocBox.Show(caption + " is a VISE mod, and VISE is not installed. Download Vise Mod (Trainers group) into a runner first.",
+                caption, MessageBoxButton.OK, MessageBoxImage.Warning);
             return null;
         }
         var boxes = installed.Select(r => new CheckBox
         {
             Content = r.Vise ? r.T.Runner.Title : $"{r.T.Runner.Title} (VISE not installed)",
             IsEnabled = r.Vise,
-            IsChecked = r.Vise && BrandsIn(r.Dir),
+            IsChecked = r.Vise && isInstalled(r.Dir),
             Margin = new Thickness(0, 0, 0, 8),
             FontSize = 13,
             Foreground = ThemeBrushes.Get("Text.Primary"),
         }).ToList();
         var ok = new Button { Content = "Install", Style = (Style)FindResource("PatriotBlueButton"), Padding = new Thickness(18, 8, 18, 8), IsDefault = true };
         var cancel = new Button { Content = "Cancel", Style = (Style)FindResource("SecondaryButton"), Padding = new Thickness(18, 8, 18, 8), IsCancel = true };
-        var win = NewDialog(BrandsCaption, 480, 200 + boxes.Count * 32);
+        var win = NewDialog(caption, 480, 200 + boxes.Count * 32);
         var picked = false;
         ok.Click += (_, _) =>
         {
             if (boxes.All(b => b.IsChecked != true))
             {
-                LocBox.Show(win, "Choose at least one runner.", BrandsCaption, MessageBoxButton.OK, MessageBoxImage.Information);
+                LocBox.Show(win, "Choose at least one runner.", caption, MessageBoxButton.OK, MessageBoxImage.Information);
                 return;
             }
             picked = true;
             win.Close();
         };
-        var body = new List<UIElement> { Txt("Install Real Brands VI into:", 14, "Text.Heading") };
+        var body = new List<UIElement> { Txt("Install " + caption + " into:", 14, "Text.Heading") };
         body.AddRange(boxes);
         win.Content = DialogLayout(body, ok, cancel);
         win.ShowDialog();
         return picked ? installed.Where((_, i) => boxes[i].IsChecked == true).Select(r => (r.T, r.Dir)).ToList() : null;
     }
 
-    private async void BrandsInstall_Click(object sender, RoutedEventArgs e)
+    private async void BrandsInstall_Click(object sender, RoutedEventArgs e) => await ZbgcInstallAsync(BrandsPack, t => _brandsLatestTag = t);
+    private async void BrandsCheck_Click(object sender, RoutedEventArgs e) => await ZbgcCheckAsync(BrandsPack, t => _brandsLatestTag = t);
+    private void BrandsGitHub_Click(object sender, RoutedEventArgs e) => ExternalLink.Open(BrandsPack.Page);
+    private async void BrandsDelete_Click(object sender, RoutedEventArgs e) => await ZbgcDeleteAsync(BrandsPack);
+
+    private async void IPhoneInstall_Click(object sender, RoutedEventArgs e) => await ZbgcInstallAsync(IPhonePack, t => _iphoneLatestTag = t);
+    private async void IPhoneCheck_Click(object sender, RoutedEventArgs e) => await ZbgcCheckAsync(IPhonePack, t => _iphoneLatestTag = t);
+    private void IPhoneGitHub_Click(object sender, RoutedEventArgs e) => ExternalLink.Open(IPhonePack.Page);
+    private async void IPhoneDelete_Click(object sender, RoutedEventArgs e) => await ZbgcDeleteAsync(IPhonePack);
+
+    private async Task ZbgcInstallAsync(ZbgcPack p, Action<string> latestTag)
     {
-        if (_brandsBusy || GameRunningFor(BrandsCaption)) return;
-        if (BrandsAskRunners() is not { } chosen) return;
-        await RunNewModAsync(BrandsCaption, b => { _brandsBusy = b; RefreshBrandsPanel(); }, async () =>
+        if (_zbgcBusy || GameRunningFor(p.Caption)) return;
+        if (ViseAskRunners(p.Caption, d => ZbgcIn(p, d)) is not { } chosen) return;
+        await RunNewModAsync(p.Caption, ZbgcBusy, async () =>
         {
-            var latest = await BrandsLatestAsync();
-            _brandsLatestTag = latest.Tag;
-            await BrandsInstallIntoAsync(latest.Tag, latest.Url, chosen);
+            var latest = await ZbgcLatestAsync(p);
+            latestTag(latest.Tag);
+            await ZbgcInstallIntoAsync(p, latest.Tag, latest.Url, chosen);
         });
     }
 
-    private async void BrandsCheck_Click(object sender, RoutedEventArgs e)
+    private async Task ZbgcCheckAsync(ZbgcPack p, Action<string> latestTag)
     {
-        if (_brandsBusy) return;
-        await RunNewModAsync(BrandsCaption, b => { _brandsBusy = b; RefreshBrandsPanel(); },
-            async () => _brandsLatestTag = (await BrandsLatestAsync()).Tag);
+        if (_zbgcBusy) return;
+        await RunNewModAsync(p.Caption, ZbgcBusy, async () => latestTag((await ZbgcLatestAsync(p)).Tag));
     }
 
-    private void BrandsGitHub_Click(object sender, RoutedEventArgs e) => ExternalLink.Open(BrandsPage);
-
-    private async void BrandsDelete_Click(object sender, RoutedEventArgs e)
+    private async Task ZbgcDeleteAsync(ZbgcPack p)
     {
-        if (_brandsBusy || GameRunningFor(BrandsCaption)) return;
-        var rows = BrandsInstalledRows();
+        if (_zbgcBusy || GameRunningFor(p.Caption)) return;
+        var rows = ViseRowsWhere(d => ZbgcIn(p, d));
         if (rows.Count == 0) return;
-        if (LocBox.Show("Remove Real Brands VI from: " + string.Join(", ", rows.Select(r => r.T.Runner.Title)) + "? VISE is kept.",
-                BrandsCaption, MessageBoxButton.YesNo, MessageBoxImage.Warning) != MessageBoxResult.Yes) return;
-        await RunNewModAsync(BrandsCaption, b => { _brandsBusy = b; RefreshBrandsPanel(); }, async () =>
+        if (LocBox.Show("Remove " + p.Caption + " from: " + string.Join(", ", rows.Select(r => r.T.Runner.Title)) + "? VISE is kept.",
+                p.Caption, MessageBoxButton.YesNo, MessageBoxImage.Warning) != MessageBoxResult.Yes) return;
+        await RunNewModAsync(p.Caption, ZbgcBusy, async () =>
         {
-            var package = Directory.Exists(BrandsRoot)
-                ? Directory.GetDirectories(BrandsRoot).OrderByDescending(Directory.GetCreationTimeUtc)
-                    .Select(BrandsScriptFolder).FirstOrDefault(f => f != null)
+            var package = Directory.Exists(p.Root)
+                ? Directory.GetDirectories(p.Root).OrderByDescending(Directory.GetCreationTimeUtc)
+                    .Select(ZbgcScriptFolder).FirstOrDefault(f => f != null)
                 : null;
             if (package == null)
             {
-                var latest = await BrandsLatestAsync();
-                package = await BrandsPackageAsync(latest.Tag, latest.Url);
+                var latest = await ZbgcLatestAsync(p);
+                package = await ZbgcPackageAsync(p, latest.Tag, latest.Url);
             }
             var kept = new List<string>();
             foreach (var (t, dir) in rows)
             {
-                var code = await BrandsRunScriptAsync(package, dir, uninstall: true);
-                _runnerLogs.Get(t.Runner.Id).Write($"[Real Brands VI] remove from {dir}: exit {code}");
-                if (code != 0 || BrandsIn(dir)) kept.Add(t.Runner.Title);
+                var code = await ZbgcRunScriptAsync(p, package, dir, uninstall: true);
+                _runnerLogs.Get(t.Runner.Id).Write($"[{p.Caption}] remove from {dir}: exit {code}");
+                if (code != 0 || ZbgcIn(p, dir)) kept.Add(t.Runner.Title);
             }
             if (kept.Count > 0)
                 throw new InvalidOperationException("The mod is still installed for: " + string.Join(", ", kept));
         });
     }
 
-    private async Task<ModUpdate?> CheckBrandsUpdate()
+    private Task<ModUpdate?> CheckBrandsUpdate() => CheckZbgcUpdate(BrandsPack, t => _brandsLatestTag = t);
+    private Task<ModUpdate?> CheckIPhoneUpdate() => CheckZbgcUpdate(IPhonePack, t => _iphoneLatestTag = t);
+
+    private async Task<ModUpdate?> CheckZbgcUpdate(ZbgcPack p, Action<string> latestTag)
     {
-        if (BrandsInstalledRows().Count == 0) return null;
-        var (tag, url) = await BrandsLatestAsync();
-        _brandsLatestTag = tag;
-        var behind = BrandsInstalledRows().Where(r => !SameTag(BrandsVersion(r.Dir) ?? "?", tag)).ToList();
-        return Behind(BrandsCaption, tag, behind.Select(r => r.T.Runner.Title), () => BrandsInstallIntoAsync(tag, url, behind));
+        if (ViseRowsWhere(d => ZbgcIn(p, d)).Count == 0) return null;
+        var (tag, url) = await ZbgcLatestAsync(p);
+        latestTag(tag);
+        var behind = ViseRowsWhere(d => ZbgcIn(p, d)).Where(r => !SameTag(ZbgcVersion(p, r.Dir) ?? "?", tag)).ToList();
+        return Behind(p.Caption, tag, behind.Select(r => r.T.Runner.Title), () => ZbgcInstallIntoAsync(p, tag, url, behind));
     }
 }
