@@ -2178,13 +2178,11 @@ Edit your character in the game. Install asks which runner it is for. ||| Змі
 Latest release: {0} ||| Останній реліз: {0}
 Could not read latest version. ||| Не вдалося прочитати останню версію.
 VarIable Weather Everywhere ||| VarIable Weather Everywhere
-FasterMP ||| FasterMP
 More varied weather ||| Різноманітніша погода
 When this mod runs, Vodka's own Weather fix setting is turned off. ||| Поки цей мод запущено, власне налаштування Weather fix у Vodka вимкнено.
 Weather Settings ||| Налаштування погоди
 Opens VarIableWeather.ini in the mods folder. ||| Відкриває VarIableWeather.ini у папці модів.
 Weather comes in spells: fair weather from the game, then unsettled weather of clouds, rain, thunder and storms. Install asks which runner it is for. Weather Settings edits VarIableWeather.ini (spell lengths, variance, hurricanes). ||| Погода йде періодами: спочатку погода самої гри, потім нестабільна з хмарами, дощем, грозою та штормами. Встановлення питає, для якого раннера. Налаштування погоди редагують VarIableWeather.ini (тривалість періодів, мінливість, урагани).
-Press F8 in the game to open the FasterMP menu. Choose a server to join and play together. ||| Натисніть F8 у грі, щоб відкрити меню FasterMP. Оберіть сервер і грайте разом.
 Host server ||| Розмістити сервер
 Opens the hosting guide. ||| Відкриває посібник з розміщення.
 Multiplayer for Larp: see each other, drive, fight and talk together. Install asks which runner it is for. Host server explains how to run a server. ||| Мультиплеєр для Larp: бачити одне одного, їздити, битися й розмовляти разом. Встановлення питає, для якого раннера. Розміщення сервера пояснює, як його запустити.
@@ -2348,7 +2346,6 @@ The CPU needs AVX2. If you built the runner yourself, clear any RUSTFLAGS target
 Installed {0} to {1}. ||| Встановлено {0} до {1}.
 Removed from {0}. ||| Видалено з {0}.
 No {0} in {1}. ||| Немає {0} у {1}.
-Delete FasterMP from {0}? ||| Видалити FasterMP з {0}?
 Delete VarIable Weather Everywhere from {0}? Its VarIableWeather.ini settings are deleted too. ||| Видалити VarIable Weather Everywhere з {0}? Його налаштування VarIableWeather.ini також буде видалено.
 New Setup: {0} ||| Нове налаштування: {0}
 Runner: {0}. Check Update, then Play Series S or Series X. ||| Раннер: {0}. Перевірте оновлення, потім грайте в Series S або Series X.
@@ -2411,6 +2408,7 @@ For Darner, enable mods when asked during install. You can also change Load mods
 Français ||| Français
 Galego ||| Galego
 Game Extension ||| Розширення гри
+PC Specific and Fixes ||| Для ПК та виправлення
 Game folder ||| Папка гри
 Game settings ||| Налаштування гри
 Gimzzy ||| gimzzy

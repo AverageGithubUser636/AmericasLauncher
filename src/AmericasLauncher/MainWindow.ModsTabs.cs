@@ -23,8 +23,8 @@ public partial class MainWindow
         if (ModGroupMultiplayer == null) return;   // still loading
         (RadioButton Tab, StackPanel Group)[] groups =
         [
-            (ModGroupTrainersTab, ModGroupTrainers), (ModGroupPhoneTab, ModGroupPhone),
-            (ModGroupExtensionTab, ModGroupExtension), (ModGroupMultiplayerTab, ModGroupMultiplayer),
+            (ModGroupTrainersTab, ModGroupTrainers), (ModGroupPcFixesTab, ModGroupPcFixes),
+            (ModGroupPhoneTab, ModGroupPhone), (ModGroupMultiplayerTab, ModGroupMultiplayer),
         ];
         var all = ReferenceEquals(sender, ModGroupAllTab);
         foreach (var (tab, group) in groups)
@@ -46,9 +46,10 @@ public partial class MainWindow
         [
             (ModPickWorldSmith, ModDetailWorldSmith), (ModPickExitGame, ModDetailExitGame), (ModPickTrueKeys, ModDetailTrueKeys), (ModPickMenyoo, ModDetailMenyoo),
             (ModPickRadio, ModDetailRadio), (ModPickModmee, ModDetailModmee), (ModPickAchievements, ModDetailAchievements), (ModPickKerosene, ModDetailKerosene), (ModPickVise, ModDetailVise), (ModPickOberDriver, ModDetailOberDriver),
-            (ModPickVarIable, ModDetailVarIable), (ModPickSixm, ModDetailSixm), (ModPickVimp, ModDetailVimp), (ModPickLeonida, ModDetailLeonida),
+            (ModPickVarIable, ModDetailVarIable), (ModPickVimp, ModDetailVimp), (ModPickLeonida, ModDetailLeonida),
             (ModPickPandaMart, ModDetailPandaMart), (ModPickJfPcNativeControls, ModDetailJfPcNativeControls), (ModPickSkipInputs, ModDetailSkipInputs), (ModPickViceX, ModDetailViceX), (ModPickX3Gps, ModDetailX3Gps),
             (ModPickAuxVi, ModDetailAuxVi),
+            (ModPickMk, ModDetailMk), (ModPickVr, ModDetailVr), (ModPickSawgrass, ModDetailSawgrass),
         ];
         foreach (var (pick, detail) in mods)
             detail.Visibility = ReferenceEquals(pick, sender) ? Visibility.Visible : Visibility.Collapsed;

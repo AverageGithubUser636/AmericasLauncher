@@ -1672,13 +1672,11 @@ Uninstall this CNF runner from your device. ||| 从你的设备上卸载此 CNF 
 Delete FoxHound's installed files? ||| 删除 FoxHound 的已安装文件？
 The launcher did not download this copy, so it does not delete it. ||| 此副本不是启动器下载的，因此不会删除。
 VarIable Weather Everywhere ||| VarIable Weather Everywhere
-FasterMP ||| FasterMP
 More varied weather ||| 更多样的天气
 When this mod runs, Vodka's own Weather fix setting is turned off. ||| 运行此模组时，Vodka 自带的 Weather fix 设置会被关闭。
 Weather Settings ||| 天气设置
 Opens VarIableWeather.ini in the mods folder. ||| 在模组文件夹中打开 VarIableWeather.ini。
 Weather comes in spells: fair weather from the game, then unsettled weather of clouds, rain, thunder and storms. Install asks which runner it is for. Weather Settings edits VarIableWeather.ini (spell lengths, variance, hurricanes). ||| 天气以时段出现：先是游戏自带的天气，然后是多云、降雨、雷暴和风暴的多变天气。安装时会询问用于哪个运行器。天气设置用于编辑 VarIableWeather.ini（时段长度、变化程度、飓风）。
-Press F8 in the game to open the FasterMP menu. Choose a server to join and play together. ||| 在游戏中按 F8 打开 FasterMP 菜单。选择一个服务器一起游戏。
 Host server ||| 托管服务器
 Opens the hosting guide. ||| 打开托管指南。
 Multiplayer for Larp: see each other, drive, fight and talk together. Install asks which runner it is for. Host server explains how to run a server. ||| Larp 多人游戏：彼此可见，一起驾驶、战斗和语音聊天。安装时会询问用于哪个运行器。托管服务器说明如何运行服务器。
@@ -2290,7 +2288,6 @@ The CPU needs AVX2. If you built the runner yourself, clear any RUSTFLAGS target
 Installed {0} to {1}. ||| 已将 {0} 安装到 {1}。
 Removed from {0}. ||| 已从 {0} 中移除。
 No {0} in {1}. ||| {1} 中没有 {0}。
-Delete FasterMP from {0}? ||| 从 {0} 中删除 FasterMP？
 Delete VarIable Weather Everywhere from {0}? Its VarIableWeather.ini settings are deleted too. ||| 从 {0} 中删除 VarIable Weather Everywhere？其 VarIableWeather.ini 设置也会被删除。
 New Setup: {0} ||| 新配置：{0}
 Runner: {0}. Check Update, then Play Series S or Series X. ||| 运行器：{0}。请检查更新，然后运行 Series S 或 Series X。
@@ -2412,6 +2409,7 @@ For Darner, enable mods when asked during install. You can also change Load mods
 Français ||| Français
 Galego ||| Galego
 Game Extension ||| 游戏扩展
+PC Specific and Fixes ||| PC 专属与修复
 Game folder ||| 游戏文件夹
 Game settings ||| 游戏设置
 Gimzzy ||| gimzzy

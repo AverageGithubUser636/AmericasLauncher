@@ -1677,13 +1677,11 @@ Uninstall this CNF runner from your device. ||| Desinstal·la aquest runner CNF 
 Delete FoxHound's installed files? ||| Voleu suprimir els fitxers instal·lats de FoxHound?
 The launcher did not download this copy, so it does not delete it. ||| El llançador no ha baixat aquesta còpia, per això no la suprimeix.
 VarIable Weather Everywhere ||| VarIable Weather Everywhere
-FasterMP ||| FasterMP
 More varied weather ||| Un temps més variat
 When this mod runs, Vodka's own Weather fix setting is turned off. ||| Quan s'executa aquest mod, la configuració Weather fix pròpia de Vodka es desactiva.
 Weather Settings ||| Configuració del temps
 Opens VarIableWeather.ini in the mods folder. ||| Obre VarIableWeather.ini a la carpeta de mods.
 Weather comes in spells: fair weather from the game, then unsettled weather of clouds, rain, thunder and storms. Install asks which runner it is for. Weather Settings edits VarIableWeather.ini (spell lengths, variance, hurricanes). ||| El temps arriba en períodes: temps bo del joc, i després temps inestable amb núvols, pluja, trons i tempestes. La instal·lació pregunta per a quin runner és. Weather Settings edita VarIableWeather.ini (durada dels períodes, variància, huracans).
-Press F8 in the game to open the FasterMP menu. Choose a server to join and play together. ||| Prem F8 al joc per obrir el menú de FasterMP. Tria un servidor per unir-te i jugar junts.
 Host server ||| Allotja un servidor
 Opens the hosting guide. ||| Obre la guia d'allotjament.
 Multiplayer for Larp: see each other, drive, fight and talk together. Install asks which runner it is for. Host server explains how to run a server. ||| Multijugador per a Larp: veuràs els altres, conduiràs, lluitaràs i parlaràs junts. La instal·lació pregunta per a quin runner és. Allotjar un servidor explica com n'executes un.
@@ -2345,7 +2343,6 @@ The CPU needs AVX2. If you built the runner yourself, clear any RUSTFLAGS target
 Installed {0} to {1}. ||| S'ha instal·lat {0} a {1}.
 Removed from {0}. ||| S'ha eliminat de {0}.
 No {0} in {1}. ||| No hi ha {0} a {1}.
-Delete FasterMP from {0}? ||| Vols eliminar FasterMP de {0}?
 Delete VarIable Weather Everywhere from {0}? Its VarIableWeather.ini settings are deleted too. ||| Vols eliminar VarIable Weather Everywhere de {0}? També s'eliminaran els seus ajustos de VarIableWeather.ini.
 New Setup: {0} ||| Nova configuració: {0}
 Runner: {0}. Check Update, then Play Series S or Series X. ||| Runner: {0}. Comprova l'actualització i després juga a Series S o Series X.
@@ -2402,6 +2399,7 @@ For Darner, enable mods when asked during install. You can also change Load mods
 Français ||| Français
 Galego ||| Galego
 Game Extension ||| Extensió del joc
+PC Specific and Fixes ||| Específics de PC i correccions
 Game folder ||| Carpeta del joc
 Game settings ||| Ajustos del joc
 Gimzzy ||| gimzzy

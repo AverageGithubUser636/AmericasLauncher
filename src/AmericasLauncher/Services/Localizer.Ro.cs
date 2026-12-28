@@ -1910,13 +1910,11 @@ Uninstall this CNF runner from your device. ||| Dezinstalează acest runner CNF 
 Delete FoxHound's installed files? ||| Ștergi fișierele instalate ale FoxHound?
 The launcher did not download this copy, so it does not delete it. ||| Lansatorul nu a descărcat această copie, așa că nu o șterge.
 VarIable Weather Everywhere ||| VarIable Weather Everywhere
-FasterMP ||| FasterMP
 More varied weather ||| Vreme mai variată
 When this mod runs, Vodka's own Weather fix setting is turned off. ||| Când rulează acest mod, setarea proprie Weather fix a Vodka este dezactivată.
 Weather Settings ||| Setări vreme
 Opens VarIableWeather.ini in the mods folder. ||| Deschide VarIableWeather.ini din folderul de moduri.
 Weather comes in spells: fair weather from the game, then unsettled weather of clouds, rain, thunder and storms. Install asks which runner it is for. Weather Settings edits VarIableWeather.ini (spell lengths, variance, hurricanes). ||| Vremea vine în perioade: întâi vremea jocului, apoi vreme instabilă, cu nori, ploaie, tunete și furtuni. Instalarea întreabă pentru ce runner este. Setări vreme editează VarIableWeather.ini (durata perioadelor, variație, uragane).
-Press F8 in the game to open the FasterMP menu. Choose a server to join and play together. ||| Apasă F8 în joc ca să deschizi meniul FasterMP. Alege un server și jucați împreună.
 Host server ||| Găzduiește un server
 Opens the hosting guide. ||| Deschide ghidul de găzduire.
 Multiplayer for Larp: see each other, drive, fight and talk together. Install asks which runner it is for. Host server explains how to run a server. ||| Multiplayer pentru Larp: vă vedeți, conduceți, luptați și vorbiți împreună. Instalarea întreabă pentru ce runner este. Găzduiește un server explică cum rulezi unul.
@@ -2338,7 +2336,6 @@ The CPU needs AVX2. If you built the runner yourself, clear any RUSTFLAGS target
 Installed {0} to {1}. ||| {0} a fost instalat în {1}.
 Removed from {0}. ||| Eliminat din {0}.
 No {0} in {1}. ||| Niciun {0} în {1}.
-Delete FasterMP from {0}? ||| Ștergi FasterMP din {0}?
 Delete VarIable Weather Everywhere from {0}? Its VarIableWeather.ini settings are deleted too. ||| Ștergi VarIable Weather Everywhere din {0}? Setările sale VarIableWeather.ini vor fi șterse și ele.
 New Setup: {0} ||| Configurare nouă: {0}
 Runner: {0}. Check Update, then Play Series S or Series X. ||| Runner: {0}. Verifică actualizările, apoi joacă Series S sau Series X.
@@ -2401,6 +2398,7 @@ For Darner, enable mods when asked during install. You can also change Load mods
 Français ||| Français
 Galego ||| Galego
 Game Extension ||| Extensie joc
+PC Specific and Fixes ||| Specifice PC și remedieri
 Game folder ||| Folderul jocului
 Game settings ||| Setările jocului
 Gimzzy ||| gimzzy

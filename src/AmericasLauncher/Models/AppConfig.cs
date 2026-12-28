@@ -223,6 +223,12 @@ public sealed class AppConfig
     /// <summary>World Smith Trainer VI: runner ID -> installed release tag.</summary>
     public Dictionary<string, string> WorldSmithInstalled { get; set; } = new();
 
+    /// <summary>MK Trainer VI: runner ID -> installed release tag.</summary>
+    public Dictionary<string, string> MkTrainerInstalled { get; set; } = new();
+
+    /// <summary>VR Mod: runner ID -> installed release tag.</summary>
+    public Dictionary<string, string> VrModInstalled { get; set; } = new();
+
     /// <summary>SumoNoir Achievements: runner ID -> installed release tag.</summary>
     public Dictionary<string, string> AchievementsInstalled { get; set; } = new();
 
