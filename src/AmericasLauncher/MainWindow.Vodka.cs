@@ -810,10 +810,11 @@ public partial class MainWindow
         if (!ConfirmVodkaProfile(owner, exe, false, profile.DisplayName)) return "Cancelled.";
         var dir = Path.GetDirectoryName(exe)!;
         using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(30));
-        var code = await ProcessRunner.RunAsync(exe, "nvprofile", dir, _runnerLogs.WriterFor(profile.Id), timeout.Token);
+        var nvArgs = profile.Definition.Id == RunnerIds.Suspect && SuspectIsNative ? "nv-profile" : "nvprofile";
+        var code = await ProcessRunner.RunAsync(exe, nvArgs, dir, _runnerLogs.WriterFor(profile.Id), timeout.Token);
         if (code == 2 && ConfirmVodkaProfile(owner, exe, true, profile.DisplayName) && VodkaProfileExe(profile) == exe)
         {
-            var start = new ProcessStartInfo(exe, "nvprofile") { WorkingDirectory = dir, UseShellExecute = true, Verb = "runas" };
+            var start = new ProcessStartInfo(exe, nvArgs) { WorkingDirectory = dir, UseShellExecute = true, Verb = "runas" };
             using var process = Process.Start(start) ?? throw new InvalidOperationException("Could not start Vodka.");
             await process.WaitForExitAsync();
             code = process.ExitCode;
