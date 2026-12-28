@@ -42,6 +42,7 @@ public partial class MainWindow
         new(BuiltInRunners.Darner, () => _config.DarnerFolder, "darner.exe"),
         new(BuiltInRunners.ReVictory, () => _config.ReVIctoryFolder, "victory.exe"),
         new(BuiltInRunners.Tequila, () => TequilaService.Dir, "tequila.exe"),
+        new(BuiltInRunners.Suspect, () => SuspectPackage.NativeDir, Path.GetFileName(SuspectPackage.ExePathFor(true) ?? "Suspect-Native.exe")),
     ];
 
     /// <summary>Runners where the given file is present in the runner's folder (the exe folder).</summary>
