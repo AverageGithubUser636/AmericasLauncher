@@ -1679,7 +1679,6 @@ Opens VarIableWeather.ini in the mods folder. ||| เปิด VarIableWeather.i
 Weather comes in spells: fair weather from the game, then unsettled weather of clouds, rain, thunder and storms. Install asks which runner it is for. Weather Settings edits VarIableWeather.ini (spell lengths, variance, hurricanes). ||| สภาพอากาศมาเป็นช่วง: เริ่มด้วยสภาพอากาศของเกม แล้วตามด้วยสภาพอากาศไม่แน่นอนที่มีเมฆ ฝน ฟ้าร้อง และพายุ การติดตั้งจะถามว่าใช้กับรันเนอร์ใด การตั้งค่าสภาพอากาศแก้ไข VarIableWeather.ini (ความยาวของช่วง ความแปรปรวน เฮอริเคน)
 Host server ||| โฮสต์เซิร์ฟเวอร์
 Opens the hosting guide. ||| เปิดคู่มือการโฮสต์
-Multiplayer for Larp: see each other, drive, fight and talk together. Install asks which runner it is for. Host server explains how to run a server. ||| มัลติเพลเยอร์สำหรับ Larp: เห็นกัน ขับ สู้ และคุยด้วยกัน การติดตั้งจะถามว่าใช้กับรันเนอร์ใด โฮสต์เซิร์ฟเวอร์อธิบายวิธีเปิดเซิร์ฟเวอร์
 Vodka-RDNA ||| Vodka-RDNA
 Vodka - AMD Radeon ||| Vodka - AMD Radeon
 Theme ||| ธีม

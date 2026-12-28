@@ -1684,7 +1684,6 @@ Opens VarIableWeather.ini in the mods folder. ||| Obre VarIableWeather.ini a la 
 Weather comes in spells: fair weather from the game, then unsettled weather of clouds, rain, thunder and storms. Install asks which runner it is for. Weather Settings edits VarIableWeather.ini (spell lengths, variance, hurricanes). ||| El temps arriba en períodes: temps bo del joc, i després temps inestable amb núvols, pluja, trons i tempestes. La instal·lació pregunta per a quin runner és. Weather Settings edita VarIableWeather.ini (durada dels períodes, variància, huracans).
 Host server ||| Allotja un servidor
 Opens the hosting guide. ||| Obre la guia d'allotjament.
-Multiplayer for Larp: see each other, drive, fight and talk together. Install asks which runner it is for. Host server explains how to run a server. ||| Multijugador per a Larp: veuràs els altres, conduiràs, lluitaràs i parlaràs junts. La instal·lació pregunta per a quin runner és. Allotjar un servidor explica com n'executes un.
 Vodka-RDNA ||| Vodka-RDNA
 Vodka - AMD Radeon ||| Vodka - AMD Radeon
 Theme ||| Tema

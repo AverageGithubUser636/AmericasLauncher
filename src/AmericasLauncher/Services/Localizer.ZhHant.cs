@@ -1684,7 +1684,6 @@ Opens VarIableWeather.ini in the mods folder. ||| 在模組資料夾中開啟 Va
 Weather comes in spells: fair weather from the game, then unsettled weather of clouds, rain, thunder and storms. Install asks which runner it is for. Weather Settings edits VarIableWeather.ini (spell lengths, variance, hurricanes). ||| 天氣以時段出現：先是遊戲自帶的天氣，接著是多雲、降雨、雷暴和暴風的多變天氣。安裝時會詢問用於哪個執行器。天氣設定用於編輯 VarIableWeather.ini（時段長度、變化程度、颶風）。
 Host server ||| 架設伺服器
 Opens the hosting guide. ||| 開啟架設指南。
-Multiplayer for Larp: see each other, drive, fight and talk together. Install asks which runner it is for. Host server explains how to run a server. ||| Larp 多人遊戲：彼此可見，一起駕駛、戰鬥和語音聊天。安裝時會詢問用於哪個執行器。架設伺服器說明如何執行伺服器。
 Vodka-RDNA ||| Vodka-RDNA
 Vodka - AMD Radeon ||| Vodka - AMD Radeon
 Theme ||| 主題

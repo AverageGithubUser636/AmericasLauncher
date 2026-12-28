@@ -2185,7 +2185,6 @@ Opens VarIableWeather.ini in the mods folder. ||| Відкриває VarIableWea
 Weather comes in spells: fair weather from the game, then unsettled weather of clouds, rain, thunder and storms. Install asks which runner it is for. Weather Settings edits VarIableWeather.ini (spell lengths, variance, hurricanes). ||| Погода йде періодами: спочатку погода самої гри, потім нестабільна з хмарами, дощем, грозою та штормами. Встановлення питає, для якого раннера. Налаштування погоди редагують VarIableWeather.ini (тривалість періодів, мінливість, урагани).
 Host server ||| Розмістити сервер
 Opens the hosting guide. ||| Відкриває посібник з розміщення.
-Multiplayer for Larp: see each other, drive, fight and talk together. Install asks which runner it is for. Host server explains how to run a server. ||| Мультиплеєр для Larp: бачити одне одного, їздити, битися й розмовляти разом. Встановлення питає, для якого раннера. Розміщення сервера пояснює, як його запустити.
 Vodka-RDNA ||| Vodka-RDNA
 Vodka - AMD Radeon ||| Vodka — AMD Radeon
 Theme ||| Тема

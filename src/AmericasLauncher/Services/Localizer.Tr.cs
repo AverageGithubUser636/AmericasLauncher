@@ -1678,7 +1678,6 @@ Opens VarIableWeather.ini in the mods folder. ||| Mod klasöründeki VarIableWea
 Weather comes in spells: fair weather from the game, then unsettled weather of clouds, rain, thunder and storms. Install asks which runner it is for. Weather Settings edits VarIableWeather.ini (spell lengths, variance, hurricanes). ||| Hava durumu dönemler halinde gelir: önce oyunun kendi havası, ardından bulutlu, yağmurlu, gök gürültülü ve fırtınalı değişken hava. Kurulum hangi runner için olduğunu sorar. Hava durumu ayarları VarIableWeather.ini dosyasını düzenler (dönem uzunluğu, değişkenlik, kasırgalar).
 Host server ||| Sunucu barındır
 Opens the hosting guide. ||| Barındırma rehberini açar.
-Multiplayer for Larp: see each other, drive, fight and talk together. Install asks which runner it is for. Host server explains how to run a server. ||| Larp için çok oyunculu mod: birbirinizi görün, araç kullanın, savaşın ve birlikte konuşun. Kurulum hangi runner için olduğunu sorar. Sunucu barındır, bir sunucunun nasıl çalıştırılacağını anlatır.
 Vodka-RDNA ||| Vodka-RDNA
 Vodka - AMD Radeon ||| Vodka - AMD Radeon
 Theme ||| Tema
@@ -2406,6 +2405,22 @@ For Darner, enable mods when asked during install. You can also change Load mods
 Français ||| Français
 Galego ||| Galego
 Game Extension ||| Oyun Uzantısı
+MK Trainer VI is a single-player trainer menu that opens inside the game: spawn and customise vehicles, teleport, change weapons, police, money, weather and time, control the radio and see ESP information. It works with keyboard and controller. Install copies mktrainervi.dll into the mods folder of each runner you choose. Restart the game, then press F11 (on a controller, RB + D-pad Left). ||| MK Trainer VI, oyunun içinde açılan tek oyunculu bir trainer menüsüdür: araç çağırıp özelleştir, ışınlan, silahları, polisi, parayı, havayı ve saati değiştir, radyoyu kontrol et ve ESP bilgilerini gör. Klavye ve kontrolcüyle çalışır. Kur, seçtiğin her runner'ın mods klasörüne mktrainervi.dll dosyasını kopyalar. Oyunu yeniden başlat, sonra F11'e bas (kontrolcüde RB + D-pad Sol).
+Single player only. Back up your saves before using a trainer. ||| Yalnızca tek oyunculu. Trainer kullanmadan önce kayıtlarını yedekle.
+VR Mod shows the game in a VR headset: the camera follows your head, and you can aim and drive with the headset controllers. It is made for Meta Quest 3 with Virtual Desktop (VDXR as the OpenXR runtime); other headsets are untested. Install copies the mod files into the mods folder of each runner you choose. Connect the headset before you start the game. With NumLock on, Numpad0 turns VR on or off, Numpad5 recenters and Ctrl+Alt+M opens the VR menu. ||| VR Mod oyunu bir VR gözlüğünde gösterir: kamera kafanı takip eder, gözlüğün kontrolcüleriyle nişan alıp araç sürebilirsin. Virtual Desktop kullanan Meta Quest 3 için yapılmıştır (OpenXR runtime olarak VDXR); diğer gözlükler denenmemiştir. Kur, mod dosyalarını seçtiğin her runner'ın mods klasörüne kopyalar. Oyunu başlatmadan önce gözlüğü bağla. NumLock açıkken Numpad0 VR'ı açıp kapatır, Numpad5 ortalar, Ctrl+Alt+M VR menüsünü açar.
+Experimental, expect crashes. Needs game build 1.0.2.1. Turn frame generation and HDR off (F10). The author supports larp and VODKA; other runners are not tested by the author. ||| Deneyseldir, çökmeler olabilir. Oyunun 1.0.2.1 sürümü gerekir. Kare üretimini ve HDR'ı kapat (F10). Yapımcı larp ve VODKA'yı destekliyor; diğer runner'ları denememiştir.
+Sawgrass is an unofficial fan-made multiplayer platform. Its launcher lists servers: pick one and press Play, and it downloads and checks the files that server needs. Friends can join a server with its SG- code, and you can host your own on a Linux server. Install downloads SawgrassLauncher.exe and Launch opens it. You need your own copy of the game that already reaches free roam. ||| Sawgrass, hayranların yaptığı resmi olmayan bir çok oyunculu platformdur. Başlatıcısı sunucuları listeler: birini seçip Play'e bas, sunucunun istediği dosyaları indirip kontrol eder. Arkadaşların SG- koduyla sunucuya katılabilir, kendi sunucunu bir Linux sunucuda barındırabilirsin. Kur, SawgrassLauncher.exe dosyasını indirir, Başlat onu açar. Serbest dolaşıma ulaşabilen kendi oyun kopyan gerekir.
+Unofficial and early. The launcher updates itself. ||| Resmi değildir ve erken aşamadadır. Başlatıcı kendini günceller.
+Multiplayer launcher ||| Çok oyunculu başlatıcı
+Play in a VR headset ||| VR gözlüğünde oyna
+Install mktrainervi.dll into: ||| mktrainervi.dll şuraya kurulsun:
+Install the VR mod into: ||| VR mod şuraya kurulsun:
+Delete mktrainervi.dll from: ||| mktrainervi.dll şuradan silinsin:
+Delete the VR mod (your .toml settings are kept) from: ||| VR mod şuradan silinsin (.toml ayarların korunur):
+Delete the Sawgrass launcher? Its own settings are kept. ||| Sawgrass başlatıcısı silinsin mi? Kendi ayarları korunur.
+None of the supported runners is installed. ||| Desteklenen runner'ların hiçbiri kurulu değil.
+Downloads the newest mktrainervi.dll. ||| En yeni mktrainervi.dll dosyasını indirir.
+Choose a version to download: ||| İndirilecek sürümü seç:
 PC Specific and Fixes ||| PC'ye Özel ve Düzeltmeler
 Game folder ||| Oyun klasörü
 Game settings ||| Oyun ayarları
