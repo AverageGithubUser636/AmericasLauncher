@@ -37,11 +37,14 @@ public partial class MainWindow
         (BrandsCaption, CheckBrandsUpdate),
         (IPhoneCaption, CheckIPhoneUpdate),
         (GlareCaption, CheckGlareUpdate),
+        (SnowCaption, CheckSnowUpdate),
+        (GaragesCaption, CheckGaragesUpdate),
+        (HelpMeCaption, CheckHelpMeUpdate),
     ];
 
     private bool AnyModBusy() => _allModsBusy || _viseBusy || _wsBusy || _menyooBusy || _keroseneBusy || _viceXBusy
         || _x3GpsBusy || _lxBusy || _pandaBusy || _oberBusy || _auxViBusy || _modmeeBusy || _radioBusy || _exitGameBusy
-        || _jfBusy || _skipInputsBusy || _varIableBusy || _trueKeysBusy || _achBusy || _vimpBusy || _mkBusy || _vrBusy || _sawgrassBusy || _heroBusy || _zbgcBusy || _glareBusy || CarLogos.Busy || Miami.Busy;
+        || _jfBusy || _skipInputsBusy || _varIableBusy || _trueKeysBusy || _achBusy || _vimpBusy || _mkBusy || _vrBusy || _sawgrassBusy || _heroBusy || _zbgcBusy || _viseFileBusy || _snowBusy || CarLogos.Busy || Miami.Busy;
 
     private async void CheckAllMods_Click(object sender, RoutedEventArgs e) => await RunAllModsAsync(install: false);
 

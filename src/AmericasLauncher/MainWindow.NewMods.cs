@@ -108,6 +108,9 @@ public partial class MainWindow
         RefreshFolderModPanel(_config.VrModInstalled, _vrBusy, _vrLatestTag,
             VrInstallButton, VrCheckButton, VrDeleteButton, VrRunnersText, VrStatusText);
 
+        RefreshFolderModPanel(_config.SnowInstalled, _snowBusy, _snowLatestTag,
+            SnowInstallButton, SnowCheckButton, SnowDeleteButton, SnowRunnersText, SnowStatusText);
+
         var installed = File.Exists(SawgrassExe);
         SawgrassInstallButton.IsEnabled = SawgrassCheckButton.IsEnabled = !_sawgrassBusy;
         SawgrassLaunchButton.IsEnabled = SawgrassDeleteButton.IsEnabled = !_sawgrassBusy && installed;
