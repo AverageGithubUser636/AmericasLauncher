@@ -27,10 +27,20 @@ internal static class BogdyPackage
     public static string ExePath => Path.Combine(Root, Exe);
 
     public const string NvidiaExe = "bogdy-cli.exe";
+    public const string NvidiaNewExe = "victory-nvidia.exe";
     public static string NvidiaRoot => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "victory-bogdy-n");
     public static string RootFor(bool nvidia) => nvidia ? NvidiaRoot : Root;
     public static string ExeFor(bool nvidia) => nvidia ? NvidiaExe : Exe;
-    public static string ExePathFor(bool nvidia) => Path.Combine(RootFor(nvidia), ExeFor(nvidia));
+    public static string ExePathFor(bool nvidia)
+    {
+        var root = RootFor(nvidia);
+        if (nvidia)
+        {
+            var next = Path.Combine(root, NvidiaNewExe);
+            if (File.Exists(next)) return next;
+        }
+        return Path.Combine(root, ExeFor(nvidia));
+    }
 
     /// <summary>The F10 menu's settings file (the Game Settings window reads and writes it).</summary>
     public static string SettingsIni => Path.Combine(Root, "data", "7952987A", "settings.ini");
@@ -166,7 +176,9 @@ internal static class BogdyPackage
             var staging = Path.Combine(work, "package");
             ZipFile.ExtractToDirectory(zip, staging);
             File.Delete(zip);
-            var source = FindPackageRoot(staging, ExeFor(nvidia)) ?? throw new InvalidDataException($"{ExeFor(nvidia)} is not in the package.");
+            var source = (nvidia ? FindPackageRoot(staging, NvidiaNewExe) : null)
+                         ?? FindPackageRoot(staging, ExeFor(nvidia))
+                         ?? throw new InvalidDataException(nvidia ? $"{NvidiaNewExe} / {NvidiaExe} is not in the package." : $"{ExeFor(nvidia)} is not in the package.");
 
             log($"Copying into {root}...");
             Directory.CreateDirectory(root);
