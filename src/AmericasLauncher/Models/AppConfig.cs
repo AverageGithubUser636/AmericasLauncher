@@ -226,6 +226,9 @@ public sealed class AppConfig
     /// <summary>MK Trainer VI: runner ID -> installed release tag.</summary>
     public Dictionary<string, string> MkTrainerInstalled { get; set; } = new();
 
+    /// <summary>Superhero Mod (SuperGTA): runner ID -> installed release tag.</summary>
+    public Dictionary<string, string> SuperheroInstalled { get; set; } = new();
+
     /// <summary>VR Mod: runner ID -> installed release tag.</summary>
     public Dictionary<string, string> VrModInstalled { get; set; } = new();
 

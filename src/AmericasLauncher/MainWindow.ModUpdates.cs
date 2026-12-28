@@ -32,12 +32,12 @@ public partial class MainWindow
         ("JF PC Native Controls", CheckJfUpdate), ("Skip Player Inputs", CheckSkipInputsUpdate),
         ("VarIable Weather Everywhere", CheckVarIableUpdate), ("Truekeys for Vodka", CheckTrueKeysUpdate),
         ("SumoNoir Achievements", CheckAchievementsUpdate), ("VI:MP", CheckVimpUpdate),
-        (MkCaption, CheckMkUpdate), (VrCaption, CheckVrUpdate), (SawgrassCaption, CheckSawgrassUpdate),
+        (MkCaption, CheckMkUpdate), (VrCaption, CheckVrUpdate), (HeroCaption, CheckSuperheroUpdate), (SawgrassCaption, CheckSawgrassUpdate),
     ];
 
     private bool AnyModBusy() => _allModsBusy || _viseBusy || _wsBusy || _menyooBusy || _keroseneBusy || _viceXBusy
         || _x3GpsBusy || _lxBusy || _pandaBusy || _oberBusy || _auxViBusy || _modmeeBusy || _radioBusy || _exitGameBusy
-        || _jfBusy || _skipInputsBusy || _varIableBusy || _trueKeysBusy || _achBusy || _vimpBusy || _mkBusy || _vrBusy || _sawgrassBusy;
+        || _jfBusy || _skipInputsBusy || _varIableBusy || _trueKeysBusy || _achBusy || _vimpBusy || _mkBusy || _vrBusy || _sawgrassBusy || _heroBusy;
 
     private async void CheckAllMods_Click(object sender, RoutedEventArgs e) => await RunAllModsAsync(install: false);
 

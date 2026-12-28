@@ -2421,6 +2421,11 @@ Delete the Sawgrass launcher? Its own settings are kept. ||| Sawgrass başlatıc
 None of the supported runners is installed. ||| Desteklenen runner'ların hiçbiri kurulu değil.
 Downloads the newest mktrainervi.dll. ||| En yeni mktrainervi.dll dosyasını indirir.
 Choose a version to download: ||| İndirilecek sürümü seç:
+A single-player superhero mod: levitate, fly at high speed, punch, use heat vision, and grab and throw people and cars. It is a VISE mod, so the runner needs Vise Mod first. Install opens the mod's own installer in a console window for each runner you choose; answer its questions there. In the game, M opens its menu (on a controller, RB + D-pad Up): choose Powers there, or press P to turn the powers on and off. Delete runs the mod's own remover. ||| Tek oyunculu bir süper kahraman modu: havada süzül, çok hızlı uç, yumruk at, ısı görüşü kullan, insanları ve arabaları tutup fırlat. Bir VISE modudur, bu yüzden önce runner'a Vise Mod kurulmalı. Kur, seçtiğin her runner için modun kendi kurucusunu konsol penceresinde açar; sorularını orada yanıtla. Oyunda menüsü M ile açılır (kontrolcüde RB + D-pad Yukarı): oradan Powers'ı seç ya da güçleri açıp kapatmak için P'ye bas. Silme tuşu modun kendi kaldırıcısını çalıştırır.
+Single player only. Windows may ask whether to run the installer. ||| Yalnızca tek oyunculu. Windows kurucuyu çalıştırmak isteyip istemediğini sorabilir.
+Works with: the runners Vise Mod supports ||| Uyumlu: Vise Mod'un desteklediği runner'lar
+VISE is not installed. Install Vise Mod (Trainers group) into a runner first. ||| VISE yüklü değil. Önce bir runner'a Vise Mod (Trainers grubu) kur.
+Install the Superhero Mod into: ||| Superhero Mod şuraya kurulsun:
 PC Specific and Fixes ||| PC'ye Özel ve Düzeltmeler
 Game folder ||| Oyun klasörü
 Game settings ||| Oyun ayarları
