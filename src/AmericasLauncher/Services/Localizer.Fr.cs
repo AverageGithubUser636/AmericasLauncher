@@ -2705,5 +2705,24 @@ Updated: ||| Mis à jour :
 Could not check or update: ||| Impossible de vérifier ou de mettre à jour :
 All installed mods are up to date. ||| Tous les mods installés sont à jour.
 Music in the game's radio ||| De la musique dans la radio du jeu
+AI NPCs (VISE plugin) ||| PNJ IA (plugin VISE)
+AI NPCs for GTA VI story mode ||| PNJ IA pour le mode histoire de GTA VI
+ViceNET is a VISE plugin. Vise Mod must be installed in the runner first. ||| ViceNET est un plugin VISE. Vise Mod doit d'abord être installé dans le runner.
+NPC styles in shops ||| Styles de PNJ en boutique
+NPC styles and clothes in shops ||| Styles et vêtements de PNJ en boutique
+ExtendedShops is a VISE plugin (0.9.8+). Vise Mod must be installed in the runner first. ||| ExtendedShops est un plugin VISE (0.9.8+). Vise Mod doit d'abord être installé dans le runner.
+TRAP phone app ||| Application téléphone TRAP
+TRAP phone app & street career ||| Application téléphone TRAP et carrière de rue
+VICEHUSTLING is a VISE plugin. Vise Mod must be installed in the runner first. ||| VICEHUSTLING est un plugin VISE. Vise Mod doit d'abord être installé dans le runner.
+More phone app slots ||| Plus d'emplacements d'applis
+64 custom phone app slots ||| 64 emplacements d'applis personnalisées
+VISE More Tiles is a VISE plugin. Vise Mod must be installed in the runner first. ||| VISE More Tiles est un plugin VISE. Vise Mod doit d'abord être installé dans le runner.
+Emote wheel (VISE plugin) ||| Roue d'emotes (plugin VISE)
+157 emotes, wheel & party mode ||| 157 emotes, roue et mode fête
+VI Emotes is a VISE plugin. The latest Vise Mod must be installed in the runner first. ||| VI Emotes est un plugin VISE. La dernière version de Vise Mod doit d'abord être installée dans le runner.
+Classic (3.x) | Native ||| Classique (3.x) | Natif
+Suspect is not installed. Click Install first. ||| Suspect n'est pas installé. Cliquez d'abord sur Installer.
+Use Suspect Classic (3.x) ||| Utiliser Suspect Classic (3.x)
+Use Suspect Native ||| Utiliser Suspect Native
 """;
 }

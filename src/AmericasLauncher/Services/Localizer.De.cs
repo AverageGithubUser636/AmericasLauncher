@@ -2686,5 +2686,29 @@ Updated: ||| Aktualisiert:
 Could not check or update: ||| Prüfen oder Aktualisieren fehlgeschlagen:
 All installed mods are up to date. ||| Alle installierten Mods sind aktuell.
 Music in the game's radio ||| Musik im Spielradio
+AI NPCs (VISE plugin) ||| KI-NPCs (VISE-Plugin)
+AI NPCs for GTA VI story mode ||| KI-NPCs für den GTA-VI-Story-Modus
+ViceNET is a VISE plugin. Vise Mod must be installed in the runner first. ||| ViceNET ist ein VISE-Plugin. Vise Mod muss zuerst im Runner installiert sein.
+NPC styles in shops ||| NPC-Stile in Geschäften
+NPC styles and clothes in shops ||| NPC-Stile und Kleidung in Geschäften
+ExtendedShops is a VISE plugin (0.9.8+). Vise Mod must be installed in the runner first. ||| ExtendedShops ist ein VISE-Plugin (0.9.8+). Vise Mod muss zuerst im Runner installiert sein.
+TRAP phone app ||| TRAP-Handy-App
+TRAP phone app & street career ||| TRAP-Handy-App & Straßenkarriere
+VICEHUSTLING is a VISE plugin. Vise Mod must be installed in the runner first. ||| VICEHUSTLING ist ein VISE-Plugin. Vise Mod muss zuerst im Runner installiert sein.
+More phone app slots ||| Mehr Handy-App-Plätze
+64 custom phone app slots ||| 64 benutzerdefinierte Handy-App-Plätze
+VISE More Tiles is a VISE plugin. Vise Mod must be installed in the runner first. ||| VISE More Tiles ist ein VISE-Plugin. Vise Mod muss zuerst im Runner installiert sein.
+Emote wheel (VISE plugin) ||| Emote-Rad (VISE-Plugin)
+157 emotes, wheel & party mode ||| 157 Emotes, Rad & Party-Modus
+VI Emotes is a VISE plugin. The latest Vise Mod must be installed in the runner first. ||| VI Emotes ist ein VISE-Plugin. Die neueste Vise Mod muss zuerst im Runner installiert sein.
+Classic (3.x) | Native ||| Klassisch (3.x) | Nativ
+Suspect is not installed. Click Install first. ||| Suspect ist nicht installiert. Klicke zuerst auf Installieren.
+Use Suspect Classic (3.x) ||| Suspect Classic (3.x) verwenden
+Use Suspect Native ||| Suspect Native verwenden
+ViceNET gives NPCs in GTA VI story mode AI conversations, voices, memory, relationships, daily schedules, and phone texting. It installs ViceNet-*-vise.zip from GitHub Releases into each chosen runner's mods folder. ||| ViceNET verleiht NPCs im GTA-VI-Story-Modus KI-Gespräche, Stimmen, Erinnerungen, Beziehungen, Tagesabläufe und SMS. Installiert ViceNet-*-vise.zip aus den GitHub Releases in den mods-Ordner jedes gewählten Runners.
+ExtendedShops adds over 6,400 NPC styles and 27,800 pieces of NPC clothing to GTA VI's own barber, tattoo studio, nail salon, and clothing stores, unlocked right inside the game and saved with your save. It also lets you play as one of over 200 story characters with your own clothes, money, and save. Install extracts ExtendedShops-*.zip from GitHub Releases into each chosen runner's mods folder. ||| ExtendedShops fügt über 6.400 NPC-Stile und 27.800 NPC-Kleidungsstücke zu den Friseuren, Tattoostudios, Nagelstudios und Bekleidungsgeschäften von GTA VI hinzu. Außerdem kannst du als einer von über 200 Story-Charakteren spielen. Install entpackt ExtendedShops-*.zip aus den GitHub Releases in den mods-Ordner jedes gewählten Runners.
+VICEHUSTLING adds the TRAP phone app and a free-roam street career to GTA VI story mode: take orders by text and call, meet plugs, run 22 gang blocks, manage trap houses, hire crews, and evade heat and undercover police. Install extracts VICEHUSTLING-*.zip from GitHub Releases into each chosen runner's mods folder. ||| VICEHUSTLING fügt dem GTA-VI-Story-Modus die TRAP-Handy-App und eine Straßenkarriere hinzu: Bestellungen per SMS/Anruf, 22 Gang-Viertel, Trap Houses, Crews und Undercover-Polizei. Install entpackt VICEHUSTLING-*.zip aus den GitHub Releases in den mods-Ordner jedes gewählten Runners.
+VISE More Tiles raises the iFruit phone app registry limit from 32 to 64 custom tiles and removes the stock-screen clone collision check in memory, allowing many modded phone apps to coexist cleanly across multiple home screen pages. Install drops vise-more-tiles.asi into each chosen runner's plugins folder. ||| VISE More Tiles erhöht das Limit der iFruit-Handy-App-Registrierung von 32 auf 64 benutzerdefinierte Kacheln und entfernt die Kollisionsprüfung im Speicher. Install kopiert vise-more-tiles.asi in den plugins-Ordner jedes gewählten Runners.
+VI Emotes adds a Fortnite-style emote wheel with 157 emotes (20 wheel pages), synced group and squad emotes, Conga Line (C or R3 + D-Pad Up), and Party Mode (up to 500 NPCs) powered by a native C++20 pose engine (vi-emotes-pose.asi) with 2-bone Foot IK, cloth/expression sync, and gapless audio. Install extracts the full VI-Emotes-*.zip into each chosen runner's VISE root folder (plugins\ and scripts\). ||| VI Emotes fügt ein Emote-Rad mit 157 Emotes (20 Seiten), synchronisierten Gruppen-Emotes, Conga Line und Party-Modus (bis zu 500 NPCs) mit nativer C++20-Pose-Engine (vi-emotes-pose.asi) hinzu. Install entpackt das vollständige VI-Emotes-*.zip in den VISE-Stammordner (plugins\ und scripts\) jedes gewählten Runners.
 """;
 }
