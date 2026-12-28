@@ -3296,6 +3296,18 @@
                                             </StackPanel>
                                         </DockPanel>
                                     </RadioButton>
+                                    <RadioButton x:Name="ModPickHelpMe" GroupName="ModPicks" Style="{StaticResource ModPickCard}" Checked="ModPick_Checked">
+                                        <DockPanel>
+                                            <Border DockPanel.Dock="Right" Tag="new:helpme" Background="{DynamicResource Badge.InfoSurface}" CornerRadius="4" Padding="6,1" Margin="8,0,0,0" VerticalAlignment="Center">
+                                                <TextBlock Text="New" FontSize="{StaticResource Type.Caption}" FontWeight="SemiBold" Foreground="{DynamicResource Badge.InfoText}"/>
+                                            </Border>
+                                            <Border DockPanel.Dock="Left" Style="{StaticResource ModTile}" Background="{StaticResource Mod.PhoneApps}"><TextBlock Text="&#xE717;" Style="{StaticResource ModTileGlyph}"/></Border>
+                                            <StackPanel VerticalAlignment="Center">
+                                                <TextBlock Text="Help Me-911" FontSize="{StaticResource Type.Body}" FontWeight="SemiBold" Foreground="{DynamicResource Text.Heading}" TextTrimming="CharacterEllipsis"/>
+                                                <TextBlock Text="{Binding Text, ElementName=HelpMeRunnersText}" FontSize="{StaticResource Type.Small}" Foreground="{DynamicResource Text.Secondary}" Margin="0,2,0,0" TextTrimming="CharacterEllipsis"/>
+                                            </StackPanel>
+                                        </DockPanel>
+                                    </RadioButton>
                                     </WrapPanel>
                                     </StackPanel>
                                     <StackPanel x:Name="ModGroupFun" Margin="0,0,0,14">
@@ -3346,18 +3358,6 @@
                                             <StackPanel VerticalAlignment="Center">
                                                 <TextBlock Text="Real Brands VI" FontSize="{StaticResource Type.Body}" FontWeight="SemiBold" Foreground="{DynamicResource Text.Heading}" TextTrimming="CharacterEllipsis"/>
                                                 <TextBlock Text="{Binding Text, ElementName=BrandsRunnersText}" FontSize="{StaticResource Type.Small}" Foreground="{DynamicResource Text.Secondary}" Margin="0,2,0,0" TextTrimming="CharacterEllipsis"/>
-                                            </StackPanel>
-                                        </DockPanel>
-                                    </RadioButton>
-                                    <RadioButton x:Name="ModPickHelpMe" GroupName="ModPicks" Style="{StaticResource ModPickCard}" Checked="ModPick_Checked">
-                                        <DockPanel>
-                                            <Border DockPanel.Dock="Right" Tag="new:helpme" Background="{DynamicResource Badge.InfoSurface}" CornerRadius="4" Padding="6,1" Margin="8,0,0,0" VerticalAlignment="Center">
-                                                <TextBlock Text="New" FontSize="{StaticResource Type.Caption}" FontWeight="SemiBold" Foreground="{DynamicResource Badge.InfoText}"/>
-                                            </Border>
-                                            <Border DockPanel.Dock="Left" Style="{StaticResource ModTile}" Background="{StaticResource Mod.Fun}"><TextBlock Text="&#xE717;" Style="{StaticResource ModTileGlyph}"/></Border>
-                                            <StackPanel VerticalAlignment="Center">
-                                                <TextBlock Text="Help Me-911" FontSize="{StaticResource Type.Body}" FontWeight="SemiBold" Foreground="{DynamicResource Text.Heading}" TextTrimming="CharacterEllipsis"/>
-                                                <TextBlock Text="{Binding Text, ElementName=HelpMeRunnersText}" FontSize="{StaticResource Type.Small}" Foreground="{DynamicResource Text.Secondary}" Margin="0,2,0,0" TextTrimming="CharacterEllipsis"/>
                                             </StackPanel>
                                         </DockPanel>
                                     </RadioButton>
@@ -3715,7 +3715,7 @@
                                                 <DockPanel>
                                                     <Button DockPanel.Dock="Right" x:Name="HelpMeInstallButton" Style="{StaticResource CompactPrimaryButton}" Content="Install"
                                                         Height="40" MinWidth="132" Margin="16,0,0,0" VerticalAlignment="Center" Click="HelpMeInstall_Click"/>
-                                                    <Border DockPanel.Dock="Left" Style="{StaticResource ModTile}" Width="56" Height="56" CornerRadius="14" Margin="0,0,16,0" Background="{StaticResource Mod.Fun}"><TextBlock Text="&#xE717;" Style="{StaticResource ModTileGlyph}" FontSize="24"/></Border>
+                                                    <Border DockPanel.Dock="Left" Style="{StaticResource ModTile}" Width="56" Height="56" CornerRadius="14" Margin="0,0,16,0" Background="{StaticResource Mod.PhoneApps}"><TextBlock Text="&#xE717;" Style="{StaticResource ModTileGlyph}" FontSize="24"/></Border>
                                                     <StackPanel VerticalAlignment="Center">
                                                         <TextBlock Text="Help Me-911" Style="{StaticResource PanelTitle}" TextWrapping="Wrap"/>
                                                         <TextBlock Text="Call 911 from your phone" Style="{StaticResource StatLabel}" Margin="0,2,0,0"/>
