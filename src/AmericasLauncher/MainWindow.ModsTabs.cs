@@ -46,7 +46,7 @@ public partial class MainWindow
         (FrameworkElement Pick, FrameworkElement Detail)[] mods =
         [
             (ModPickWorldSmith, ModDetailWorldSmith), (ModPickExitGame, ModDetailExitGame), (ModPickTrueKeys, ModDetailTrueKeys), (ModPickMenyoo, ModDetailMenyoo),
-            (ModPickRadio, ModDetailRadio), (ModPickModmee, ModDetailModmee), (ModPickAchievements, ModDetailAchievements), (ModPickKerosene, ModDetailKerosene), (ModPickVise, ModDetailVise), (ModPickOberDriver, ModDetailOberDriver), (ModPickViceNet, ModDetailViceNet), (ModPickExtendedShops, ModDetailExtendedShops),
+            (ModPickRadio, ModDetailRadio), (ModPickModmee, ModDetailModmee), (ModPickAchievements, ModDetailAchievements), (ModPickKerosene, ModDetailKerosene), (ModPickVise, ModDetailVise), (ModPickOberDriver, ModDetailOberDriver), (ModPickViceNet, ModDetailViceNet), (ModPickExtendedShops, ModDetailExtendedShops), (ModPickViceHustling, ModDetailViceHustling), (ModPickMoreAppSlots, ModDetailMoreAppSlots),
             (ModPickVarIable, ModDetailVarIable), (ModPickVimp, ModDetailVimp), (ModPickLeonida, ModDetailLeonida),
             (ModPickPandaMart, ModDetailPandaMart), (ModPickJfPcNativeControls, ModDetailJfPcNativeControls), (ModPickSkipInputs, ModDetailSkipInputs), (ModPickViceX, ModDetailViceX), (ModPickX3Gps, ModDetailX3Gps),
             (ModPickAuxVi, ModDetailAuxVi),

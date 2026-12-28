@@ -3278,6 +3278,30 @@
                                     <StackPanel x:Name="ModGroupPhone" Margin="0,0,0,14">
                                     <TextBlock Text="Phone Apps" FontSize="{StaticResource Type.Small}" FontWeight="SemiBold" Foreground="{DynamicResource Text.Secondary}" Margin="2,0,0,6"/>
                                     <WrapPanel ItemWidth="280">
+                                    <RadioButton x:Name="ModPickViceHustling" GroupName="ModPicks" Style="{StaticResource ModPickCard}" Checked="ModPick_Checked">
+                                        <DockPanel>
+                                            <Border DockPanel.Dock="Right" Background="{DynamicResource Badge.InfoSurface}" CornerRadius="4" Padding="6,1" Margin="8,0,0,0" VerticalAlignment="Center">
+                                                <TextBlock Text="New" FontSize="{StaticResource Type.Caption}" FontWeight="SemiBold" Foreground="{DynamicResource Badge.InfoText}"/>
+                                            </Border>
+                                            <Border DockPanel.Dock="Left" Style="{StaticResource ModTile}" Background="{StaticResource Mod.PhoneApps}"><TextBlock Text="&#xE8C7;" Style="{StaticResource ModTileGlyph}"/></Border>
+                                            <StackPanel VerticalAlignment="Center">
+                                                <TextBlock Text="VICEHUSTLING" FontSize="{StaticResource Type.Body}" FontWeight="SemiBold" Foreground="{DynamicResource Text.Heading}" TextTrimming="CharacterEllipsis"/>
+                                                <TextBlock Text="TRAP phone app" FontSize="{StaticResource Type.Small}" Foreground="{DynamicResource Text.Secondary}" Margin="0,2,0,0" TextTrimming="CharacterEllipsis"/>
+                                            </StackPanel>
+                                        </DockPanel>
+                                    </RadioButton>
+                                    <RadioButton x:Name="ModPickMoreAppSlots" GroupName="ModPicks" Style="{StaticResource ModPickCard}" Checked="ModPick_Checked">
+                                        <DockPanel>
+                                            <Border DockPanel.Dock="Right" Background="{DynamicResource Badge.InfoSurface}" CornerRadius="4" Padding="6,1" Margin="8,0,0,0" VerticalAlignment="Center">
+                                                <TextBlock Text="New" FontSize="{StaticResource Type.Caption}" FontWeight="SemiBold" Foreground="{DynamicResource Badge.InfoText}"/>
+                                            </Border>
+                                            <Border DockPanel.Dock="Left" Style="{StaticResource ModTile}" Background="{StaticResource Mod.PhoneApps}"><TextBlock Text="&#xE80A;" Style="{StaticResource ModTileGlyph}"/></Border>
+                                            <StackPanel VerticalAlignment="Center">
+                                                <TextBlock Text="VISE More Tiles" FontSize="{StaticResource Type.Body}" FontWeight="SemiBold" Foreground="{DynamicResource Text.Heading}" TextTrimming="CharacterEllipsis"/>
+                                                <TextBlock Text="More phone app slots" FontSize="{StaticResource Type.Small}" Foreground="{DynamicResource Text.Secondary}" Margin="0,2,0,0" TextTrimming="CharacterEllipsis"/>
+                                            </StackPanel>
+                                        </DockPanel>
+                                    </RadioButton>
                                     <RadioButton x:Name="ModPickLeonida" GroupName="ModPicks" Style="{StaticResource ModPickCard}" Checked="ModPick_Checked">
                                         <DockPanel>
                                             <Border DockPanel.Dock="Left" Style="{StaticResource ModTile}" Background="{StaticResource Mod.PhoneApps}"><TextBlock Text="&#xE8F1;" Style="{StaticResource ModTileGlyph}"/></Border>
@@ -3987,6 +4011,64 @@
                                                 <TextBlock Text="About" Style="{StaticResource CardHeading}"/>
                                                 <TextBlock TextWrapping="Wrap" FontSize="{StaticResource Type.Body}" Foreground="{DynamicResource Text.Body}" LineHeight="21" MaxWidth="640" HorizontalAlignment="Left" Margin="0,8,0,0" Text="Sawgrass is an unofficial fan-made multiplayer platform. Its launcher lists servers: pick one and press Play, and it downloads and checks the files that server needs. Friends can join a server with its SG- code, and you can host your own on a Linux server. Install downloads SawgrassLauncher.exe and Launch opens it. You need your own copy of the game that already reaches free roam."/>
                                                 <TextBlock TextWrapping="Wrap" FontSize="{StaticResource Type.Body}" Foreground="{DynamicResource Status.Attention}" Margin="0,12,0,0" Text="Unofficial and early. The launcher updates itself."/>
+                                            </StackPanel>
+                                        </Border>
+                                        <Border x:Name="ModDetailViceHustling" Visibility="Collapsed" Padding="24,22,24,22" BorderBrush="{DynamicResource Border.Divider}" BorderThickness="0">
+                                            <StackPanel>
+                                                <DockPanel>
+                                                    <Button DockPanel.Dock="Right" x:Name="ViceHustlingInstallButton" Style="{StaticResource CompactPrimaryButton}" Content="Install" Height="40" MinWidth="132" Margin="16,0,0,0" VerticalAlignment="Center" Click="ViceHustlingInstall_Click"/>
+                                                    <Border DockPanel.Dock="Left" Style="{StaticResource ModTile}" Width="56" Height="56" CornerRadius="14" Margin="0,0,16,0" Background="{StaticResource Mod.PhoneApps}"><TextBlock Text="&#xE8C7;" Style="{StaticResource ModTileGlyph}" FontSize="24"/></Border>
+                                                    <StackPanel VerticalAlignment="Center">
+                                                        <TextBlock Text="VICEHUSTLING" Style="{StaticResource PanelTitle}" TextWrapping="Wrap"/>
+                                                        <TextBlock Text="TRAP phone app &amp; street career" Style="{StaticResource StatLabel}" Margin="0,2,0,0"/>
+                                                    </StackPanel>
+                                                </DockPanel>
+                                                <Border Background="{DynamicResource Surface.Inset}" CornerRadius="12" Padding="16,14" Margin="0,18,0,0">
+                                                    <DockPanel>
+                                                        <TextBlock DockPanel.Dock="Left" Text="&#xE7B8;" FontFamily="{DynamicResource Font.Icon}" FontWeight="Normal" TextOptions.TextFormattingMode="Display" FontSize="13"
+                                                                   Foreground="{DynamicResource Text.Tertiary}" Margin="0,2,10,0" VerticalAlignment="Top"/>
+                                                        <TextBlock x:Name="ViceHustlingStatusText" Style="{StaticResource PanelStatus}" Foreground="{DynamicResource Text.Muted}" TextWrapping="Wrap"/>
+                                                    </DockPanel>
+                                                </Border>
+                                                <WrapPanel Margin="-6,10,0,0">
+                                                    <Button x:Name="ViceHustlingCheckButton" Style="{StaticResource CompactDockButton}" Tag="&#xE895;" Content="Check for updates" Margin="4,2,0,2" Click="ViceHustlingCheck_Click"/>
+                                                    <Button x:Name="ViceHustlingGitHubButton" Style="{StaticResource CompactDockButton}" Tag="&#xE8A7;" Content="GitHub" ToolTip="https://github.com/Sylvester404/VICEHUSTLING" Margin="4,2,0,2" Click="ViceHustlingGitHub_Click"/>
+                                                    <Button x:Name="ViceHustlingDeleteButton" Style="{StaticResource FolderRowDangerButton}" Tag="&#xE74D;" ToolTip="Remove VICEHUSTLING from the runners" Margin="4,2,0,2" Click="ViceHustlingDelete_Click"/>
+                                                </WrapPanel>
+                                                <Border Height="1" Background="{DynamicResource Border.Divider}" Margin="0,14,0,16"/>
+                                                <TextBlock Text="About" Style="{StaticResource CardHeading}"/>
+                                                <TextBlock Text="VICEHUSTLING adds the TRAP phone app and a free-roam street career to GTA VI story mode: take orders by text and call, meet plugs, run 22 gang blocks, manage trap houses, hire crews, and evade heat and undercover police. Install extracts VICEHUSTLING-*.zip from GitHub Releases into each chosen runner's mods folder." TextWrapping="Wrap" FontSize="{StaticResource Type.Body}" Foreground="{DynamicResource Text.Body}" LineHeight="21" MaxWidth="640" HorizontalAlignment="Left" Margin="0,8,0,0"/>
+                                                <TextBlock Text="VICEHUSTLING is a VISE plugin. Vise Mod must be installed in the runner first." TextWrapping="Wrap" FontSize="{StaticResource Type.Body}" Foreground="#FFD60A" FontWeight="SemiBold" LineHeight="21" MaxWidth="640" HorizontalAlignment="Left" Margin="0,8,0,0"/>
+                                                <TextBlock Text="Works with: Vodka, Vodka-RDNA, Vodka Continued, Larpcity (Community), Larp More Better, Larp-AMD, MiniXS, Gimzzy, ReVIctory, Darner, VIctory - Bogdy, Tequila, Suspect" FontSize="{StaticResource Type.Body}" Foreground="{DynamicResource Text.Body}" TextWrapping="Wrap" Margin="0,12,0,0"/>
+                                            </StackPanel>
+                                        </Border>
+                                        <Border x:Name="ModDetailMoreAppSlots" Visibility="Collapsed" Padding="24,22,24,22" BorderBrush="{DynamicResource Border.Divider}" BorderThickness="0">
+                                            <StackPanel>
+                                                <DockPanel>
+                                                    <Button DockPanel.Dock="Right" x:Name="MoreAppSlotsInstallButton" Style="{StaticResource CompactPrimaryButton}" Content="Install" Height="40" MinWidth="132" Margin="16,0,0,0" VerticalAlignment="Center" Click="MoreAppSlotsInstall_Click"/>
+                                                    <Border DockPanel.Dock="Left" Style="{StaticResource ModTile}" Width="56" Height="56" CornerRadius="14" Margin="0,0,16,0" Background="{StaticResource Mod.PhoneApps}"><TextBlock Text="&#xE80A;" Style="{StaticResource ModTileGlyph}" FontSize="24"/></Border>
+                                                    <StackPanel VerticalAlignment="Center">
+                                                        <TextBlock Text="VISE More Tiles" Style="{StaticResource PanelTitle}" TextWrapping="Wrap"/>
+                                                        <TextBlock Text="64 custom phone app slots" Style="{StaticResource StatLabel}" Margin="0,2,0,0"/>
+                                                    </StackPanel>
+                                                </DockPanel>
+                                                <Border Background="{DynamicResource Surface.Inset}" CornerRadius="12" Padding="16,14" Margin="0,18,0,0">
+                                                    <DockPanel>
+                                                        <TextBlock DockPanel.Dock="Left" Text="&#xE7B8;" FontFamily="{DynamicResource Font.Icon}" FontWeight="Normal" TextOptions.TextFormattingMode="Display" FontSize="13"
+                                                                   Foreground="{DynamicResource Text.Tertiary}" Margin="0,2,10,0" VerticalAlignment="Top"/>
+                                                        <TextBlock x:Name="MoreAppSlotsStatusText" Style="{StaticResource PanelStatus}" Foreground="{DynamicResource Text.Muted}" TextWrapping="Wrap"/>
+                                                    </DockPanel>
+                                                </Border>
+                                                <WrapPanel Margin="-6,10,0,0">
+                                                    <Button x:Name="MoreAppSlotsCheckButton" Style="{StaticResource CompactDockButton}" Tag="&#xE895;" Content="Check for updates" Margin="4,2,0,2" Click="MoreAppSlotsCheck_Click"/>
+                                                    <Button x:Name="MoreAppSlotsGitHubButton" Style="{StaticResource CompactDockButton}" Tag="&#xE8A7;" Content="GitHub" ToolTip="https://github.com/grosskeks/More-App-slots" Margin="4,2,0,2" Click="MoreAppSlotsGitHub_Click"/>
+                                                    <Button x:Name="MoreAppSlotsDeleteButton" Style="{StaticResource FolderRowDangerButton}" Tag="&#xE74D;" ToolTip="Remove VISE More Tiles from the runners" Margin="4,2,0,2" Click="MoreAppSlotsDelete_Click"/>
+                                                </WrapPanel>
+                                                <Border Height="1" Background="{DynamicResource Border.Divider}" Margin="0,14,0,16"/>
+                                                <TextBlock Text="About" Style="{StaticResource CardHeading}"/>
+                                                <TextBlock Text="VISE More Tiles raises the iFruit phone app registry limit from 32 to 64 custom tiles and removes the stock-screen clone collision check in memory, allowing many modded phone apps to coexist cleanly across multiple home screen pages. Install drops vise-more-tiles.asi into each chosen runner's plugins folder." TextWrapping="Wrap" FontSize="{StaticResource Type.Body}" Foreground="{DynamicResource Text.Body}" LineHeight="21" MaxWidth="640" HorizontalAlignment="Left" Margin="0,8,0,0"/>
+                                                <TextBlock Text="VISE More Tiles is a VISE plugin. Vise Mod must be installed in the runner first." TextWrapping="Wrap" FontSize="{StaticResource Type.Body}" Foreground="#FFD60A" FontWeight="SemiBold" LineHeight="21" MaxWidth="640" HorizontalAlignment="Left" Margin="0,8,0,0"/>
+                                                <TextBlock Text="Works with: Vodka, Vodka-RDNA, Vodka Continued, Larpcity (Community), Larp More Better, Larp-AMD, MiniXS, Gimzzy, ReVIctory, Darner, VIctory - Bogdy, Tequila, Suspect" FontSize="{StaticResource Type.Body}" Foreground="{DynamicResource Text.Body}" TextWrapping="Wrap" Margin="0,12,0,0"/>
                                             </StackPanel>
                                         </Border>
                                         <Border x:Name="ModDetailExtendedShops" Visibility="Collapsed" Padding="24,22,24,22" BorderBrush="{DynamicResource Border.Divider}" BorderThickness="0">
