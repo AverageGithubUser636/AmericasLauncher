@@ -2721,5 +2721,8 @@ Updated: ||| Güncellendi:
 Could not check or update: ||| Denetlenemedi veya güncellenemedi:
 All installed mods are up to date. ||| Yüklü tüm modlar güncel.
 Music in the game's radio ||| Oyunun radyosunda müzik
+Real names and logos ||| Gerçek isimler ve logolar
+Needs VISE 1.0.0 or newer and game build 1.0.2.1. The download is large. Pictures cannot load when the runner folder is on drive G:. ||| VISE 1.0.0 veya üstü ve oyun sürümü 1.0.2.1 gerekir. İndirme boyutu büyüktür. Runner klasörü G: sürücüsündeyse resimler yüklenemez.
+Puts real brands on the things the game made up: real car, bike, boat, helicopter, gun and clothing names, real badges on 3D cars, and real clothes, shoes, team jerseys, drinks, snacks and ammo boxes. It is a VISE mod, so only runners with VISE installed are offered. Install copies it into the folder with vise_core.dll of each runner you pick, in a console window: press Enter when it is done. Your game files are not changed. Delete runs the mod's own uninstaller. ||| Oyunun uydurma markalarını gerçekleriyle değiştirir: gerçek araba, motosiklet, tekne, helikopter, silah ve kıyafet isimleri, 3D arabalarda gerçek logolar ve gerçek kıyafet, ayakkabı, takım forması, içecek, atıştırmalık ve mermi kutuları. Bir VISE modudur, bu yüzden yalnızca VISE kurulu runner'lar sunulur. Install, modu seçtiğiniz her runner'ın vise_core.dll bulunan klasörüne bir konsol penceresinde kurar: bitince Enter'a basın. Oyun dosyalarınız değiştirilmez. Silme, modun kendi kaldırıcısını çalıştırır.
 """;
 }

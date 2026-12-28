@@ -34,11 +34,12 @@ public partial class MainWindow
         ("SumoNoir Achievements", CheckAchievementsUpdate), ("VI:MP", CheckVimpUpdate),
         (MkCaption, CheckMkUpdate), (VrCaption, CheckVrUpdate), (HeroCaption, CheckSuperheroUpdate),
         ("Real Car Logos", CheckCarLogosUpdate), ("Welcome to Miami", CheckMiamiUpdate), (SawgrassCaption, CheckSawgrassUpdate),
+        (BrandsCaption, CheckBrandsUpdate),
     ];
 
     private bool AnyModBusy() => _allModsBusy || _viseBusy || _wsBusy || _menyooBusy || _keroseneBusy || _viceXBusy
         || _x3GpsBusy || _lxBusy || _pandaBusy || _oberBusy || _auxViBusy || _modmeeBusy || _radioBusy || _exitGameBusy
-        || _jfBusy || _skipInputsBusy || _varIableBusy || _trueKeysBusy || _achBusy || _vimpBusy || _mkBusy || _vrBusy || _sawgrassBusy || _heroBusy || CarLogos.Busy || Miami.Busy;
+        || _jfBusy || _skipInputsBusy || _varIableBusy || _trueKeysBusy || _achBusy || _vimpBusy || _mkBusy || _vrBusy || _sawgrassBusy || _heroBusy || _brandsBusy || CarLogos.Busy || Miami.Busy;
 
     private async void CheckAllMods_Click(object sender, RoutedEventArgs e) => await RunAllModsAsync(install: false);
 
