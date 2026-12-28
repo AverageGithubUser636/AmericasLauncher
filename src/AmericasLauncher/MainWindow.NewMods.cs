@@ -52,7 +52,7 @@ public partial class MainWindow
     private static readonly string[] ModFolderRunners =
     [
         RunnerIds.Darner, RunnerIds.Bogdy, RunnerIds.Vodka, RunnerIds.VodkaRdna, RunnerIds.VodkaContinued,
-        RunnerIds.CnfCommunity, RunnerIds.Lmb, RunnerIds.CnfAmd, RunnerIds.Tequila,
+        RunnerIds.CnfCommunity, RunnerIds.Lmb, RunnerIds.CnfAmd, RunnerIds.Tequila, RunnerIds.Suspect,
     ];
 
     private static List<string> InstalledKeys(Dictionary<string, string> record) =>
