@@ -32,6 +32,12 @@ internal static class BogdyPackage
     public static string ExeFor(bool nvidia) => nvidia ? NvidiaExe : Exe;
     public static string ExePathFor(bool nvidia) => Path.Combine(RootFor(nvidia), ExeFor(nvidia));
 
+    /// <summary>
+    /// Since V3.2 DELUXE the package's program only prepares the game. It makes the game's own program in this folder
+    /// (also called victory-amd.exe), starts it and exits, so the game runs on with no living parent.
+    /// </summary>
+    public static string NativeFolderFor(bool nvidia) => Path.Combine(RootFor(nvidia), "native");
+
     /// <summary>The F10 menu's settings file (the Game Settings window reads and writes it).</summary>
     public static string SettingsIni => Path.Combine(Root, "data", "7952987A", "settings.ini");
 
