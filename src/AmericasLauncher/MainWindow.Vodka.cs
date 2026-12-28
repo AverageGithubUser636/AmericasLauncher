@@ -916,17 +916,20 @@ public partial class MainWindow
             driver.IsEnabled = !busy && !RunnerOperationInProgress && VodkaProfileExe(profile) != null;
             close.IsEnabled = !applyingProfile;
             rows.Children.Clear();
-            var dir = VodkaOutputDir(profile);
+            var isSuspect = profile.Id == RunnerIds.Suspect;
+            var dir = isSuspect ? (SuspectPackage.IsInstalled(SuspectIsNative) ? SuspectPackage.DirFor(SuspectIsNative) : null) : VodkaOutputDir(profile);
             // The files are fetched by the source's own get-runtimes.ps1. Without the source the buttons are grey and
             // the reason is shown, instead of a click that seems to do nothing.
-            var hasSource = IsBogdy(profile)
+            var hasSource = IsBogdy(profile) || isSuspect
                 ? dir != null
                 : File.Exists(Path.Combine(RuntimeScriptRoot(profile), "scripts", "get-runtimes.ps1"));
             downloadAll.IsEnabled = !busy && hasSource;
             shaderReplace.IsEnabled = !busy && _launchCts == null && (!isRdna || hasSource);
             if (!hasSource)
             {
-                status.Text = IsBogdy(profile) ? "VIctory - Bogdy is not installed. Click Install / Update first." : $"{profile.DisplayName}'s source is not downloaded. Pick 'Install Stable' in the 'Install Source' menu first.";
+                status.Text = IsBogdy(profile) ? "VIctory - Bogdy is not installed. Click Install / Update first."
+                    : isSuspect ? "Suspect is not installed. Click Install first."
+                    : $"{profile.DisplayName}'s source is not downloaded. Pick 'Install Stable' in the 'Install Source' menu first.";
                 status.Foreground = Themed("Status.Attention");
             }
             foreach (var runtime in VodkaRuntimes)
