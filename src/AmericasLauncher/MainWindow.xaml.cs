@@ -156,6 +156,7 @@ public partial class MainWindow : Window
 
 
         Loaded += (_, _) => { LoadReleaseNotes(); UpdateOneClickState(); Localizer.ApplyAll(); };   // the launcher opens on Home
+        Loaded += (_, _) => SyncLmbGameDir();   // LMB reads its game folder from lmb.toml; refresh it from Settings (MainWindow.Lmb.cs)
         if (_runnerRegistry.SkippedProfiles.Count > 0) Loaded += ShowSkippedRunnerProfiles;
         ReadCommandLine(args);   // --play <runner> from a shortcut (MainWindow.CommandLine.cs)
         Loaded += async (_, _) => await AutoCheckUpdateAsync();
@@ -2705,6 +2706,7 @@ public partial class MainWindow : Window
         _configService.Save(_config);
         UpdateOneClickState();
         UpdateMissingPathsBanner();
+        SyncLmbGameDir();
     }
 
     private async void Launch_Click(object sender, RoutedEventArgs e)
