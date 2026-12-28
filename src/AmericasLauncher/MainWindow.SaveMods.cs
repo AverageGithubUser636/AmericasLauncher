@@ -129,13 +129,20 @@ public partial class MainWindow
         RefreshRadioPanel();
         RefreshModmeeState();
         RefreshVarIableState();
-        RefreshSixmState();
         RefreshVimpState();
         RefreshTrueKeysPanel();
         RefreshPandaMartPanel();
         RefreshJfPanel();
+        RefreshSkipInputsPanel();
         RefreshVisePanel();
         RefreshOberDriverPanel();
+        RefreshAuxViPanel();
+        RefreshNewModPanels();
+        RefreshHeroPanel();
+        RefreshZbgcPanels();
+        RefreshViseFilePanels();
+        RefreshLivingPanel();
+        RefreshCarswapPanels();
         // The mods folder is never created here: it appears only when the runner makes it (or on install).
         _modsFolder = Path.Combine(VictoryHome(), "mods");
         ModsPathBox.Text = _modsFolder;
@@ -246,7 +253,7 @@ public partial class MainWindow
                 MessageBoxButton.OK, MessageBoxImage.Information);
             return false;
         }
-        if (!ProtectedStoragePath(folder) && DedicatedModsFolder(folder)) return true;
+        if (!_storage.Protects(folder) && DedicatedModsFolder(folder)) return true;
         LocBox.Show("This location cannot be removed by the launcher.\n\n" + folder, "Mods",
             MessageBoxButton.OK, MessageBoxImage.Warning);
         return false;
@@ -263,7 +270,7 @@ public partial class MainWindow
             Environment.GetEnvironmentVariable("VICTORY_DATA_DIR"), Environment.GetEnvironmentVariable("DARNER_DATA_DIR"),
             Environment.GetEnvironmentVariable("LARP_DATA_DIR"), Environment.GetEnvironmentVariable("LARP_MNK_BINDINGS") };
         return ModsFolder.IsDedicated(folder, roots, protectedPaths.Concat(
-                _runnerRegistry.ProfilesWithSourceFolders.Select(RunnerService.SourceDir).Concat(LinkedFolders())));
+                _runnerRegistry.ProfilesWithSourceFolders.Select(RunnerService.SourceDir).Concat(StoragePaths.ProtectedFolders())));
     }
 
     private bool ConfirmClearMods(string folder, string runner)
@@ -360,7 +367,7 @@ public partial class MainWindow
         if (data == null)
         {
             // RDNA always gets its own default, even in a non-portable installation.
-            if (profile.Id == RunnerIds.VodkaRdna || Paths.IsPortable || !string.IsNullOrWhiteSpace(RunnerService.VodkaRoot)) return normal;
+            if (profile.Id is RunnerIds.VodkaRdna or RunnerIds.VodkaContinued || Paths.IsPortable || !string.IsNullOrWhiteSpace(RunnerService.VodkaRoot)) return normal;
             if (Environment.GetEnvironmentVariable("LARP_DATA_DIR") is { Length: > 0 } inherited)
                 return VodkaOptionPath(profile, inherited, expand: false);
         }

@@ -84,7 +84,7 @@ Up to date ||| به‌روز است
 New update available ||| به‌روزرسانی جدید در دسترس است
 Could not check for updates ||| بررسی به‌روزرسانی‌ها ممکن نشد
 Best with Both ||| مناسب برای هر دو
-Best with AMD ||| مناسب‌تر برای AMD
+One runner for both makers. It has an AMD | NVIDIA button at the top: it finds your card and opens the right edition. ||| یک رانر برای هر دو سازنده. بالای آن دکمه AMD | NVIDIA وجود دارد: کارت شما را پیدا می‌کند و نسخه مناسب را باز می‌کند.
 Best with Nvidia ||| مناسب‌تر برای Nvidia
 Best with Unknown ||| سازگاری نامشخص
 Custom GitHub Repository ||| مخزن دلخواه GitHub
@@ -1660,6 +1660,9 @@ Direct3D Agility SDK is missing. Download it in Runtime to enable Play. ||| Dire
 Downloads the newest stable MiniXS.exe. ||| جدیدترین نسخهٔ پایدار MiniXS.exe را دریافت می‌کند.
 More runners will be added in the future. ||| اجراکننده‌های بیشتری در آینده اضافه می‌شوند.
 Vodka - Nvidia Only ||| Vodka - فقط Nvidia
+Only for Nvidia ||| فقط برای Nvidia
+Experimental: Native PC renderer ||| آزمایشی: رندرر بومی PC
+Needs Vodka Continued 1.1.2 or newer. HDR, Ray Reconstruction, FSR, XeSS and mods do not work with it yet, and it crashes on some cards. Your saves are backed up before it starts. ||| به Vodka Continued 1.1.2 یا جدیدتر نیاز دارد. HDR، Ray Reconstruction، FSR، XeSS و مادها هنوز با آن کار نمی‌کنند و روی بعضی کارت‌ها از کار می‌افتد. پیش از اجرا از ذخیره‌ها پشتیبان گرفته می‌شود.
 Keyboard and mouse controls for Vodka, through the release's own installer. Install downloads the newest release and checks it. ||| کنترل با صفحه‌کلید و ماوس برای Vodka، از طریق نصب‌کنندهٔ خود نسخه. «نصب» جدیدترین نسخه را دریافت و بررسی می‌کند.
 Remove truekeys from Vodka ||| حذف truekeys از Vodka
 Trainer and Online Co-Op menu for DirectX 12 runners. Install asks which runner it is for. ||| منوی ترینر و بازی گروهی آنلاین (Co-Op) برای اجراکننده‌های DirectX 12. «نصب» می‌پرسد برای کدام اجراکننده است.
@@ -1940,16 +1943,13 @@ Edit your character in the game. Install asks which runner it is for. ||| شخص
 Latest release: {0} ||| آخرین انتشار: {0}
 Could not read latest version. ||| خواندن آخرین نسخه ممکن نشد.
 VarIable Weather Everywhere ||| VarIable Weather Everywhere
-FasterMP ||| FasterMP
 More varied weather ||| آب‌وهوای متنوع‌تر
 When this mod runs, Vodka's own Weather fix setting is turned off. ||| وقتی این مود اجرا می‌شود، تنظیم Weather fix خود Vodka خاموش می‌شود.
 Weather Settings ||| تنظیمات آب‌وهوا
 Opens VarIableWeather.ini in the mods folder. ||| فایل VarIableWeather.ini را در پوشه مودها باز می‌کند.
 Weather comes in spells: fair weather from the game, then unsettled weather of clouds, rain, thunder and storms. Install asks which runner it is for. Weather Settings edits VarIableWeather.ini (spell lengths, variance, hurricanes). ||| آب‌وهوا در دوره‌ها می‌آید: ابتدا آب‌وهوای خود بازی، سپس آب‌وهوای ناپایدار با ابر، باران، رعد و توفان. نصب می‌پرسد برای کدام runner است. تنظیمات آب‌وهوا فایل VarIableWeather.ini را ویرایش می‌کند (طول دوره‌ها، تنوع، طوفان‌های گردبادی).
-Press F8 in the game to open the FasterMP menu. Choose a server to join and play together. ||| در بازی F8 را بزنید تا منوی FasterMP باز شود. یک سرور انتخاب کنید و با هم بازی کنید.
 Host server ||| میزبانی سرور
 Opens the hosting guide. ||| راهنمای میزبانی را باز می‌کند.
-Multiplayer for Larp: see each other, drive, fight and talk together. Install asks which runner it is for. Host server explains how to run a server. ||| چندنفره برای Larp: یکدیگر را ببینید، رانندگی کنید، بجنگید و با هم حرف بزنید. نصب می‌پرسد برای کدام runner است. میزبانی سرور توضیح می‌دهد چطور سرور را اجرا کنید.
 Vodka-RDNA ||| Vodka-RDNA
 Vodka - AMD Radeon ||| Vodka - AMD Radeon
 Theme ||| پوسته
@@ -2357,7 +2357,6 @@ The CPU needs AVX2. If you built the runner yourself, clear any RUSTFLAGS target
 Installed {0} to {1}. ||| {0} در {1} نصب شد.
 Removed from {0}. ||| از {0} حذف شد.
 No {0} in {1}. ||| {0} در {1} وجود ندارد.
-Delete FasterMP from {0}? ||| FasterMP از {0} حذف شود؟
 Delete VarIable Weather Everywhere from {0}? Its VarIableWeather.ini settings are deleted too. ||| VarIable Weather Everywhere از {0} حذف شود؟ تنظیمات VarIableWeather.ini آن هم حذف می‌شود.
 New Setup: {0} ||| راه‌اندازی جدید: {0}
 Runner: {0}. Check Update, then Play Series S or Series X. ||| رانر: {0}. ابتدا Check Update را بزنید، سپس Play Series S یا Series X.
@@ -2414,6 +2413,7 @@ For Darner, enable mods when asked during install. You can also change Load mods
 Français ||| Français
 Galego ||| Galego
 Game Extension ||| افزونه بازی
+PC Specific and Fixes ||| ویژه رایانه و اصلاحات
 Game folder ||| پوشهٔ بازی
 Game settings ||| تنظیمات بازی
 Gimzzy ||| gimzzy
@@ -2474,7 +2474,8 @@ Update now ||| همین حالا به‌روزرسانی کن
 VIctory - Bogdy ||| VIctory - Bogdy
 Version: - ||| نسخه: -
 ViceX ||| ViceX
-ViceX is a mod pack from the DracoZs/ViceX project that adds its own mods to the game. Install copies its mods folder into the runner you choose: Vodka, Vodka-RDNA, Larpcity, Larp More Better or Darner. Check for updates compares your copy with the newest vX.Y.Z release, and the trash button removes only the files the launcher copied. Key: ||| ViceX یک بسته مود از پروژه DracoZs/ViceX است که مودهای خود را به بازی اضافه می‌کند. Install پوشه mods آن را در رانر انتخاب‌شده کپی می‌کند: Vodka، Vodka-RDNA، Larpcity، Larp More Better یا Darner. Check for updates نسخه شما را با جدیدترین نسخه vX.Y.Z مقایسه می‌کند و دکمه سطل زباله فقط فایل‌هایی را که لانچر کپی کرده حذف می‌کند. کلید:
+ViceX is a free story mode trainer for GTA VI: 438 options in 12 languages, no telemetry. Press ||| ViceX یک ترینر رایگان حالت داستانی GTA VI است: ۴۳۸ گزینه در ۱۲ زبان، بدون تله‌متری. برای باز کردن منو کلید
+in the game to open the menu. ||| را در بازی فشار دهید.
 Vise Mod ||| Vise Mod
 Vise Mod is the script extender that the trainer menu, Luau scripts and many mods run on. Open the trainer menu in the game with ||| Vise Mod همان افزونه اسکریپتی است که منوی Trainer، اسکریپت‌های Luau و بسیاری از مودها روی آن اجرا می‌شوند. منوی Trainer را در بازی با
 Vodka ||| vodka
@@ -2742,5 +2743,60 @@ Your saves could not be moved: {0} ||| انتقال ذخیره‌های شما �
 Close Vodka and any game windows, then try again. ||| Vodka و همهٔ پنجره‌های بازی را ببندید، سپس دوباره امتحان کنید.
 Your saves were recovered. ||| ذخیره‌های شما بازیابی شدند.
 They are now in {0}. ||| اکنون در {0} هستند.
+# ---- Mods page: Skip Player Inputs
+Straight into the game, nothing pressed ||| مستقیم به بازی، بدون فشردن هیچ دکمه‌ای
+Skips the two presses the game waits for before it starts: the ACCOUNT PICKER / PLAYER start screen, and the "Controller Disconnected" message that would follow it. The game goes straight from the shader compile to loading your most recent save. ||| دو فشاری را که بازی پیش از شروع منتظرشان است رد می‌کند: صفحه شروع ACCOUNT PICKER / PLAYER و پیام «Controller Disconnected» که بعد از آن می‌آمد. بازی مستقیم از کامپایل شیدرها به بارگذاری آخرین ذخیره شما می‌رود.
+No input is sent or made up: the mod runs the game's own code that a press leads to. Any keyboard, mouse or controller works as usual afterwards. ||| هیچ ورودی‌ای فرستاده یا جعل نمی‌شود: ماد همان کد خود بازی را اجرا می‌کند که یک فشار به آن می‌رسد. صفحه‌کلید، ماوس یا دسته بعد از آن مثل همیشه کار می‌کنند.
+Works with: Vodka, Vodka-RDNA, Larpcity (Community), Larp More Better, VIctory - Bogdy. It changes the game's own code in memory, so the runner does not matter. Install asks which one gets it and copies larp_skip_player_inputs.dll into its mods folder. Game build 1.0.2.1 only: on any other build the mod changes nothing. ||| سازگار با: Vodka، Vodka-RDNA، Larpcity (Community)، Larp More Better، VIctory - Bogdy. ماد کد خود بازی را در حافظه تغییر می‌دهد، پس اجراکننده مهم نیست. نصب می‌پرسد کدام آن را بگیرد و larp_skip_player_inputs.dll را در پوشه mods آن کپی می‌کند. فقط نسخه 1.0.2.1 بازی: در هر نسخه دیگری ماد چیزی را تغییر نمی‌دهد.
+Open log ||| باز کردن گزارش
+Remove Skip Player Inputs ||| حذف Skip Player Inputs
+Add Skip Player Inputs to which runner? ||| Skip Player Inputs به کدام اجراکننده اضافه شود؟
+Close the game first, then install Skip Player Inputs. ||| اول بازی را ببندید، سپس Skip Player Inputs را نصب کنید.
+This Skip Player Inputs release has no SHA-256 list, so its download cannot be checked. Install it anyway? ||| این نسخه Skip Player Inputs فهرست SHA-256 ندارد، پس دانلود آن قابل بررسی نیست. با این حال نصب شود؟
+Skip Player Inputs {0} is installed in {1}. The next start goes straight into the game. ||| Skip Player Inputs {0} در {1} نصب شد. اجرای بعدی مستقیم به بازی می‌رود.
+The mod writes its log the first time the game starts with it. Start the game once, then press this again. ||| ماد گزارش خود را اولین باری که بازی با آن اجرا می‌شود می‌نویسد. یک بار بازی را اجرا کنید، سپس دوباره اینجا را بزنید.
+Could not open the log: {0} ||| گزارش باز نشد: {0}
+Close the game first, then remove Skip Player Inputs. ||| اول بازی را ببندید، سپس Skip Player Inputs را حذف کنید.
+Remove Skip Player Inputs? Its DLL is deleted from each runner that has it. The start screen is back on the next start. ||| Skip Player Inputs حذف شود؟ DLL آن از هر اجراکننده‌ای که آن را دارد پاک می‌شود. صفحه شروع در اجرای بعدی برمی‌گردد.
+No Skip Player Inputs release with larp_skip_player_inputs.dll was found. ||| هیچ نسخه‌ای از Skip Player Inputs با larp_skip_player_inputs.dll پیدا نشد.
+Get DLSS Runtime ||| دریافت فایل‌های DLSS
+Get FSR Runtime ||| دریافت فایل‌های FSR
+Get SDL3 (Controller Support) ||| دریافت SDL3 (پشتیبانی دسته بازی)
+Downloading SDL3... ||| در حال دانلود SDL3...
+SDL3.dll is in the Darner folder. ||| فایل SDL3.dll در پوشه Darner است.
+SDL3 download failed. See the log. ||| دانلود SDL3 ناموفق بود. گزارش را ببینید.
+Download the DLSS, FSR and SDL3 files Darner can use. ||| فایل‌های DLSS، FSR و SDL3 قابل استفاده در Darner را دانلود کنید.
+Graphics card ||| کارت گرافیک
+Move Runner folder to another location ||| انتقال پوشهٔ اجراکننده به مکان دیگر
+Check updates for all mods ||| بررسی به‌روزرسانی همه مادها
+Update all mods ||| به‌روزرسانی همه مادها
+Another mod is being installed or checked. Wait for it to finish. ||| ماد دیگری در حال نصب یا بررسی است. منتظر بمانید تا تمام شود.
+Close the game first, then update the mods. ||| ابتدا بازی را ببندید، سپس مادها را به‌روزرسانی کنید.
+Checking {0}... ||| در حال بررسی {0}...
+Updating {0}... ||| در حال به‌روزرسانی {0}...
+Updates available: ||| به‌روزرسانی‌های موجود:
+Updated: ||| به‌روز شد:
+Could not check or update: ||| بررسی یا به‌روزرسانی ناموفق بود:
+All installed mods are up to date. ||| همه مادهای نصب‌شده به‌روز هستند.
+Music in the game's radio ||| موسیقی در رادیوی بازی
+AI NPCs (VISE plugin) ||| NPCهای هوش مصنوعی (افزونه VISE)
+AI NPCs for GTA VI story mode ||| NPCهای هوش مصنوعی برای بخش داستانی GTA VI
+ViceNET is a VISE plugin. Vise Mod must be installed in the runner first. ||| ViceNET یک افزونه VISE است. ابتدا باید Vise Mod نصب شود.
+NPC styles in shops ||| استایل‌های NPC در فروشگاه‌ها
+NPC styles and clothes in shops ||| استایل‌ها و لباس‌های NPC در فروشگاه‌ها
+ExtendedShops is a VISE plugin (0.9.8+). Vise Mod must be installed in the runner first. ||| ExtendedShops یک افزونه VISE (0.9.8+) است. ابتدا باید Vise Mod نصب شود.
+TRAP phone app ||| برنامه تلفن TRAP
+TRAP phone app & street career ||| برنامه TRAP و مسیر خیابانی
+VICEHUSTLING is a VISE plugin. Vise Mod must be installed in the runner first. ||| VICEHUSTLING یک افزونه VISE است. ابتدا باید Vise Mod نصب شود.
+More phone app slots ||| فضای بیشتر برای برنامه‌های گوشی
+64 custom phone app slots ||| 64 جایگاه سفارشی برنامه گوشی
+VISE More Tiles is a VISE plugin. Vise Mod must be installed in the runner first. ||| VISE More Tiles یک افزونه VISE است. ابتدا باید Vise Mod نصب شود.
+Emote wheel (VISE plugin) ||| چرخ ایموت (افزونه VISE)
+157 emotes, wheel & party mode ||| 157 ایموت، چرخ و حالت مهمانی
+VI Emotes is a VISE plugin. The latest Vise Mod must be installed in the runner first. ||| VI Emotes یک افزونه VISE است. ابتدا باید آخرین نسخه Vise Mod نصب شود.
+Classic (3.x) | Native ||| کلاسیک (3.x) | نیتیو
+Suspect is not installed. Click Install first. ||| Suspect نصب نیست. ابتدا روی Install کلیک کنید.
+Use Suspect Classic (3.x) ||| استفاده از Suspect Classic (3.x)
+Use Suspect Native ||| استفاده از Suspect Native
 """;
 }

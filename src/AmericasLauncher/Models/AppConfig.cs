@@ -135,12 +135,16 @@ public sealed class AppConfig
     public bool SteamTray { get; set; } = true;
     /// <summary>Settings > Steam: --close-on-start, the launcher closes once the game runs (then --exit-on-close is left out).</summary>
     public bool SteamCloseOnStart { get; set; }
+    /// <summary>Settings > Steam: the shortcut starts the runner's exe itself, not the launcher, for the Steam overlay and recording (#972).</summary>
+    public bool SteamDirect { get; set; }
     /// <summary>The truekeys release tag the launcher installed (empty when unknown or not installed).</summary>
     public string TrueKeysInstalledTag { get; set; } = "";
     /// <summary>The Exit Game release the launcher installed (empty when unknown or not installed).</summary>
     public string ExitGameInstalledTag { get; set; } = "";
     public string PandaMartInstalledTag { get; set; } = "";
     public string JfPcInstalledTag { get; set; } = "";
+    /// <summary>The Skip Player Inputs release the launcher installed (empty when unknown or not installed).</summary>
+    public string SkipInputsInstalledTag { get; set; } = "";
 
     /// <summary>Xbox (XInput) controller moves focus and clicks in the launcher. Paused while a game runs.</summary>
     public bool EnableControllerNavigation { get; set; } = true;
@@ -178,6 +182,8 @@ public sealed class AppConfig
     /// <summary>Vodka's folder (data and cache). Empty = %LOCALAPPDATA%\larp.</summary>
     public string VodkaRoot { get; set; } = "";
     public string VodkaInstallDir { get; set; } = "";
+    public string VodkaContinuedDir { get; set; } = "";
+    public string LmbDir { get; set; } = "";
     public string CustomRunnerGitUrl { get; set; } = "";
     public string OneClickCnfConsole { get; set; } = "";
     public string CnfCommunityPlatform { get; set; } = "Windows-Nvidia";
@@ -216,6 +222,23 @@ public sealed class AppConfig
 
     /// <summary>World Smith Trainer VI: runner ID -> installed release tag.</summary>
     public Dictionary<string, string> WorldSmithInstalled { get; set; } = new();
+
+    /// <summary>MK Trainer VI: runner ID -> installed release tag.</summary>
+    public Dictionary<string, string> MkTrainerInstalled { get; set; } = new();
+    public Dictionary<string, string> SnowInstalled { get; set; } = new();
+    public Dictionary<string, string> InfernoInstalled { get; set; } = new();
+
+    /// <summary>Superhero Mod (SuperGTA): runner ID -> installed release tag.</summary>
+    public Dictionary<string, string> SuperheroInstalled { get; set; } = new();
+
+    /// <summary>Real Car Logos: runner ID -> installed release tag.</summary>
+    public Dictionary<string, string> CarLogosInstalled { get; set; } = new();
+
+    /// <summary>Welcome to Miami: runner ID -> installed release tag.</summary>
+    public Dictionary<string, string> WelcomeToMiamiInstalled { get; set; } = new();
+
+    /// <summary>VR Mod: runner ID -> installed release tag.</summary>
+    public Dictionary<string, string> VrModInstalled { get; set; } = new();
 
     /// <summary>SumoNoir Achievements: runner ID -> installed release tag.</summary>
     public Dictionary<string, string> AchievementsInstalled { get; set; } = new();

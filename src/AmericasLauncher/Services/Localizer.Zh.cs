@@ -81,7 +81,7 @@ Up to date ||| 已是最新
 New update available ||| 有新的更新可用
 Could not check for updates ||| 无法检查更新
 Best with Both ||| 最佳搭配：两者
-Best with AMD ||| 最佳搭配：AMD
+One runner for both makers. It has an AMD | NVIDIA button at the top: it finds your card and opens the right edition. ||| 一个 Runner 同时支持两家厂商。顶部有 AMD | NVIDIA 按钮：它会检测你的显卡并打开对应的版本。
 Best with Nvidia ||| 最佳搭配：Nvidia
 Best with Unknown ||| 最佳搭配：未知
 Custom GitHub Repository ||| 自定义 GitHub 仓库
@@ -1672,16 +1672,13 @@ Uninstall this CNF runner from your device. ||| 从你的设备上卸载此 CNF 
 Delete FoxHound's installed files? ||| 删除 FoxHound 的已安装文件？
 The launcher did not download this copy, so it does not delete it. ||| 此副本不是启动器下载的，因此不会删除。
 VarIable Weather Everywhere ||| VarIable Weather Everywhere
-FasterMP ||| FasterMP
 More varied weather ||| 更多样的天气
 When this mod runs, Vodka's own Weather fix setting is turned off. ||| 运行此模组时，Vodka 自带的 Weather fix 设置会被关闭。
 Weather Settings ||| 天气设置
 Opens VarIableWeather.ini in the mods folder. ||| 在模组文件夹中打开 VarIableWeather.ini。
 Weather comes in spells: fair weather from the game, then unsettled weather of clouds, rain, thunder and storms. Install asks which runner it is for. Weather Settings edits VarIableWeather.ini (spell lengths, variance, hurricanes). ||| 天气以时段出现：先是游戏自带的天气，然后是多云、降雨、雷暴和风暴的多变天气。安装时会询问用于哪个运行器。天气设置用于编辑 VarIableWeather.ini（时段长度、变化程度、飓风）。
-Press F8 in the game to open the FasterMP menu. Choose a server to join and play together. ||| 在游戏中按 F8 打开 FasterMP 菜单。选择一个服务器一起游戏。
 Host server ||| 托管服务器
 Opens the hosting guide. ||| 打开托管指南。
-Multiplayer for Larp: see each other, drive, fight and talk together. Install asks which runner it is for. Host server explains how to run a server. ||| Larp 多人游戏：彼此可见，一起驾驶、战斗和语音聊天。安装时会询问用于哪个运行器。托管服务器说明如何运行服务器。
 Vodka-RDNA ||| Vodka-RDNA
 Vodka - AMD Radeon ||| Vodka - AMD Radeon
 Theme ||| 主题
@@ -2122,6 +2119,9 @@ Resolution and the game's graphics settings. ||| 分辨率和游戏的画面设�
 Install Release ▾ ||| 安装发行版 ▾
 Choose a release ||| 选择一个发行版
 Vodka - Nvidia Only ||| Vodka - 仅 Nvidia
+Only for Nvidia ||| 仅限 Nvidia
+Experimental: Native PC renderer ||| 实验性：原生 PC 渲染器
+Needs Vodka Continued 1.1.2 or newer. HDR, Ray Reconstruction, FSR, XeSS and mods do not work with it yet, and it crashes on some cards. Your saves are backed up before it starts. ||| 需要 Vodka Continued 1.1.2 或更高版本。HDR、Ray Reconstruction、FSR、XeSS 和模组暂时无法使用，部分显卡会崩溃。启动前会备份存档。
 Trainer and Online Co-Op menu for DirectX 12 runners. Install asks which runner it is for. ||| 适用于 DirectX 12 运行器的 Trainer 和在线合作菜单。安装时会询问用于哪个运行器。
 Custom Radio with Vise Mod ||| Custom Radio with Vise Mod
 Adds your own station to the radio wheel: local music, YouTube, Plex or Spotify. Install runs the author's installer for each chosen runner (VISE is installed too if it is missing). Delete keeps your music, settings and VISE. ||| 在电台轮盘中添加你自己的电台：本地音乐、YouTube、Plex 或 Spotify。安装时会为每个所选运行器运行作者提供的安装程序（如果缺少 VISE，也会一并安装）。删除会保留你的音乐、设置和 VISE。
@@ -2287,7 +2287,6 @@ The CPU needs AVX2. If you built the runner yourself, clear any RUSTFLAGS target
 Installed {0} to {1}. ||| 已将 {0} 安装到 {1}。
 Removed from {0}. ||| 已从 {0} 中移除。
 No {0} in {1}. ||| {1} 中没有 {0}。
-Delete FasterMP from {0}? ||| 从 {0} 中删除 FasterMP？
 Delete VarIable Weather Everywhere from {0}? Its VarIableWeather.ini settings are deleted too. ||| 从 {0} 中删除 VarIable Weather Everywhere？其 VarIableWeather.ini 设置也会被删除。
 New Setup: {0} ||| 新配置：{0}
 Runner: {0}. Check Update, then Play Series S or Series X. ||| 运行器：{0}。请检查更新，然后运行 Series S 或 Series X。
@@ -2409,6 +2408,7 @@ For Darner, enable mods when asked during install. You can also change Load mods
 Français ||| Français
 Galego ||| Galego
 Game Extension ||| 游戏扩展
+PC Specific and Fixes ||| PC 专属与修复
 Game folder ||| 游戏文件夹
 Game settings ||| 游戏设置
 Gimzzy ||| gimzzy
@@ -2469,7 +2469,8 @@ Update now ||| 立即更新
 VIctory - Bogdy ||| VIctory - Bogdy
 Version: - ||| 版本：-
 ViceX ||| ViceX
-ViceX is a mod pack from the DracoZs/ViceX project that adds its own mods to the game. Install copies its mods folder into the runner you choose: Vodka, Vodka-RDNA, Larpcity, Larp More Better or Darner. Check for updates compares your copy with the newest vX.Y.Z release, and the trash button removes only the files the launcher copied. Key: ||| ViceX 是来自 DracoZs/ViceX 项目的模组包，会向游戏添加其自带的模组。安装会将其 mods 文件夹复制到你选择的 runner 中：Vodka、Vodka-RDNA、Larpcity、Larp More Better 或 Darner。检查更新会将你的副本与最新的 vX.Y.Z 版本进行比较，垃圾桶按钮只会移除启动器复制的文件。按键：
+ViceX is a free story mode trainer for GTA VI: 438 options in 12 languages, no telemetry. Press ||| ViceX 是适用于 GTA VI 剧情模式的免费修改器：438 个选项，支持 12 种语言，无遥测。在游戏中按
+in the game to open the menu. ||| 打开菜单。
 Vise Mod ||| Vise Mod
 Vise Mod is the script extender that the trainer menu, Luau scripts and many mods run on. Open the trainer menu in the game with ||| Vise Mod 是修改器菜单、Luau 脚本和许多模组运行所依赖的脚本扩展器。在游戏中按下以下按键打开修改器菜单：
 Vodka ||| vodka
@@ -2659,5 +2660,60 @@ Works with: Vodka, Vodka-RDNA, Project-Kovak, VIctory - Bogdy, Larpcity (Communi
 Works with: {0} ||| 兼容: {0}
 Leonida Exchange: no installed runner was found to update. ||| Leonida Exchange：未找到可更新的已安装运行器。
 Vodka no longer runs from builds, so your mods have been deleted. Download the mods again from the Mods page. ||| 由于 Vodka 不再基于构建运行，你的模组已被删除。请在 Mods 页面重新下载模组。
+# ---- Mods page: Skip Player Inputs
+Straight into the game, nothing pressed ||| 直接进入游戏，无需按键
+Skips the two presses the game waits for before it starts: the ACCOUNT PICKER / PLAYER start screen, and the "Controller Disconnected" message that would follow it. The game goes straight from the shader compile to loading your most recent save. ||| 跳过游戏开始前等待的两次按键：ACCOUNT PICKER / PLAYER 开始画面，以及随后会出现的“Controller Disconnected”消息。游戏会从着色器编译直接进入读取你最近的存档。
+No input is sent or made up: the mod runs the game's own code that a press leads to. Any keyboard, mouse or controller works as usual afterwards. ||| 不会发送或伪造任何输入：模组运行的是按键所触发的游戏自身代码。之后键盘、鼠标或手柄照常使用。
+Works with: Vodka, Vodka-RDNA, Larpcity (Community), Larp More Better, VIctory - Bogdy. It changes the game's own code in memory, so the runner does not matter. Install asks which one gets it and copies larp_skip_player_inputs.dll into its mods folder. Game build 1.0.2.1 only: on any other build the mod changes nothing. ||| 适用于：Vodka、Vodka-RDNA、Larpcity (Community)、Larp More Better、VIctory - Bogdy。模组在内存中修改游戏自身的代码，因此与运行器无关。安装时会询问装到哪一个，并把 larp_skip_player_inputs.dll 复制到它的 mods 文件夹。仅支持游戏版本 1.0.2.1：在其他版本上模组不做任何更改。
+Open log ||| 打开日志
+Remove Skip Player Inputs ||| 移除 Skip Player Inputs
+Add Skip Player Inputs to which runner? ||| 将 Skip Player Inputs 添加到哪个运行器？
+Close the game first, then install Skip Player Inputs. ||| 请先关闭游戏，再安装 Skip Player Inputs。
+This Skip Player Inputs release has no SHA-256 list, so its download cannot be checked. Install it anyway? ||| 此 Skip Player Inputs 版本没有 SHA-256 列表，因此无法校验下载。仍要安装吗？
+Skip Player Inputs {0} is installed in {1}. The next start goes straight into the game. ||| Skip Player Inputs {0} 已安装到 {1}。下次启动将直接进入游戏。
+The mod writes its log the first time the game starts with it. Start the game once, then press this again. ||| 模组会在游戏首次带它启动时写入日志。请先启动一次游戏，然后再按此按钮。
+Could not open the log: {0} ||| 无法打开日志：{0}
+Close the game first, then remove Skip Player Inputs. ||| 请先关闭游戏，再移除 Skip Player Inputs。
+Remove Skip Player Inputs? Its DLL is deleted from each runner that has it. The start screen is back on the next start. ||| 移除 Skip Player Inputs？它的 DLL 会从每个装有它的运行器中删除。下次启动时开始画面会恢复。
+No Skip Player Inputs release with larp_skip_player_inputs.dll was found. ||| 未找到包含 larp_skip_player_inputs.dll 的 Skip Player Inputs 版本。
+Get DLSS Runtime ||| 获取 DLSS 运行库
+Get FSR Runtime ||| 获取 FSR 运行库
+Get SDL3 (Controller Support) ||| 获取 SDL3（手柄支持）
+Downloading SDL3... ||| 正在下载 SDL3...
+SDL3.dll is in the Darner folder. ||| SDL3.dll 已在 Darner 文件夹中。
+SDL3 download failed. See the log. ||| SDL3 下载失败。请查看日志。
+Download the DLSS, FSR and SDL3 files Darner can use. ||| 下载 Darner 可使用的 DLSS、FSR 和 SDL3 文件。
+Graphics card ||| 显卡
+Move Runner folder to another location ||| 将运行器文件夹移动到其他位置
+Check updates for all mods ||| 检查所有模组的更新
+Update all mods ||| 更新所有模组
+Another mod is being installed or checked. Wait for it to finish. ||| 正在安装或检查另一个模组，请等待完成。
+Close the game first, then update the mods. ||| 请先关闭游戏，再更新模组。
+Checking {0}... ||| 正在检查 {0}...
+Updating {0}... ||| 正在更新 {0}...
+Updates available: ||| 有可用更新：
+Updated: ||| 已更新：
+Could not check or update: ||| 无法检查或更新：
+All installed mods are up to date. ||| 所有已安装的模组都是最新版本。
+Music in the game's radio ||| 游戏电台中的音乐
+AI NPCs (VISE plugin) ||| AI NPC（VISE 插件）
+AI NPCs for GTA VI story mode ||| GTA VI 故事模式 AI NPC
+ViceNET is a VISE plugin. Vise Mod must be installed in the runner first. ||| ViceNET 是 VISE 插件，必须先安装 Vise Mod。
+NPC styles in shops ||| 商店中的 NPC 造型
+NPC styles and clothes in shops ||| 商店中的 NPC 造型与服装
+ExtendedShops is a VISE plugin (0.9.8+). Vise Mod must be installed in the runner first. ||| ExtendedShops 是 VISE 插件（0.9.8+），必须先安装 Vise Mod。
+TRAP phone app ||| TRAP 手机应用
+TRAP phone app & street career ||| TRAP 手机应用与街头生涯
+VICEHUSTLING is a VISE plugin. Vise Mod must be installed in the runner first. ||| VICEHUSTLING 是 VISE 插件，必须先安装 Vise Mod。
+More phone app slots ||| 更多手机应用槽位
+64 custom phone app slots ||| 64 个自定义手机应用槽位
+VISE More Tiles is a VISE plugin. Vise Mod must be installed in the runner first. ||| VISE More Tiles 是 VISE 插件，必须先安装 Vise Mod。
+Emote wheel (VISE plugin) ||| 表情轮盘（VISE 插件）
+157 emotes, wheel & party mode ||| 157 个表情、轮盘与派对模式
+VI Emotes is a VISE plugin. The latest Vise Mod must be installed in the runner first. ||| VI Emotes 是 VISE 插件，必须先安装最新版 Vise Mod。
+Classic (3.x) | Native ||| 经典版 (3.x) | 原生版
+Suspect is not installed. Click Install first. ||| 尚未安装 Suspect，请先点击安装。
+Use Suspect Classic (3.x) ||| 使用 Suspect Classic (3.x)
+Use Suspect Native ||| 使用 Suspect Native
 """;
 }

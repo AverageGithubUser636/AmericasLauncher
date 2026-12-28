@@ -81,7 +81,7 @@ Up to date ||| เป็นเวอร์ชันล่าสุด
 New update available ||| มีอัปเดตใหม่
 Could not check for updates ||| ไม่สามารถตรวจสอบอัปเดตได้
 Best with Both ||| เหมาะกับทั้งสองค่าย
-Best with AMD ||| เหมาะกับ AMD
+One runner for both makers. It has an AMD | NVIDIA button at the top: it finds your card and opens the right edition. ||| Runner เดียวสำหรับทั้งสองค่าย มีปุ่ม AMD | NVIDIA อยู่ด้านบน: จะตรวจหาการ์ดของคุณและเปิดรุ่นที่ถูกต้อง
 Best with Nvidia ||| เหมาะกับ NVIDIA
 Best with Unknown ||| ไม่ทราบการ์ดจอที่เหมาะสม
 Custom GitHub Repository ||| คลังซอร์สโค้ด GitHub แบบกำหนดเอง
@@ -1672,16 +1672,13 @@ Uninstall this CNF runner from your device. ||| ถอนการติดต�
 Delete FoxHound's installed files? ||| ลบไฟล์ที่ติดตั้งไว้ของ FoxHound หรือไม่
 The launcher did not download this copy, so it does not delete it. ||| ตัวเรียกใช้ไม่ได้ดาวน์โหลดสำเนานี้ จึงไม่ลบ
 VarIable Weather Everywhere ||| VarIable Weather Everywhere
-FasterMP ||| FasterMP
 More varied weather ||| สภาพอากาศที่หลากหลายขึ้น
 When this mod runs, Vodka's own Weather fix setting is turned off. ||| เมื่อมอดนี้ทำงาน การตั้งค่า Weather fix ของ Vodka จะถูกปิด
 Weather Settings ||| การตั้งค่าสภาพอากาศ
 Opens VarIableWeather.ini in the mods folder. ||| เปิด VarIableWeather.ini ในโฟลเดอร์มอด
 Weather comes in spells: fair weather from the game, then unsettled weather of clouds, rain, thunder and storms. Install asks which runner it is for. Weather Settings edits VarIableWeather.ini (spell lengths, variance, hurricanes). ||| สภาพอากาศมาเป็นช่วง: เริ่มด้วยสภาพอากาศของเกม แล้วตามด้วยสภาพอากาศไม่แน่นอนที่มีเมฆ ฝน ฟ้าร้อง และพายุ การติดตั้งจะถามว่าใช้กับรันเนอร์ใด การตั้งค่าสภาพอากาศแก้ไข VarIableWeather.ini (ความยาวของช่วง ความแปรปรวน เฮอริเคน)
-Press F8 in the game to open the FasterMP menu. Choose a server to join and play together. ||| กด F8 ในเกมเพื่อเปิดเมนู FasterMP เลือกเซิร์ฟเวอร์เพื่อเล่นด้วยกัน
 Host server ||| โฮสต์เซิร์ฟเวอร์
 Opens the hosting guide. ||| เปิดคู่มือการโฮสต์
-Multiplayer for Larp: see each other, drive, fight and talk together. Install asks which runner it is for. Host server explains how to run a server. ||| มัลติเพลเยอร์สำหรับ Larp: เห็นกัน ขับ สู้ และคุยด้วยกัน การติดตั้งจะถามว่าใช้กับรันเนอร์ใด โฮสต์เซิร์ฟเวอร์อธิบายวิธีเปิดเซิร์ฟเวอร์
 Vodka-RDNA ||| Vodka-RDNA
 Vodka - AMD Radeon ||| Vodka - AMD Radeon
 Theme ||| ธีม
@@ -2178,6 +2175,9 @@ Resolution and the game's graphics settings. ||| ความละเอีย�
 Install Release ▾ ||| ติดตั้งรุ่น ▾
 Choose a release ||| เลือกรุ่น
 Vodka - Nvidia Only ||| Vodka - Nvidia เท่านั้น
+Only for Nvidia ||| สำหรับ Nvidia เท่านั้น
+Experimental: Native PC renderer ||| ทดลอง: ตัวเรนเดอร์ PC แบบเนทีฟ
+Needs Vodka Continued 1.1.2 or newer. HDR, Ray Reconstruction, FSR, XeSS and mods do not work with it yet, and it crashes on some cards. Your saves are backed up before it starts. ||| ต้องใช้ Vodka Continued 1.1.2 ขึ้นไป HDR, Ray Reconstruction, FSR, XeSS และม็อดยังใช้ร่วมกันไม่ได้ และอาจแครชบนการ์ดบางรุ่น ระบบจะสำรองเซฟก่อนเริ่ม
 Trainer and Online Co-Op menu for DirectX 12 runners. Install asks which runner it is for. ||| เมนู Trainer และ Online Co-Op สำหรับ runner DirectX 12 การติดตั้งจะถามว่าใช้กับ runner ใด
 Custom Radio with Vise Mod ||| Custom Radio with Vise Mod
 Adds your own station to the radio wheel: local music, YouTube, Plex or Spotify. Install runs the author's installer for each chosen runner (VISE is installed too if it is missing). Delete keeps your music, settings and VISE. ||| เพิ่มสถานีของคุณเองลงในวงล้อวิทยุ: เพลงในเครื่อง YouTube, Plex หรือ Spotify การติดตั้งจะรันตัวติดตั้งของผู้พัฒนาสำหรับแต่ละ runner ที่เลือก (ติดตั้ง VISE ด้วยหากยังไม่มี) การลบจะเก็บเพลง การตั้งค่า และ VISE ไว้
@@ -2343,7 +2343,6 @@ The CPU needs AVX2. If you built the runner yourself, clear any RUSTFLAGS target
 Installed {0} to {1}. ||| ติดตั้ง {0} ไปยัง {1} แล้ว
 Removed from {0}. ||| ลบออกจาก {0} แล้ว
 No {0} in {1}. ||| ไม่มี {0} ใน {1}
-Delete FasterMP from {0}? ||| ลบ FasterMP จาก {0} หรือไม่
 Delete VarIable Weather Everywhere from {0}? Its VarIableWeather.ini settings are deleted too. ||| ลบ VarIable Weather Everywhere จาก {0} หรือไม่ การตั้งค่า VarIableWeather.ini จะถูกลบด้วย
 New Setup: {0} ||| การตั้งค่าใหม่: {0}
 Runner: {0}. Check Update, then Play Series S or Series X. ||| Runner: {0} ตรวจสอบการอัปเดต แล้วกด Play Series S หรือ Series X
@@ -2400,6 +2399,7 @@ For Darner, enable mods when asked during install. You can also change Load mods
 Français ||| Français
 Galego ||| Galego
 Game Extension ||| ส่วนขยายเกม
+PC Specific and Fixes ||| เฉพาะ PC และการแก้ไข
 Game folder ||| โฟลเดอร์เกม
 Game settings ||| ตั้งค่าเกม
 Gimzzy ||| gimzzy
@@ -2460,7 +2460,8 @@ Update now ||| อัปเดตทันที
 VIctory - Bogdy ||| VIctory - Bogdy
 Version: - ||| เวอร์ชัน: -
 ViceX ||| ViceX
-ViceX is a mod pack from the DracoZs/ViceX project that adds its own mods to the game. Install copies its mods folder into the runner you choose: Vodka, Vodka-RDNA, Larpcity, Larp More Better or Darner. Check for updates compares your copy with the newest vX.Y.Z release, and the trash button removes only the files the launcher copied. Key: ||| ViceX เป็นชุดม็อดจากโปรเจกต์ DracoZs/ViceX ที่เพิ่มม็อดของตัวเองลงในเกม การติดตั้งจะคัดลอกโฟลเดอร์ mods ไปยัง runner ที่คุณเลือก: Vodka, Vodka-RDNA, Larpcity, Larp More Better หรือ Darner การตรวจสอบการอัปเดตจะเทียบสำเนาของคุณกับรุ่น vX.Y.Z ล่าสุด และปุ่มถังขยะจะลบเฉพาะไฟล์ที่ตัวเปิดเกมคัดลอกไว้ คีย์:
+ViceX is a free story mode trainer for GTA VI: 438 options in 12 languages, no telemetry. Press ||| ViceX คือเทรนเนอร์ฟรีสำหรับโหมดเนื้อเรื่องของ GTA VI: 438 ตัวเลือกใน 12 ภาษา ไม่มีการส่งข้อมูลกลับ กด
+in the game to open the menu. ||| ในเกมเพื่อเปิดเมนู
 Vise Mod ||| Vise Mod
 Vise Mod is the script extender that the trainer menu, Luau scripts and many mods run on. Open the trainer menu in the game with ||| Vise Mod เป็นตัวขยายสคริปต์ที่เมนู trainer สคริปต์ Luau และม็อดจำนวนมากทำงานบนมัน เปิดเมนู trainer ในเกมด้วย
 Vodka ||| vodka
@@ -2650,5 +2651,60 @@ Works with: Vodka, Vodka-RDNA, Project-Kovak, VIctory - Bogdy, Larpcity (Communi
 Works with: {0} ||| ทำงานร่วมกับ: {0}
 Leonida Exchange: no installed runner was found to update. ||| Leonida Exchange: ไม่พบตัวรันที่ติดตั้งไว้สำหรับอัปเดต
 Vodka no longer runs from builds, so your mods have been deleted. Download the mods again from the Mods page. ||| Vodka ไม่ทำงานจากการ build อีกต่อไป มอดของคุณจึงถูกลบแล้ว กรุณาดาวน์โหลดมอดอีกครั้งจากหน้า Mods
+# ---- Mods page: Skip Player Inputs
+Straight into the game, nothing pressed ||| เข้าเกมทันที ไม่ต้องกดอะไร
+Skips the two presses the game waits for before it starts: the ACCOUNT PICKER / PLAYER start screen, and the "Controller Disconnected" message that would follow it. The game goes straight from the shader compile to loading your most recent save. ||| ข้ามการกดสองครั้งที่เกมรอก่อนเริ่ม: หน้าจอเริ่ม ACCOUNT PICKER / PLAYER และข้อความ "Controller Disconnected" ที่จะตามมา เกมจะไปจากการคอมไพล์เชเดอร์สู่การโหลดเซฟล่าสุดของคุณทันที
+No input is sent or made up: the mod runs the game's own code that a press leads to. Any keyboard, mouse or controller works as usual afterwards. ||| ไม่มีการส่งหรือจำลองการกดใด ๆ: ม็อดจะรันโค้ดของเกมเองที่การกดนำไป คีย์บอร์ด เมาส์ หรือคอนโทรลเลอร์ยังใช้ได้ตามปกติหลังจากนั้น
+Works with: Vodka, Vodka-RDNA, Larpcity (Community), Larp More Better, VIctory - Bogdy. It changes the game's own code in memory, so the runner does not matter. Install asks which one gets it and copies larp_skip_player_inputs.dll into its mods folder. Game build 1.0.2.1 only: on any other build the mod changes nothing. ||| ใช้ได้กับ: Vodka, Vodka-RDNA, Larpcity (Community), Larp More Better, VIctory - Bogdy ม็อดเปลี่ยนโค้ดของเกมเองในหน่วยความจำ จึงใช้ Runner ไหนก็ได้ ติดตั้งจะถามว่าตัวไหนได้รับ แล้วคัดลอก larp_skip_player_inputs.dll ไปยังโฟลเดอร์ mods ของตัวนั้น ใช้ได้กับเกมเวอร์ชัน 1.0.2.1 เท่านั้น: กับเวอร์ชันอื่นม็อดจะไม่เปลี่ยนอะไร
+Open log ||| เปิดบันทึก
+Remove Skip Player Inputs ||| ลบ Skip Player Inputs
+Add Skip Player Inputs to which runner? ||| เพิ่ม Skip Player Inputs ให้ Runner ไหน?
+Close the game first, then install Skip Player Inputs. ||| ปิดเกมก่อน แล้วค่อยติดตั้ง Skip Player Inputs
+This Skip Player Inputs release has no SHA-256 list, so its download cannot be checked. Install it anyway? ||| รีลีสนี้ของ Skip Player Inputs ไม่มีรายการ SHA-256 จึงตรวจสอบไฟล์ที่ดาวน์โหลดไม่ได้ ติดตั้งต่อไหม?
+Skip Player Inputs {0} is installed in {1}. The next start goes straight into the game. ||| ติดตั้ง Skip Player Inputs {0} ใน {1} แล้ว การเริ่มครั้งถัดไปจะเข้าเกมทันที
+The mod writes its log the first time the game starts with it. Start the game once, then press this again. ||| ม็อดจะเขียนบันทึกครั้งแรกที่เกมเริ่มพร้อมม็อด เริ่มเกมหนึ่งครั้ง แล้วกดที่นี่อีกครั้ง
+Could not open the log: {0} ||| เปิดบันทึกไม่ได้: {0}
+Close the game first, then remove Skip Player Inputs. ||| ปิดเกมก่อน แล้วค่อยลบ Skip Player Inputs
+Remove Skip Player Inputs? Its DLL is deleted from each runner that has it. The start screen is back on the next start. ||| ลบ Skip Player Inputs ไหม? DLL จะถูกลบออกจากทุก Runner ที่มี หน้าจอเริ่มจะกลับมาในการเริ่มครั้งถัดไป
+No Skip Player Inputs release with larp_skip_player_inputs.dll was found. ||| ไม่พบรีลีสของ Skip Player Inputs ที่มี larp_skip_player_inputs.dll
+Get DLSS Runtime ||| ดาวน์โหลดรันไทม์ DLSS
+Get FSR Runtime ||| ดาวน์โหลดรันไทม์ FSR
+Get SDL3 (Controller Support) ||| ดาวน์โหลด SDL3 (รองรับคอนโทรลเลอร์)
+Downloading SDL3... ||| กำลังดาวน์โหลด SDL3...
+SDL3.dll is in the Darner folder. ||| SDL3.dll อยู่ในโฟลเดอร์ Darner แล้ว
+SDL3 download failed. See the log. ||| ดาวน์โหลด SDL3 ไม่สำเร็จ ดูบันทึก
+Download the DLSS, FSR and SDL3 files Darner can use. ||| ดาวน์โหลดไฟล์ DLSS, FSR และ SDL3 ที่ Darner ใช้ได้
+Graphics card ||| การ์ดจอ
+Move Runner folder to another location ||| ย้ายโฟลเดอร์ runner ไปที่อื่น
+Check updates for all mods ||| ตรวจหาอัปเดตของม็อดทั้งหมด
+Update all mods ||| อัปเดตม็อดทั้งหมด
+Another mod is being installed or checked. Wait for it to finish. ||| กำลังติดตั้งหรือตรวจสอบม็อดอื่นอยู่ โปรดรอให้เสร็จ
+Close the game first, then update the mods. ||| ปิดเกมก่อน แล้วจึงอัปเดตม็อด
+Checking {0}... ||| กำลังตรวจสอบ {0}...
+Updating {0}... ||| กำลังอัปเดต {0}...
+Updates available: ||| มีอัปเดต:
+Updated: ||| อัปเดตแล้ว:
+Could not check or update: ||| ตรวจสอบหรืออัปเดตไม่สำเร็จ:
+All installed mods are up to date. ||| ม็อดที่ติดตั้งทั้งหมดเป็นเวอร์ชันล่าสุด
+Music in the game's radio ||| เพลงในวิทยุของเกม
+AI NPCs (VISE plugin) ||| NPC AI (ปลั๊กอิน VISE)
+AI NPCs for GTA VI story mode ||| NPC AI สำหรับโหมดเนื้อเรื่อง GTA VI
+ViceNET is a VISE plugin. Vise Mod must be installed in the runner first. ||| ViceNET เป็นปลั๊กอิน VISE ต้องติดตั้ง Vise Mod ก่อน
+NPC styles in shops ||| สไตล์ NPC ในร้านค้า
+NPC styles and clothes in shops ||| สไตล์และเสื้อผ้า NPC ในร้านค้า
+ExtendedShops is a VISE plugin (0.9.8+). Vise Mod must be installed in the runner first. ||| ExtendedShops เป็นปลั๊กอิน VISE (0.9.8+) ต้องติดตั้ง Vise Mod ก่อน
+TRAP phone app ||| แอปโทรศัพท์ TRAP
+TRAP phone app & street career ||| แอป TRAP และอาชีพข้างถนน
+VICEHUSTLING is a VISE plugin. Vise Mod must be installed in the runner first. ||| VICEHUSTLING เป็นปลั๊กอิน VISE ต้องติดตั้ง Vise Mod ก่อน
+More phone app slots ||| ช่องแอปโทรศัพท์เพิ่มมากขึ้น
+64 custom phone app slots ||| ช่องแอปโทรศัพท์ที่กำหนดเอง 64 ช่อง
+VISE More Tiles is a VISE plugin. Vise Mod must be installed in the runner first. ||| VISE More Tiles เป็นปลั๊กอิน VISE ต้องติดตั้ง Vise Mod ก่อน
+Emote wheel (VISE plugin) ||| วงล้ออิโมต (ปลั๊กอิน VISE)
+157 emotes, wheel & party mode ||| 157 อิโมต วงล้อ และโหมดปาร์ตี้
+VI Emotes is a VISE plugin. The latest Vise Mod must be installed in the runner first. ||| VI Emotes เป็นปลั๊กอิน VISE ต้องติดตั้ง Vise Mod เวอร์ชันล่าสุดก่อน
+Classic (3.x) | Native ||| คลาสสิก (3.x) | เนทีฟ
+Suspect is not installed. Click Install first. ||| ยังไม่ได้ติดตั้ง Suspect คลิก Install ก่อน
+Use Suspect Classic (3.x) ||| ใช้ Suspect Classic (3.x)
+Use Suspect Native ||| ใช้ Suspect Native
 """;
 }

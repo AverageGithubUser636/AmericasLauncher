@@ -62,7 +62,7 @@ Up to date ||| La zi
 New update available ||| Este disponibilă o actualizare nouă
 Could not check for updates ||| Nu s-au putut verifica actualizările
 Best with Both ||| Cel mai bun cu ambele
-Best with AMD ||| Cel mai bun cu AMD
+One runner for both makers. It has an AMD | NVIDIA button at the top: it finds your card and opens the right edition. ||| Un singur runner pentru ambii producători. Are sus un buton AMD | NVIDIA: îți găsește placa și deschide ediția potrivită.
 Best with Nvidia ||| Cel mai bun cu Nvidia
 Best with Unknown ||| Cel mai bun cu necunoscut
 Custom GitHub Repository ||| Depozit GitHub personalizat
@@ -1910,16 +1910,13 @@ Uninstall this CNF runner from your device. ||| Dezinstalează acest runner CNF 
 Delete FoxHound's installed files? ||| Ștergi fișierele instalate ale FoxHound?
 The launcher did not download this copy, so it does not delete it. ||| Lansatorul nu a descărcat această copie, așa că nu o șterge.
 VarIable Weather Everywhere ||| VarIable Weather Everywhere
-FasterMP ||| FasterMP
 More varied weather ||| Vreme mai variată
 When this mod runs, Vodka's own Weather fix setting is turned off. ||| Când rulează acest mod, setarea proprie Weather fix a Vodka este dezactivată.
 Weather Settings ||| Setări vreme
 Opens VarIableWeather.ini in the mods folder. ||| Deschide VarIableWeather.ini din folderul de moduri.
 Weather comes in spells: fair weather from the game, then unsettled weather of clouds, rain, thunder and storms. Install asks which runner it is for. Weather Settings edits VarIableWeather.ini (spell lengths, variance, hurricanes). ||| Vremea vine în perioade: întâi vremea jocului, apoi vreme instabilă, cu nori, ploaie, tunete și furtuni. Instalarea întreabă pentru ce runner este. Setări vreme editează VarIableWeather.ini (durata perioadelor, variație, uragane).
-Press F8 in the game to open the FasterMP menu. Choose a server to join and play together. ||| Apasă F8 în joc ca să deschizi meniul FasterMP. Alege un server și jucați împreună.
 Host server ||| Găzduiește un server
 Opens the hosting guide. ||| Deschide ghidul de găzduire.
-Multiplayer for Larp: see each other, drive, fight and talk together. Install asks which runner it is for. Host server explains how to run a server. ||| Multiplayer pentru Larp: vă vedeți, conduceți, luptați și vorbiți împreună. Instalarea întreabă pentru ce runner este. Găzduiește un server explică cum rulezi unul.
 Vodka-RDNA ||| Vodka-RDNA
 Vodka - AMD Radeon ||| Vodka - AMD Radeon
 Theme ||| Temă
@@ -2170,6 +2167,9 @@ Resolution and the game's graphics settings. ||| Rezoluția și setările grafic
 Install Release ▾ ||| Instalează versiunea ▾
 Choose a release ||| Alege o versiune
 Vodka - Nvidia Only ||| Vodka - Doar Nvidia
+Only for Nvidia ||| Numai pentru Nvidia
+Experimental: Native PC renderer ||| Experimental: randare nativă PC
+Needs Vodka Continued 1.1.2 or newer. HDR, Ray Reconstruction, FSR, XeSS and mods do not work with it yet, and it crashes on some cards. Your saves are backed up before it starts. ||| Necesită Vodka Continued 1.1.2 sau mai nou. HDR, Ray Reconstruction, FSR, XeSS și modurile nu funcționează încă, iar pe unele plăci se blochează. Salvările sunt copiate înainte de pornire.
 Trainer and Online Co-Op menu for DirectX 12 runners. Install asks which runner it is for. ||| Meniu Trainer și Co-Op online pentru runner-ele DirectX 12. Instalarea întreabă pentru ce runner este.
 Custom Radio with Vise Mod ||| Custom Radio with Vise Mod
 Adds your own station to the radio wheel: local music, YouTube, Plex or Spotify. Install runs the author's installer for each chosen runner (VISE is installed too if it is missing). Delete keeps your music, settings and VISE. ||| Adaugă propria ta stație la roata radio: muzică locală, YouTube, Plex sau Spotify. Instalarea rulează programul autorului pentru fiecare runner ales (VISE se instalează și el dacă lipsește). Ștergerea păstrează muzica, setările și VISE.
@@ -2335,7 +2335,6 @@ The CPU needs AVX2. If you built the runner yourself, clear any RUSTFLAGS target
 Installed {0} to {1}. ||| {0} a fost instalat în {1}.
 Removed from {0}. ||| Eliminat din {0}.
 No {0} in {1}. ||| Niciun {0} în {1}.
-Delete FasterMP from {0}? ||| Ștergi FasterMP din {0}?
 Delete VarIable Weather Everywhere from {0}? Its VarIableWeather.ini settings are deleted too. ||| Ștergi VarIable Weather Everywhere din {0}? Setările sale VarIableWeather.ini vor fi șterse și ele.
 New Setup: {0} ||| Configurare nouă: {0}
 Runner: {0}. Check Update, then Play Series S or Series X. ||| Runner: {0}. Verifică actualizările, apoi joacă Series S sau Series X.
@@ -2398,6 +2397,7 @@ For Darner, enable mods when asked during install. You can also change Load mods
 Français ||| Français
 Galego ||| Galego
 Game Extension ||| Extensie joc
+PC Specific and Fixes ||| Specifice PC și remedieri
 Game folder ||| Folderul jocului
 Game settings ||| Setările jocului
 Gimzzy ||| gimzzy
@@ -2458,7 +2458,8 @@ Update now ||| Actualizează acum
 VIctory - Bogdy ||| VIctory - Bogdy
 Version: - ||| Versiune: -
 ViceX ||| ViceX
-ViceX is a mod pack from the DracoZs/ViceX project that adds its own mods to the game. Install copies its mods folder into the runner you choose: Vodka, Vodka-RDNA, Larpcity, Larp More Better or Darner. Check for updates compares your copy with the newest vX.Y.Z release, and the trash button removes only the files the launcher copied. Key: ||| ViceX este un pachet de mod-uri din proiectul DracoZs/ViceX care adaugă propriile mod-uri jocului. Instalarea copiază folderul său de mod-uri în runner-ul ales: Vodka, Vodka-RDNA, Larpcity, Larp More Better sau Darner. Verifică actualizări compară copia ta cu cea mai nouă versiune vX.Y.Z, iar butonul coș elimină doar fișierele copiate de launcher. Tasta:
+ViceX is a free story mode trainer for GTA VI: 438 options in 12 languages, no telemetry. Press ||| ViceX este un trainer gratuit pentru modul poveste din GTA VI: 438 de opțiuni în 12 limbi, fără telemetrie. Apasă
+in the game to open the menu. ||| în joc pentru a deschide meniul.
 Vise Mod ||| Vise Mod
 Vise Mod is the script extender that the trainer menu, Luau scripts and many mods run on. Open the trainer menu in the game with ||| Vise Mod este extensia de scripturi pe care rulează meniul trainer, scripturile Luau și multe mod-uri. Deschide meniul trainer în joc cu
 Vodka ||| vodka
@@ -2648,5 +2649,60 @@ Works with: Vodka, Vodka-RDNA, Project-Kovak, VIctory - Bogdy, Larpcity (Communi
 Works with: {0} ||| Funcționează cu: {0}
 Leonida Exchange: no installed runner was found to update. ||| Leonida Exchange: nu s-a găsit niciun runner instalat pentru actualizare.
 Vodka no longer runs from builds, so your mods have been deleted. Download the mods again from the Mods page. ||| Deoarece Vodka nu mai funcționează pe bază de build-uri, modurile tale au fost șterse. Descarcă-le din nou din pagina Mods.
+# ---- Mods page: Skip Player Inputs
+Straight into the game, nothing pressed ||| Direct în joc, fără nicio apăsare
+Skips the two presses the game waits for before it starts: the ACCOUNT PICKER / PLAYER start screen, and the "Controller Disconnected" message that would follow it. The game goes straight from the shader compile to loading your most recent save. ||| Sare peste cele două apăsări pe care jocul le așteaptă înainte să pornească: ecranul de start ACCOUNT PICKER / PLAYER și mesajul „Controller Disconnected” care ar urma. Jocul trece direct de la compilarea shaderelor la încărcarea celei mai recente salvări.
+No input is sent or made up: the mod runs the game's own code that a press leads to. Any keyboard, mouse or controller works as usual afterwards. ||| Nu se trimite și nu se simulează nicio intrare: modul rulează codul jocului la care duce o apăsare. Tastatura, mouse-ul sau controlerul funcționează apoi ca de obicei.
+Works with: Vodka, Vodka-RDNA, Larpcity (Community), Larp More Better, VIctory - Bogdy. It changes the game's own code in memory, so the runner does not matter. Install asks which one gets it and copies larp_skip_player_inputs.dll into its mods folder. Game build 1.0.2.1 only: on any other build the mod changes nothing. ||| Funcționează cu: Vodka, Vodka-RDNA, Larpcity (Community), Larp More Better, VIctory - Bogdy. Modifică codul jocului în memorie, deci runnerul nu contează. Instalarea întreabă care îl primește și copiază larp_skip_player_inputs.dll în folderul său mods. Doar versiunea de joc 1.0.2.1: pe orice altă versiune modul nu schimbă nimic.
+Open log ||| Deschide jurnalul
+Remove Skip Player Inputs ||| Elimină Skip Player Inputs
+Add Skip Player Inputs to which runner? ||| La ce runner adăugați Skip Player Inputs?
+Close the game first, then install Skip Player Inputs. ||| Închideți mai întâi jocul, apoi instalați Skip Player Inputs.
+This Skip Player Inputs release has no SHA-256 list, so its download cannot be checked. Install it anyway? ||| Această versiune Skip Player Inputs nu are o listă SHA-256, deci descărcarea nu poate fi verificată. O instalați oricum?
+Skip Player Inputs {0} is installed in {1}. The next start goes straight into the game. ||| Skip Player Inputs {0} este instalat în {1}. Următoarea pornire duce direct în joc.
+The mod writes its log the first time the game starts with it. Start the game once, then press this again. ||| Modul își scrie jurnalul prima dată când jocul pornește cu el. Porniți jocul o dată, apoi apăsați din nou aici.
+Could not open the log: {0} ||| Jurnalul nu a putut fi deschis: {0}
+Close the game first, then remove Skip Player Inputs. ||| Închideți mai întâi jocul, apoi eliminați Skip Player Inputs.
+Remove Skip Player Inputs? Its DLL is deleted from each runner that has it. The start screen is back on the next start. ||| Eliminați Skip Player Inputs? DLL-ul său este șters din fiecare runner care îl are. Ecranul de start revine la următoarea pornire.
+No Skip Player Inputs release with larp_skip_player_inputs.dll was found. ||| Nu s-a găsit nicio versiune Skip Player Inputs cu larp_skip_player_inputs.dll.
+Get DLSS Runtime ||| Obține runtime DLSS
+Get FSR Runtime ||| Obține runtime FSR
+Get SDL3 (Controller Support) ||| Obține SDL3 (suport pentru controllere)
+Downloading SDL3... ||| Se descarcă SDL3...
+SDL3.dll is in the Darner folder. ||| SDL3.dll se află în folderul Darner.
+SDL3 download failed. See the log. ||| Descărcarea SDL3 a eșuat. Vezi jurnalul.
+Download the DLSS, FSR and SDL3 files Darner can use. ||| Descarcă fișierele DLSS, FSR și SDL3 pe care Darner le poate folosi.
+Graphics card ||| Placă grafică
+Move Runner folder to another location ||| Mută folderul runnerului în altă locație
+Check updates for all mods ||| Caută actualizări pentru toate modurile
+Update all mods ||| Actualizează toate modurile
+Another mod is being installed or checked. Wait for it to finish. ||| Alt mod este instalat sau verificat. Așteaptă să termine.
+Close the game first, then update the mods. ||| Închide întâi jocul, apoi actualizează modurile.
+Checking {0}... ||| Se verifică {0}...
+Updating {0}... ||| Se actualizează {0}...
+Updates available: ||| Actualizări disponibile:
+Updated: ||| Actualizate:
+Could not check or update: ||| Nu s-a putut verifica sau actualiza:
+All installed mods are up to date. ||| Toate modurile instalate sunt la zi.
+Music in the game's radio ||| Muzică în radioul jocului
+AI NPCs (VISE plugin) ||| NPC-uri cu AI (plugin VISE)
+AI NPCs for GTA VI story mode ||| NPC-uri cu AI pentru modul poveste din GTA VI
+ViceNET is a VISE plugin. Vise Mod must be installed in the runner first. ||| ViceNET este un plugin VISE. Vise Mod trebuie instalat mai întâi.
+NPC styles in shops ||| Stiluri NPC în magazine
+NPC styles and clothes in shops ||| Stiluri și haine NPC în magazine
+ExtendedShops is a VISE plugin (0.9.8+). Vise Mod must be installed in the runner first. ||| ExtendedShops este un plugin VISE (0.9.8+). Vise Mod trebuie instalat mai întâi.
+TRAP phone app ||| Aplicație de telefon TRAP
+TRAP phone app & street career ||| Aplicația TRAP și carieră de stradă
+VICEHUSTLING is a VISE plugin. Vise Mod must be installed in the runner first. ||| VICEHUSTLING este un plugin VISE. Vise Mod trebuie instalat mai întâi.
+More phone app slots ||| Mai multe sloturi pentru aplicații
+64 custom phone app slots ||| 64 sloturi personalizate pentru aplicații
+VISE More Tiles is a VISE plugin. Vise Mod must be installed in the runner first. ||| VISE More Tiles este un plugin VISE. Vise Mod trebuie instalat mai întâi.
+Emote wheel (VISE plugin) ||| Roată de emote-uri (plugin VISE)
+157 emotes, wheel & party mode ||| 157 emote-uri, roată și mod petrecere
+VI Emotes is a VISE plugin. The latest Vise Mod must be installed in the runner first. ||| VI Emotes este un plugin VISE. Ultima versiune Vise Mod trebuie instalată mai întâi.
+Classic (3.x) | Native ||| Clasic (3.x) | Nativ
+Suspect is not installed. Click Install first. ||| Suspect nu este instalat. Apasă mai întâi Instalare.
+Use Suspect Classic (3.x) ||| Folosește Suspect Classic (3.x)
+Use Suspect Native ||| Folosește Suspect Native
 """;
 }

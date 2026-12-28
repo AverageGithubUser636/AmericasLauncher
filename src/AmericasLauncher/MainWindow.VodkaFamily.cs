@@ -6,7 +6,7 @@ using AmericasLauncher.Services;
 namespace AmericasLauncher;
 
 /// <summary>
-/// Vodka (NVIDIA) and Vodka-RDNA (AMD Radeon) share one profile panel on Launch Game.
+/// Vodka (NVIDIA, on Other Runners) and Vodka-RDNA (AMD Radeon, on Launch Game) share one profile panel.
 /// Switching cards changes the shader compilation warning. Dismissing it only affects that runner.
 /// </summary>
 public partial class MainWindow
@@ -27,6 +27,7 @@ public partial class MainWindow
         var profile = id == RunnerIds.Kovak ? RuntimeKovakProfile() : RuntimeVodkaRdnaProfile();
         if (profile != null) return VodkaDataHome(profile) ?? Path.Combine(RunnerService.VodkaRootFor(profile), "data");
         return Path.Combine(id == RunnerIds.Kovak ? RunnerService.KovakRoot : RunnerService.VodkaRdnaRoot, "data");
+        // (Vodka Continued is handled by its own profile above.)
     }
 
     // Keep Vodka's original XAML text in Tag so switching back from RDNA restores the correct warning.

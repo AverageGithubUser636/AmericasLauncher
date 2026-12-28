@@ -113,7 +113,7 @@ public partial class MainWindow
 
         // Portwatch calls LarpCity "cnf". Its "larp" entry is Smoothlarp, not Original CNF.
         Add("cnf", BuiltInRunners.CnfCommunity.Title, Path.Combine(CnfCommunityFolder, "bin", "larp.exe"), CnfCommunityModsPath);
-        Add("lmb", BuiltInRunners.Lmb.Title, Path.Combine(LmbService.BinDir, "larp.exe"), LmbModsPath);
+        Add("lmb", BuiltInRunners.Lmb.Title, LmbService.EngineExe, LmbModsPath);
         Add("larp-amd", BuiltInRunners.CnfAmd.Title, Path.Combine(CnfAmdFolder, "bin", "larp.exe"), CnfAmdModsPath);
         Add("minixs", BuiltInRunners.MiniXs.Title, MiniXsService.Exe, Path.Combine(MiniXsService.Dir, "mods"));
         if (RuntimeVodkaProfile() is { } vodka)
@@ -125,6 +125,8 @@ public partial class MainWindow
                 folder = null;
             AddProfile(vodka, "vodka", folder);
         }
+        if (RuntimeVodkaContinuedProfile() is { } continued)
+            AddProfile(continued, "vodka-continued", RunnerService.VodkaModsFor(continued));
         Add("darner", BuiltInRunners.Darner.Title, DarnerExe, Path.Combine(VictoryHome(), "mods"));
         string shared = Path.Combine(VictoryBasedHome(), "mods");
         Add("revictory", BuiltInRunners.ReVictory.Title, ReVIctoryExe, shared);

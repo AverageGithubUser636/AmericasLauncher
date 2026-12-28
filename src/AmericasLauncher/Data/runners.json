@@ -137,7 +137,7 @@
   {
     "id": "victory-bogdy",
     "name": "VIctory - Bogdy",
-    "gitUrl": "https://git.victorybogdy.com/victory-bogdy/victory-bogdy.git",
+    "gitUrl": "https://victorybogdy.xyz/git/victory-bogdy/victory-bogdy",
     "branch": "main",
     "dependencies": [],
     "buildCommands": [
@@ -145,12 +145,12 @@
     ],
     "exe": "target\\release\\victory.exe",
     "launchArgs": "run \"{gameExe}\" --execute",
-    "notes": "Best with AMD"
+    "notes": "One runner for both makers. It has an AMD | NVIDIA button at the top: it finds your card and opens the right edition."
   },
   {
     "id": "vodka",
     "name": "Vodka",
-    "gitUrl": "https://git.gtahub.st/skuza/vodka",
+    "gitUrl": "https://git.gtahub.st/github/git.vodka.build--skuza--vodka",
     "dependencies": [
       {
         "name": "Git",
@@ -175,7 +175,7 @@
     ],
     "exe": "target\\release\\vodka.exe",
     "launchArgs": "run \"{gameExe}\" --execute",
-    "notes": "Download the source and press Build, then you can play the game. First-time downloaders need to download the required files through Runtime after building.",
+    "notes": "Vodka will no longer receive updates because the project has stopped. The last version is 0.9.2 and it will stay that way.",
     "recommended": {
       "both": {
         "summary": "Start environment for Vodka",
@@ -215,11 +215,10 @@
     },
     "isNew": true
   },
-
   {
     "id": "vodka-rdna",
     "name": "Vodka-RDNA",
-    "gitUrl": "https://git.gtahub.st/github/VGLALALA--vodka-rdna",
+    "gitUrl": "https://git.gtahub.st/VGLALALA/vodka-rdna",
     "dependencies": [
       {
         "name": "Git",
@@ -272,6 +271,67 @@
           {
             "name": "LARP_XESS_PATH",
             "value": "{sourceDir}\\target\\release\\xess",
+            "desc": "Intel XeSS files from the Runtime download."
+          }
+        ]
+      }
+    },
+    "isNew": true
+  },
+  {
+    "id": "vodka-continued",
+    "name": "Vodka Continued",
+    "gitUrl": "https://git.gtahub.st/ClemEsBot1/vodka-continued",
+    "exe": "vodka-continued.exe",
+    "launchArgs": "run \"{gameExe}\" --execute",
+    "notes": "Vodka Continued: the continuation of Vodka 1.0.2 from the last version of the original project. It installs the Windows zip from the releases page into %LOCALAPPDATA%\\vodka-continued.",
+    "recommended": {
+      "both": {
+        "summary": "Start environment for Vodka Continued",
+        "env": [
+          {
+            "name": "LARP_NO_MODS",
+            "value": "0",
+            "desc": "Load the .dll and .asi mods (LARP_NO_MODS=1 turns them off)."
+          },
+          {
+            "name": "LARP_MODS_DIR",
+            "value": "{sourceDir}\\mods",
+            "desc": "The Mods page folder, inside %LOCALAPPDATA%\\vodka-continued."
+          },
+          {
+            "name": "LARP_DATA_DIR",
+            "value": "{sourceDir}\\data",
+            "desc": "Save and settings data, inside %LOCALAPPDATA%\\vodka-continued."
+          },
+          {
+            "name": "LARP_CACHE_DIR",
+            "value": "{sourceDir}\\cache",
+            "desc": "Shader and driver caches, inside %LOCALAPPDATA%\\vodka-continued."
+          },
+          {
+            "name": "LARP_MFG_UNLOCKER",
+            "value": "{sourceDir}\\mfg\\MFGUnlocker.dll",
+            "desc": "Built-in MFG-Unlocker for DLSS Frame Generation (RTX 20/30/40)."
+          },
+          {
+            "name": "LARP_DLSS_PATH",
+            "value": "{sourceDir}\\dlss",
+            "desc": "NVIDIA DLSS files from the Runtime download."
+          },
+          {
+            "name": "LARP_STREAMLINE_DIR",
+            "value": "{sourceDir}\\streamline",
+            "desc": "NVIDIA Streamline files from the Runtime download."
+          },
+          {
+            "name": "LARP_FSR_PATH",
+            "value": "{sourceDir}\\fsr",
+            "desc": "AMD FidelityFX files from the Runtime download."
+          },
+          {
+            "name": "LARP_XESS_PATH",
+            "value": "{sourceDir}\\xess",
             "desc": "Intel XeSS files from the Runtime download."
           }
         ]

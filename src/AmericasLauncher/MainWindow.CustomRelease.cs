@@ -17,7 +17,7 @@ public partial class MainWindow
     private readonly CustomReleaseCache _customReleases = new(profile => GitHubReleases.ListAsync(profile));
 
     private bool CustomHasReleases(RunnerProfile? profile) =>
-        profile is { IsCustom: true } && _customReleases.Cached(profile).Any(release => release.Usable != null);
+        HasReleaseMenu(profile) && _customReleases.Cached(profile).Any(release => release.Usable != null);
 
     /// <summary>Reads the releases in the background; the card's buttons follow once the answer is there.</summary>
     private async Task LoadCustomReleasesAsync(RunnerProfile profile)
@@ -38,8 +38,10 @@ public partial class MainWindow
     {
         if (CustomReleaseButton == null) return;
         var profile = SelectedProfile;
-        var installed = profile is { IsCustom: true } ? RunnerService.ReadRelease(profile) : null;
-        var show = profile is { IsCustom: true } && profile.Definition.Offers(InstallationKind.GitHubRelease)
+        var installed = HasReleaseMenu(profile) ? RunnerService.ReadRelease(profile) : null;
+        // Vodka Continued: the dock's Install / Update button already opens the release menu, so no second button.
+        var show = HasReleaseMenu(profile) && profile.Definition.Id != RunnerIds.VodkaContinued
+            && profile.Definition.Offers(InstallationKind.GitHubRelease)
             && RunnerService.LinkedExe(profile) == null && !IsMissingCustomUrl(profile) && (CustomHasReleases(profile) || installed != null);
         CustomReleaseButton.Visibility = show ? Visibility.Visible : Visibility.Collapsed;
         if (!show) return;
@@ -61,9 +63,13 @@ public partial class MainWindow
 
     private async void CustomRelease_Click(object sender, RoutedEventArgs e)
     {
-        if (SelectedProfile is { IsCustom: true } profile)
+        if (SelectedProfile is { } profile && HasReleaseMenu(profile))
             await InstallerFor(profile, InstallationKind.GitHubRelease).InstallFromCard();
     }
+
+    /// <summary>Custom Runners, and Vodka Continued, which installs its release zip through the same menu.</summary>
+    private static bool HasReleaseMenu(RunnerProfile? profile) =>
+        profile is { IsCustom: true } || profile?.Definition.Id == RunnerIds.VodkaContinued;
 
     private Task ShowCustomReleaseMenuAsync(RunnerProfile profile)
     {
@@ -82,7 +88,7 @@ public partial class MainWindow
     private async void CustomReleaseLatest_Click(object sender, RoutedEventArgs e)
     {
         CustomReleaseMenu.IsOpen = false;
-        if (SelectedProfile is not { IsCustom: true } profile) return;
+        if (SelectedProfile is not { } profile || !HasReleaseMenu(profile)) return;
         var url = profile.GitUrl;
         var log = _runnerLogs.WriterFor(profile.Id);
         GitHubReleases.Release? latest;
@@ -109,7 +115,7 @@ public partial class MainWindow
     private async void CustomReleasePick_Click(object sender, RoutedEventArgs e)
     {
         CustomReleaseMenu.IsOpen = false;
-        if (SelectedProfile is not { IsCustom: true } profile) return;
+        if (SelectedProfile is not { } profile || !HasReleaseMenu(profile)) return;
         var log = _runnerLogs.WriterFor(profile.Id);
         var url = profile.GitUrl;
         IReadOnlyList<GitHubReleases.Release>? releases;
@@ -171,18 +177,21 @@ public partial class MainWindow
         SetBusy(true);
         try
         {
+            var isFirstInstall = !_runners.IsInstalled(profile);
             var ok = await _runners.InstallReleaseAsync(profile, release, DownloadHttp, log, vodkaLease: vodkaLease);
             _configService.Save(_config);
             if (ok)
             {
                 log("Done. You can launch the game now.");
                 SyncCardInstallState(profile, installed: true);
+                // A first Vodka Continued install opens Use Pre-Settings, like the first Vodka install.
+                if (isFirstInstall) OfferFirstInstallPresets(profile);
             }
             else
             {
                 log("The release was not installed. Check the messages above.");
             }
-            VodkaSslNote.Visibility = !ok && profile.Id == "vodka" && _runners.LastInstallSslFailed
+            VodkaSslNote.Visibility = !ok && profile.Definition.Id == RunnerIds.Vodka && _runners.LastInstallSslFailed
                 ? Visibility.Visible : Visibility.Collapsed;
             if (SelectedProfile == profile) await RefreshVersionAsync();
             await CheckAllRunnersHealthAsync();

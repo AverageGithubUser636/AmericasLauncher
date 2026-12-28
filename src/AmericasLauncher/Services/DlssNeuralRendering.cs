@@ -61,8 +61,20 @@ internal static class DlssNeuralRendering
         return compat ? [Signed, Compat] : [Signed];
     }
 
+    /// <summary>The build is one this PC needs: its path in Vodka's layout or in LMB's bin folder (LmbPathOf).</summary>
     public static bool Applies(string relativePath) =>
-        Required.Value.Any(b => string.Equals(relativePath.Replace('/', '\\'), b.RelativePath, StringComparison.OrdinalIgnoreCase));
+        Required.Value.Any(b => SamePath(relativePath, b.RelativePath) || SamePath(relativePath, LmbRelativePath(b)));
+
+    /// <summary>
+    /// Where a build's file goes in Larp More Better's bin folder, from its path in Vodka's layout (runtimes.json).
+    /// LMB keeps both builds under dlssnr\, as InstallForLmbAsync puts them. Any other path is returned as it is.
+    /// </summary>
+    public static string LmbPathOf(string relativePath) =>
+        new[] { Signed, Compat }.FirstOrDefault(b => SamePath(relativePath, b.RelativePath)) is { } build
+            ? LmbRelativePath(build) : relativePath;
+
+    private static bool SamePath(string a, string b) =>
+        string.Equals(a.Replace('/', '\\'), b, StringComparison.OrdinalIgnoreCase);
 
     public static bool Installed(string dir) =>
         Required.Value.All(b => File.Exists(Path.Combine(dir, b.RelativePath)));
@@ -91,8 +103,18 @@ internal static class DlssNeuralRendering
         return names;
     }
 
+    /// <summary>LMB keeps its models in bin\dlssnr\standard (RTX 50) and bin\dlssnr\fp16 (RTX 20/30/40), where its launcher looks.</summary>
+    private static string LmbRelativePath(Build build) => Path.Combine("dlssnr", build == Signed ? "standard" : "fp16", Dll);
+
+    public static bool InstalledForLmb(string binDir) =>
+        Required.Value.All(b => File.Exists(Path.Combine(binDir, LmbRelativePath(b))));
+
+    internal static Task<bool> InstallForLmbAsync(string binDir, Action<string> log, CancellationToken ct) =>
+        InstallAsync(binDir, log, ct, LmbRelativePath);
+
     /// <summary>Download once, then verify every required DLL before replacing any installed file.</summary>
-    internal static async Task<bool> InstallAsync(string outputDir, Action<string> log, CancellationToken ct)
+    internal static async Task<bool> InstallAsync(string outputDir, Action<string> log, CancellationToken ct,
+        Func<Build, string>? destinationOf = null)
     {
         foreach (var build in Required.Value)
             log(build == Signed
@@ -120,7 +142,7 @@ internal static class DlssNeuralRendering
             }
 
             using var zip = ZipFile.OpenRead(archive);
-            return await InstallBuildsAsync(zip, Required.Value, outputDir, log, ct);
+            return await InstallBuildsAsync(zip, Required.Value, outputDir, log, ct, destinationOf);
         }
         catch (Exception ex) when (ex is HttpRequestException or IOException or InvalidDataException
                                    or UnauthorizedAccessException or OperationCanceledException)
@@ -135,7 +157,7 @@ internal static class DlssNeuralRendering
     }
 
     internal static async Task<bool> InstallBuildsAsync(ZipArchive zip, Build[] builds, string outputDir,
-        Action<string> log, CancellationToken ct)
+        Action<string> log, CancellationToken ct, Func<Build, string>? destinationOf = null)
     {
         var staging = Path.Combine(outputDir, ".dlssnr-" + Guid.NewGuid().ToString("N"));
         try
@@ -164,9 +186,11 @@ internal static class DlssNeuralRendering
             ct.ThrowIfCancellationRequested();
             foreach (var build in builds)
             {
-                Directory.CreateDirectory(Path.Combine(outputDir, build.Folder));
-                File.Move(Path.Combine(staging, build.Folder), Path.Combine(outputDir, build.RelativePath), overwrite: true);
-                log($"[ok] {build.RelativePath} installed.");
+                var relative = destinationOf?.Invoke(build) ?? build.RelativePath;
+                var destination = Path.Combine(outputDir, relative);
+                Directory.CreateDirectory(Path.GetDirectoryName(destination)!);
+                File.Move(Path.Combine(staging, build.Folder), destination, overwrite: true);
+                log($"[ok] {relative} installed.");
             }
             return true;
         }

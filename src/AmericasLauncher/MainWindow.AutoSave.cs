@@ -25,13 +25,14 @@ public partial class MainWindow
     private static readonly BuiltInRunner[] AutoSaveRunners =
     [
         BuiltInRunners.Darner, BuiltInRunners.Vodka, BuiltInRunners.VodkaRdna,
+        BuiltInRunners.VodkaContinued,
         BuiltInRunners.CnfOriginal, BuiltInRunners.CnfCommunity, BuiltInRunners.CnfAmd,
         BuiltInRunners.CnfGimzzy, BuiltInRunners.Bogdy, BuiltInRunners.Lmb
     ];
 
     private static readonly string[] AutoSaveSourceIds =
     [
-        RunnerIds.Darner, SaveSourceIds.VictoryBased, RunnerIds.Vodka, RunnerIds.VodkaRdna,
+        RunnerIds.Darner, SaveSourceIds.VictoryBased, RunnerIds.Vodka, RunnerIds.VodkaRdna, RunnerIds.VodkaContinued,
         RunnerIds.Lmb, RunnerIds.Bogdy, RunnerIds.CnfOriginal, RunnerIds.CnfCommunity,
         RunnerIds.CnfAmd, RunnerIds.CnfGimzzy
     ];
@@ -65,6 +66,7 @@ public partial class MainWindow
         {
             RunnerIds.Darner => FindSavesFolder(),
             RunnerIds.Vodka => VodkaSavesFolder(forWrite),
+            RunnerIds.VodkaContinued => FindSavesFolderIn(Path.Combine(RunnerService.VodkaContinuedRoot, "data")),
             RunnerIds.CnfOriginal => FindSavesFolderIn(Path.Combine(CnfOriginalFolder, "data")),
             RunnerIds.CnfCommunity => FindSavesFolderIn(Path.Combine(CnfCommunityFolder, "data")),
             RunnerIds.CnfGimzzy => FindSavesFolderIn(Path.Combine(GimzzyDataRoot, "data")),

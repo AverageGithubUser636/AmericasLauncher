@@ -24,8 +24,10 @@ internal static class RunnerPreflight
     /// <param name="runnerExe">The executable Play starts.</param>
     /// <param name="d3d12Marker">The Agility SDK file beside the runner's exe, or null when the runner does not need it.</param>
     /// <param name="saveFolder">The folder the runner keeps its saves and settings in; null when the launch options make it unclear.</param>
+    /// <param name="nativeExe">Vodka Continued's native renderer when it is turned on: Play then starts this program. Null otherwise.</param>
+    /// <param name="nativeRefusal">Why this PC cannot run the native renderer, or null.</param>
     internal static IReadOnlyList<PreflightItem> Check(string runnerName, string runnerExe, string? d3d12Marker,
-        string gameFolder, string gameExe, string? saveFolder)
+        string gameFolder, string gameExe, string? saveFolder, string? nativeExe = null, string? nativeRefusal = null)
     {
         var items = new List<PreflightItem>();
 
@@ -43,6 +45,13 @@ internal static class RunnerPreflight
                 File.Exists(d3d12) ? null
                     : "Open 'Runtime' and install the Direct3D 12 Agility SDK. Play also downloads it before the game starts."));
         }
+
+        if (nativeExe != null)
+            items.Add(new("Native PC renderer", nativeExe,
+                nativeRefusal != null ? nativeRefusal + " Turn it off in Game Settings."
+                : !File.Exists(nativeExe) ? "The native renderer is missing. Install Vodka Continued 1.1.2 or newer, or turn it off in Game Settings."
+                : !CanRead(nativeExe) ? "Windows does not let the launcher read this file. Check that your antivirus has not quarantined it."
+                : null));
 
         // The game.
         var folderOk = !string.IsNullOrWhiteSpace(gameFolder) && Path.IsPathFullyQualified(gameFolder) && Directory.Exists(gameFolder);

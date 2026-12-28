@@ -86,8 +86,10 @@ public partial class MainWindow
         DarnerActionDock.Visibility = profile != null && IsDarnerProfile(profile) ? Visibility.Visible : Visibility.Collapsed;   // Darner's own actions only
         LostSavesButton.Visibility = Visibility.Collapsed;
         BogdyGameSettingsButton.Visibility = IsBogdy(profile) ? Visibility.Visible : Visibility.Collapsed;
-        VodkaGameSettingsButton.Visibility = IsBogdy(profile) ? Visibility.Collapsed : Visibility.Visible;   // VIctory - Bogdy has its own, on its action dock
+        CoroqGameSettingsButton.Visibility = profile?.Definition.Id == RunnerIds.Coroq ? Visibility.Visible : Visibility.Collapsed;
+        VodkaGameSettingsButton.Visibility = IsBogdy(profile) || profile?.Definition.Id == RunnerIds.Coroq ? Visibility.Collapsed : Visibility.Visible;   // VIctory - Bogdy has its own, on its action dock
         ApplyConsolePicker(profile);
+        ApplyBogdyGpu(profile);
         UpdateRuntimeButtonColor(profile);
         RuntimeButton.Visibility = profile?.Supports(RunnerCapability.DirectRuntime) == true
             ? Visibility.Visible : Visibility.Collapsed;
@@ -141,6 +143,7 @@ public partial class MainWindow
 
     private async void Install_Click(object sender, RoutedEventArgs e)
     {
+        if (SelectedProfile?.Definition.Id == RunnerIds.Tequila) { ShowTequilaInstallMenu(); return; }
         if (SelectedProfile is { } profile && RunnerService.LinkedExe(profile) == null)
             await InstallerFor(profile).InstallFromCard();
     }

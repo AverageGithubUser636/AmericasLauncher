@@ -11,12 +11,16 @@ internal static class RunnerIds
     public const string Custom3 = "custom3";
     public const string Vodka = "vodka";
     public const string VodkaRdna = "vodka-rdna";
+    public const string VodkaContinued = "vodka-continued";
     public const string Kovak = "kovak";
     public const string Bogdy = "victory-bogdy";
     public const string Darner = "darner";
     public const string FoxHound = "foxhound";
     public const string ReVictory = "revictory";
     public const string MiniXs = "minixs";
+    public const string Tequila = "tequila";
+    public const string Coroq = "coroq";
+    public const string Suspect = "suspect";
     public const string Lmb = "lmb";
     public const string CnfOriginal = "cnf-original";
     public const string CnfCommunity = "cnf-community";

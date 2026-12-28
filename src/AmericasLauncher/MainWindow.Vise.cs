@@ -35,14 +35,17 @@ public partial class MainWindow
         [
             new(BuiltInRunners.Vodka, vodka == null ? null : ViseJoin(VodkaOutputDir(vodka), "vodka.exe")),
             new(BuiltInRunners.VodkaRdna, vodkaRdna == null ? null : ViseJoin(VodkaOutputDir(vodkaRdna), "vodka.exe")),
+            new(BuiltInRunners.VodkaContinued, RuntimeVodkaContinuedProfile() is { } continued ? ViseJoin(VodkaOutputDir(continued), "vodka-continued.exe") : null),
             new(BuiltInRunners.CnfCommunity, ViseJoin(CnfCommunityFolder, "bin", "larp.exe")),
-            new(BuiltInRunners.Lmb, LmbService.IsInstalled ? Path.Combine(LmbService.BinDir, "larp.exe") : null),
+            new(BuiltInRunners.Lmb, File.Exists(LmbService.EngineExe) ? LmbService.EngineExe : null),
             new(BuiltInRunners.CnfAmd, ViseJoin(CnfAmdFolder, "bin", "larp.exe")),
             new(BuiltInRunners.MiniXs, string.IsNullOrWhiteSpace(MiniXsService.Exe) ? null : MiniXsService.Exe),
             new(BuiltInRunners.CnfGimzzy, ViseJoin(CnfGimzzyFolder, "bin", "larp.exe")),
             new(BuiltInRunners.Darner, ViseJoin(_config.DarnerFolder, "darner.exe")),
             new(BuiltInRunners.ReVictory, ViseJoin(_config.ReVIctoryFolder, "victory.exe")),
             new(BuiltInRunners.Bogdy, BogdyPackage.ExePath),
+            new(BuiltInRunners.Tequila, TequilaService.EngineExe),
+            new(BuiltInRunners.Suspect, SuspectPackage.ExePathFor(SuspectIsNative)),
         ];
     }
 

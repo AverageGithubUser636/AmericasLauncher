@@ -36,6 +36,10 @@ public partial class MainWindow
         var vodkaRdnaFolder = vodkaRdna == null ? null : VodkaOutputDir(vodkaRdna);
         if (vodkaRdnaFolder != null && File.Exists(Path.Combine(vodkaRdnaFolder, "vodka.exe")))
             list.Add(new JfTarget(BuiltInRunners.VodkaRdna, vodkaRdnaFolder, Path.Combine(vodkaRdnaFolder, "mods"), false));
+            var vodkaContinued = RuntimeVodkaContinuedProfile();
+            var vodkaContinuedFolder = vodkaContinued == null ? null : VodkaOutputDir(vodkaContinued);
+            if (vodkaContinuedFolder != null && File.Exists(Path.Combine(vodkaContinuedFolder, "vodka-continued.exe")))
+                list.Add(new JfTarget(BuiltInRunners.VodkaContinued, vodkaContinuedFolder, Path.Combine(vodkaContinuedFolder, "mods"), false));
 
         var community = CnfCommunityFolder;
         if (File.Exists(Path.Combine(community, "bin", "larp.exe")))
@@ -46,6 +50,12 @@ public partial class MainWindow
 
         if (File.Exists(BogdyPackage.ExePath))
             list.Add(new JfTarget(BuiltInRunners.Bogdy, BogdyPackage.Root, Path.Combine(BogdyPackage.Root, "mods"), true));
+
+        if (TequilaService.IsInstalled)
+            list.Add(new JfTarget(BuiltInRunners.Tequila, TequilaService.Dir, TequilaService.ModsDir, false));
+
+        if (SuspectPackage.IsInstalled(SuspectIsNative))
+            list.Add(new JfTarget(BuiltInRunners.Suspect, SuspectPackage.DirFor(SuspectIsNative), SuspectPackage.ModsDir, false));
         return list;
     }
 

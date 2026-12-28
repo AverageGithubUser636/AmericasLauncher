@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-only
+using System.IO;
 using System.Windows;
 using System.Windows.Controls;
 using AmericasLauncher.Models;
@@ -24,7 +25,11 @@ public partial class MainWindow
         var d3d12 = profile.Supports(RunnerCapability.RequiresD3D12) ? VodkaRuntimes.First(r => r.Key == "D3D12").Marker : null;
         var saveFolder = RedirectedVodkaRoot(profile) ?? VodkaDataHome(profile);
         var (folder, exe, name) = (_config.GameFolder, _config.GameExe, profile.DisplayName);
-        return Task.Run(() => RunnerPreflight.Check(name, runnerExe, d3d12, folder, exe, saveFolder));
+        // With Vodka Continued's native renderer on, Play starts another program from the same folder.
+        var nativeExe = VodkaContinuedNative.IsChosen(profile, _launchStore.Get(profile.Id))
+            ? VodkaContinuedNative.ExePath(Path.GetDirectoryName(runnerExe) ?? "") : null;
+        var refusal = nativeExe != null ? VodkaContinuedNativeRefusal() : null;
+        return Task.Run(() => RunnerPreflight.Check(name, runnerExe, d3d12, folder, exe, saveFolder, nativeExe, refusal));
     }
 
     private void ShowSetupCheckDialog(RunnerProfile profile)

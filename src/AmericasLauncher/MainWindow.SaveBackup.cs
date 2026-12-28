@@ -77,6 +77,7 @@ public partial class MainWindow
             new("VIctory Based Runners", FindSavesFolderIn(victory), victory, false, SaveSourceId: SaveSourceIds.VictoryBased),
             RunnerSource(BuiltInRunners.Vodka, VodkaSavesFolder(), vodka ?? "Vodka's data folder (not set)", redirectedVodka != null),
             DataFolderSource(BuiltInRunners.VodkaRdna, FamilyDataFolder(RunnerIds.VodkaRdna)),
+            DataFolderSource(BuiltInRunners.VodkaContinued, Path.Combine(RunnerService.VodkaContinuedRoot, "data")),
             // Bogdy is started with its own profile, so its data folder is the one that profile passes to the game.
             DataFolderSource(BuiltInRunners.Bogdy, bogdyData ?? Path.Combine(BogdyPackage.Root, "data")),
             DataFolderSource(BuiltInRunners.Lmb, Path.Combine(LmbService.Root, "data")),
@@ -85,6 +86,10 @@ public partial class MainWindow
             DataFolderSource(BuiltInRunners.CnfCommunity, Path.Combine(CnfCommunityFolder, "data")),
             DataFolderSource(BuiltInRunners.CnfAmd, Path.Combine(CnfAmdFolder, "data")),
             DataFolderSource(BuiltInRunners.CnfGimzzy, Path.Combine(GimzzyDataRoot, "data")),
+            DataFolderSource(BuiltInRunners.Tequila, TequilaService.DataDir),
+            DataFolderSource(BuiltInRunners.Coroq, Path.Combine(CoroqService.Dir, "data")),
+            new("Suspect Classic", FindSavesFolderIn(Path.Combine(SuspectPackage.ClassicDir, "data")), Path.Combine(SuspectPackage.ClassicDir, "data"), false),
+            new("Suspect Native", FindSavesFolderIn(Path.Combine(SuspectPackage.NativeDir, "data")), Path.Combine(SuspectPackage.NativeDir, "data"), false),
         ];
     }
 
@@ -180,7 +185,8 @@ public partial class MainWindow
     /// copied), so a save the game writes at that moment is never zipped half-written. Returns a line for the status.
     /// Call it with the gate held.
     /// </summary>
-    private Task<string> BackupSourceCoreAsync(BackupSource source, bool manual, string note = "") => Task.Run(() =>
+    private Task<string> BackupSourceCoreAsync(BackupSource source, bool manual, string note = "",
+        Action? secured = null) => Task.Run(() =>
     {
         var saves = source.Saves;
         if (saves == null || !Directory.Exists(saves)) return source.Label + ": no saves folder found.";
@@ -189,7 +195,10 @@ public partial class MainWindow
         else if (_sharedSaves.Protects(saves)) throw new IOException("The shared saves changed. Refresh and try again.");
         var now = SaveScanner.Quick(saves);
         if (!manual && _saveBackupSeen.TryGetValue(saves, out var seen) && seen == now)
+        {
+            secured?.Invoke();
             return source.Label + " has not changed since the last backup.";
+        }
 
         var snapshot = Path.Combine(Path.GetTempPath(), "AmericasLauncher-backup-" + Guid.NewGuid().ToString("N")[..8]);
         try
@@ -207,13 +216,19 @@ public partial class MainWindow
             if (!steady) return source.Label + " is being written by the game. The next check tries again.";
 
             var summary = SaveScanner.Scan(snapshot, identifySlots: source.Shared != null);
-            if (!summary.HasSaves && summary.FileCount == 0) return source.Label + ": the saves folder is empty.";
+            if (!summary.HasSaves && summary.FileCount == 0)
+            {
+                secured?.Invoke();
+                return source.Label + ": the saves folder is empty.";
+            }
             var hash = SaveScanner.ContentHash(snapshot);
             var result = source.Shared != null
                 ? _sharedSaves.BackUp(snapshot, saves, summary, hash, manual, note)
                 : BackupStore.Create(snapshot, source.Label, hash, summary, manual, note, saves);
             if (result.Outcome != SaveBackupStore.Outcome.AllLocked)
                 _saveBackupSeen[saves] = before;
+            if (result.Outcome is SaveBackupStore.Outcome.Created or SaveBackupStore.Outcome.Unchanged)
+                secured?.Invoke();
             return result.Outcome switch
             {
                 SaveBackupStore.Outcome.Created => "Backed up " + source.Label + DescribeSave(summary)
@@ -777,8 +792,13 @@ public partial class MainWindow
             return;
         }
 
-        // Where to: every place that has a saves folder; the place the backup came from first.
-        var targets = SaveBackupSources().Where(s => s.Saves != null && Directory.Exists(s.Saves)).ToList();
+        // Where to: every place that has a saves folder (or a data folder we can create data\7952987A\saves in).
+        var targets = SaveBackupSources()
+            .Select(s => s.Saves != null && Directory.Exists(s.Saves) ? s
+                : Directory.Exists(s.Location) ? s with { Saves = Path.Combine(s.Location, "7952987A", "saves") }
+                : null)
+            .OfType<BackupSource>()
+            .ToList();
         var isShared = _sharedSaves.Protection();
         var excluded = targets.RemoveAll(s => isShared(s.Saves!) || !CanRestoreVodkaTarget(s));
         if (store == _sharedSaves.Backups && _sharedSaves.ReadAvailable() is { } group && SharedSaves.CanRestore(group, e))

@@ -81,7 +81,7 @@ Up to date ||| Ao día
 New update available ||| Actualización dispoñible
 Could not check for updates ||| Non se puido buscar actualizacións
 Best with Both ||| Mellor con ambas
-Best with AMD ||| Mellor con AMD
+One runner for both makers. It has an AMD | NVIDIA button at the top: it finds your card and opens the right edition. ||| Un só runner para os dous fabricantes. Ten un botón AMD | NVIDIA arriba: atopa a túa tarxeta e abre a edición correcta.
 Best with Nvidia ||| Mellor con Nvidia
 Best with Unknown ||| Mellor con descoñecida
 Custom GitHub Repository ||| Repositorio de GitHub personalizado
@@ -1677,16 +1677,13 @@ Uninstall this CNF runner from your device. ||| Desinstala este runner CNF do te
 Delete FoxHound's installed files? ||| Eliminar os ficheiros instalados de FoxHound?
 The launcher did not download this copy, so it does not delete it. ||| O lanzador non descargou esta copia, así que non a elimina.
 VarIable Weather Everywhere ||| VarIable Weather Everywhere
-FasterMP ||| FasterMP
 More varied weather ||| Tempo máis variado
 When this mod runs, Vodka's own Weather fix setting is turned off. ||| Cando este mod se executa, a opción Weather fix propia de Vodka desactívase.
 Weather Settings ||| Axustes do tempo
 Opens VarIableWeather.ini in the mods folder. ||| Abre VarIableWeather.ini na cartafol de mods.
 Weather comes in spells: fair weather from the game, then unsettled weather of clouds, rain, thunder and storms. Install asks which runner it is for. Weather Settings edits VarIableWeather.ini (spell lengths, variance, hurricanes). ||| O tempo chega en períodos: primeiro o tempo do xogo e despois un tempo inestable de nubes, chuvia, trebóns e tormentas. A instalación pregunta para que runner é. Axustes do tempo edita VarIableWeather.ini (duración dos períodos, variación, furacáns).
-Press F8 in the game to open the FasterMP menu. Choose a server to join and play together. ||| Preme F8 no xogo para abrir o menú de FasterMP. Escolle un servidor para xogar xuntos.
 Host server ||| Aloxar servidor
 Opens the hosting guide. ||| Abre a guía de aloxamento.
-Multiplayer for Larp: see each other, drive, fight and talk together. Install asks which runner it is for. Host server explains how to run a server. ||| Multixogador para Larp: velos, conducir, loitar e falar xuntos. A instalación pregunta para que runner é. Aloxar servidor explica como executar un.
 Vodka-RDNA ||| Vodka-RDNA
 Vodka - AMD Radeon ||| Vodka - AMD Radeon
 Theme ||| Tema
@@ -2177,6 +2174,9 @@ Resolution and the game's graphics settings. ||| Resolución e opcións gráfica
 Install Release ▾ ||| Instalar versión ▾
 Choose a release ||| Escolle unha versión
 Vodka - Nvidia Only ||| Vodka - Só Nvidia
+Only for Nvidia ||| Só para Nvidia
+Experimental: Native PC renderer ||| Experimental: renderizador nativo de PC
+Needs Vodka Continued 1.1.2 or newer. HDR, Ray Reconstruction, FSR, XeSS and mods do not work with it yet, and it crashes on some cards. Your saves are backed up before it starts. ||| Require Vodka Continued 1.1.2 ou posterior. HDR, Ray Reconstruction, FSR, XeSS e os mods aínda non funcionan con el, e falla nalgunhas tarxetas. Faise unha copia das túas partidas antes de inicialo.
 Trainer and Online Co-Op menu for DirectX 12 runners. Install asks which runner it is for. ||| Menú de Trainer e Online Co-Op para runners de DirectX 12. Instalar pregunta para que runner é.
 Custom Radio with Vise Mod ||| Custom Radio with Vise Mod
 Adds your own station to the radio wheel: local music, YouTube, Plex or Spotify. Install runs the author's installer for each chosen runner (VISE is installed too if it is missing). Delete keeps your music, settings and VISE. ||| Engade a túa propia emisora á roda de radio: música local, YouTube, Plex ou Spotify. Instalar executa o instalador do autor para cada runner escollido (VISE instálase tamén se falta). Eliminar conserva a túa música, os teus axustes e VISE.
@@ -2342,7 +2342,6 @@ The CPU needs AVX2. If you built the runner yourself, clear any RUSTFLAGS target
 Installed {0} to {1}. ||| Instalado {0} en {1}.
 Removed from {0}. ||| Eliminado de {0}.
 No {0} in {1}. ||| Non hai {0} en {1}.
-Delete FasterMP from {0}? ||| Eliminar FasterMP de {0}?
 Delete VarIable Weather Everywhere from {0}? Its VarIableWeather.ini settings are deleted too. ||| Eliminar VarIable Weather Everywhere de {0}? Os seus axustes VarIableWeather.ini tamén se eliminan.
 New Setup: {0} ||| Nova configuración: {0}
 Runner: {0}. Check Update, then Play Series S or Series X. ||| Runner: {0}. Comproba Actualizar e despois Jugar Series S ou Series X.
@@ -2399,6 +2398,7 @@ For Darner, enable mods when asked during install. You can also change Load mods
 Français ||| Français
 Galego ||| Galego
 Game Extension ||| Extensión do xogo
+PC Specific and Fixes ||| Específicos de PC e correccións
 Game folder ||| Cartafol do xogo
 Game settings ||| Axustes do xogo
 Gimzzy ||| gimzzy
@@ -2459,7 +2459,8 @@ Update now ||| Actualizar agora
 VIctory - Bogdy ||| VIctory - Bogdy
 Version: - ||| Versión: -
 ViceX ||| ViceX
-ViceX is a mod pack from the DracoZs/ViceX project that adds its own mods to the game. Install copies its mods folder into the runner you choose: Vodka, Vodka-RDNA, Larpcity, Larp More Better or Darner. Check for updates compares your copy with the newest vX.Y.Z release, and the trash button removes only the files the launcher copied. Key: ||| ViceX é un paquete de mods do proxecto DracoZs/ViceX que engade os seus propios mods ao xogo. Instalar copia a súa carpeta de mods no runner que escollas: Vodka, Vodka-RDNA, Larpcity, Larp More Better ou Darner. Comprobar actualizacións compara a túa copia coa versión vX.Y.Z máis nova, e o botón da papeleira quita só os ficheiros que copiou o lanzador. Tecla:
+ViceX is a free story mode trainer for GTA VI: 438 options in 12 languages, no telemetry. Press ||| ViceX é un trainer gratuíto do modo historia de GTA VI: 438 opcións en 12 idiomas, sen telemetría. Preme
+in the game to open the menu. ||| no xogo para abrir o menú.
 Vise Mod ||| Vise Mod
 Vise Mod is the script extender that the trainer menu, Luau scripts and many mods run on. Open the trainer menu in the game with ||| Vise Mod é o extensor de scripts no que corren o menú de trainer, os scripts Luau e moitos mods. Abre o menú de trainer no xogo con
 Vodka ||| vodka
@@ -2649,5 +2650,60 @@ Works with: Vodka, Vodka-RDNA, Project-Kovak, VIctory - Bogdy, Larpcity (Communi
 Works with: {0} ||| Funciona con: {0}
 Leonida Exchange: no installed runner was found to update. ||| Leonida Exchange: non se atopou ningún runner instalado para actualizar.
 Vodka no longer runs from builds, so your mods have been deleted. Download the mods again from the Mods page. ||| Como Vodka xa non funciona con compilacións, os teus mods foron eliminados. Descarga de novo os mods desde a páxina de Mods.
+# ---- Mods page: Skip Player Inputs
+Straight into the game, nothing pressed ||| Directo ao xogo, sen premer nada
+Skips the two presses the game waits for before it starts: the ACCOUNT PICKER / PLAYER start screen, and the "Controller Disconnected" message that would follow it. The game goes straight from the shader compile to loading your most recent save. ||| Sáltase as dúas pulsacións que o xogo agarda antes de comezar: a pantalla de inicio ACCOUNT PICKER / PLAYER e a mensaxe «Controller Disconnected» que viría despois. O xogo pasa directamente da compilación dos shaders a cargar a túa partida máis recente.
+No input is sent or made up: the mod runs the game's own code that a press leads to. Any keyboard, mouse or controller works as usual afterwards. ||| Non se envía nin se simula ningunha entrada: o mod executa o código do propio xogo ao que leva unha pulsación. O teclado, o rato ou o mando funcionan despois como sempre.
+Works with: Vodka, Vodka-RDNA, Larpcity (Community), Larp More Better, VIctory - Bogdy. It changes the game's own code in memory, so the runner does not matter. Install asks which one gets it and copies larp_skip_player_inputs.dll into its mods folder. Game build 1.0.2.1 only: on any other build the mod changes nothing. ||| Funciona con: Vodka, Vodka-RDNA, Larpcity (Community), Larp More Better, VIctory - Bogdy. Cambia o código do propio xogo na memoria, así que o executor non importa. Instalar pregunta cal o recibe e copia larp_skip_player_inputs.dll no seu cartafol mods. Só a versión 1.0.2.1 do xogo: en calquera outra versión o mod non cambia nada.
+Open log ||| Abrir rexistro
+Remove Skip Player Inputs ||| Quitar Skip Player Inputs
+Add Skip Player Inputs to which runner? ||| A que executor engadir Skip Player Inputs?
+Close the game first, then install Skip Player Inputs. ||| Pecha primeiro o xogo e despois instala Skip Player Inputs.
+This Skip Player Inputs release has no SHA-256 list, so its download cannot be checked. Install it anyway? ||| Esta versión de Skip Player Inputs non ten lista SHA-256, así que a súa descarga non se pode comprobar. Instalala igualmente?
+Skip Player Inputs {0} is installed in {1}. The next start goes straight into the game. ||| Skip Player Inputs {0} está instalado en {1}. O próximo inicio vai directo ao xogo.
+The mod writes its log the first time the game starts with it. Start the game once, then press this again. ||| O mod escribe o seu rexistro a primeira vez que o xogo se inicia con el. Inicia o xogo unha vez e volve premer aquí.
+Could not open the log: {0} ||| Non se puido abrir o rexistro: {0}
+Close the game first, then remove Skip Player Inputs. ||| Pecha primeiro o xogo e despois quita Skip Player Inputs.
+Remove Skip Player Inputs? Its DLL is deleted from each runner that has it. The start screen is back on the next start. ||| Quitar Skip Player Inputs? A súa DLL bórrase de cada executor que a teña. A pantalla de inicio volve no próximo inicio.
+No Skip Player Inputs release with larp_skip_player_inputs.dll was found. ||| Non se atopou ningunha versión de Skip Player Inputs con larp_skip_player_inputs.dll.
+Get DLSS Runtime ||| Obter o runtime de DLSS
+Get FSR Runtime ||| Obter o runtime de FSR
+Get SDL3 (Controller Support) ||| Obter SDL3 (compatibilidade con mandos)
+Downloading SDL3... ||| Descargando SDL3...
+SDL3.dll is in the Darner folder. ||| SDL3.dll está no cartafol de Darner.
+SDL3 download failed. See the log. ||| Fallou a descarga de SDL3. Consulta o rexistro.
+Download the DLSS, FSR and SDL3 files Darner can use. ||| Descarga os ficheiros DLSS, FSR e SDL3 que Darner pode usar.
+Graphics card ||| Tarxeta gráfica
+Move Runner folder to another location ||| Mover o cartafol do runner a outra localización
+Check updates for all mods ||| Buscar actualizacións de todos os mods
+Update all mods ||| Actualizar todos os mods
+Another mod is being installed or checked. Wait for it to finish. ||| Estase instalando ou comprobando outro mod. Agarda a que remate.
+Close the game first, then update the mods. ||| Pecha primeiro o xogo e despois actualiza os mods.
+Checking {0}... ||| Comprobando {0}...
+Updating {0}... ||| Actualizando {0}...
+Updates available: ||| Actualizacións dispoñibles:
+Updated: ||| Actualizados:
+Could not check or update: ||| Non se puido comprobar ou actualizar:
+All installed mods are up to date. ||| Todos os mods instalados están ao día.
+Music in the game's radio ||| Música na radio do xogo
+AI NPCs (VISE plugin) ||| NPC con IA (plugin VISE)
+AI NPCs for GTA VI story mode ||| NPC con IA para o modo historia de GTA VI
+ViceNET is a VISE plugin. Vise Mod must be installed in the runner first. ||| ViceNET é un plugin VISE. Primeiro debe instalarse Vise Mod.
+NPC styles in shops ||| Estilos de NPC nas tendas
+NPC styles and clothes in shops ||| Estilos e roupa de NPC nas tendas
+ExtendedShops is a VISE plugin (0.9.8+). Vise Mod must be installed in the runner first. ||| ExtendedShops é un plugin VISE (0.9.8+). Primeiro debe instalarse Vise Mod.
+TRAP phone app ||| App de teléfono TRAP
+TRAP phone app & street career ||| App TRAP e carreira na rúa
+VICEHUSTLING is a VISE plugin. Vise Mod must be installed in the runner first. ||| VICEHUSTLING é un plugin VISE. Primeiro debe instalarse Vise Mod.
+More phone app slots ||| Máis espazos para apps
+64 custom phone app slots ||| 64 espazos personalizados para apps
+VISE More Tiles is a VISE plugin. Vise Mod must be installed in the runner first. ||| VISE More Tiles é un plugin VISE. Primeiro debe instalarse Vise Mod.
+Emote wheel (VISE plugin) ||| Roda de emotes (plugin VISE)
+157 emotes, wheel & party mode ||| 157 emotes, roda e modo festa
+VI Emotes is a VISE plugin. The latest Vise Mod must be installed in the runner first. ||| VI Emotes é un plugin VISE. Primeiro debe instalarse a última versión de Vise Mod.
+Classic (3.x) | Native ||| Clásico (3.x) | Nativo
+Suspect is not installed. Click Install first. ||| Suspect non está instalado. Fai clic primeiro en Instalar.
+Use Suspect Classic (3.x) ||| Usar Suspect Classic (3.x)
+Use Suspect Native ||| Usar Suspect Native
 """;
 }

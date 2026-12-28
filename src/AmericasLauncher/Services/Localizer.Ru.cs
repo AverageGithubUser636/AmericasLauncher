@@ -83,7 +83,7 @@ Up to date ||| Актуально
 New update available ||| Доступно обновление
 Could not check for updates ||| Не удалось проверить обновления
 Best with Both ||| Лучше всего: оба
-Best with AMD ||| Лучше всего: AMD
+One runner for both makers. It has an AMD | NVIDIA button at the top: it finds your card and opens the right edition. ||| Один раннер для обоих производителей. Вверху есть кнопка AMD | NVIDIA: она определяет вашу видеокарту и открывает нужную версию.
 Best with Nvidia ||| Лучше всего: Nvidia
 Best with Unknown ||| Лучше всего: неизвестно
 Custom GitHub Repository ||| Свой репозиторий GitHub
@@ -1073,6 +1073,13 @@ Limit startup update checks to once every 10 hours ||| Проверять обн
 Uninstall Darner… ||| Удалить Darner…
 Uninstall ReVIctory… ||| Удалить ReVIctory…
 Saves, data and mods are kept by default. ||| По умолчанию сохранения, данные и моды остаются.
+Delete the custom {0} cache? This deletes the entire selected folder, including unrelated files in it. ||| Удалить кэш {0} из выбранной папки? Папка будет удалена целиком, включая файлы, которые не относятся к кэшу.
+Delete the {0} cache? This removes the entire folder and all files in it. ||| Удалить кэш {0}? Папка кэша будет удалена со всеми файлами.
+Delete {0}'s source and builds? Clearing the checkbox also removes saves, backups and mods. ||| Удалить исходный код и сборки {0}? Если снять флажок, также будут удалены сохранения, резервные копии и моды.
+Delete {0}'s whole source folder: the source, the builds and anything left in it? ||| Удалить всю папку исходного кода {0} вместе со сборками и всеми остальными файлами?
+Delete {0}'s installed release? Clearing the checkbox also removes saves, backups and mods. ||| Удалить установленную версию {0}? Если снять флажок, также будут удалены сохранения, резервные копии и моды.
+Delete {0}? Clearing the checkbox also deletes saves, settings and mods in this folder. ||| Удалить {0}? Если снять флажок, также будут удалены сохранения, настройки и моды из этой папки.
+Shared saves are in use. Close the other game or wait for the switch to finish. ||| Общие сохранения сейчас используются. Закройте другую игру или дождитесь завершения переключения.
 Delete only {0}? Other files are kept. ||| Удалить только {0}? Остальные файлы останутся.
 Remove {0} and its local files? The game folder is kept. ||| Удалить {0} и его локальные файлы? Папка игры останется.
 Clear this box to also delete saves, data and mods. ||| Снимите флажок, чтобы удалить также сохранения, данные и моды.
@@ -1625,6 +1632,24 @@ VIctory build (not recognised) ||| Сборка VIctory (не распознан
 Vodka now uses  ||| Vodka теперь использует 
 Wait for the current operation or game to finish before changing a Custom Runner. ||| Дождитесь завершения текущей операции или игры, прежде чем менять Custom Runner.
 Wait for the current operation or game to finish before changing the folder. ||| Дождитесь завершения текущей операции или игры, прежде чем менять папку.
+No cache folder was found at this location. ||| По этому пути папка кэша не найдена.
+The runner executable was not found. Check the selected runner folder. ||| Исполняемый файл раннера не найден. Проверьте выбранную папку раннера.
+The launcher does not support deleting this item from Storage & Cache. ||| Этот объект нельзя удалить через раздел «Хранилище и кэш».
+Deleting these files could affect a runner you linked manually. The launcher keeps those files. ||| Удаление может затронуть файлы сборки, подключённой вручную. Лаунчер сохраняет такие файлы.
+The launcher keeps runner folders that were moved or selected manually, including their caches. ||| Лаунчер не удаляет перенесённые или выбранные вручную папки сборок и их кэш.
+Deleting this folder could affect another runner or a custom storage location. Check the runner and cache folders. ||| Удаление папки может затронуть другой раннер или выбранное хранилище. Проверьте папки раннеров и кэша.
+The executable or a folder in its path is a link. Check the runner folder before deleting files. ||| Исполняемый файл или одна из папок в пути к нему является ссылкой. Перед удалением проверьте папку раннера.
+The files, path or protection changed. Refresh Storage & Cache and review the selection. ||| Файлы, путь или условия защиты изменились. Обновите список в разделе «Хранилище и кэш» и проверьте выбранные файлы.
+The launcher cannot verify this path. Check that the drive and folder are accessible. ||| Лаунчер не может проверить путь. Убедитесь, что диск и папка доступны.
+This path is the configured game or launcher executable. Check your folders first. ||| Этот путь ведёт к исполняемому файлу игры или лаунчера. Проверьте выбранные папки.
+The launcher cannot delete an entire drive. Check the selected folder. ||| Лаунчер не может удалить всё содержимое диска. Проверьте выбранную папку.
+Deleting these files could affect shared saves. Check the shared folder under Save → Folders. ||| Удаление может затронуть общие сохранения. Проверьте общую папку в разделе «Сохранения → Папки».
+This folder or a parent folder is a link. The launcher cannot safely delete files through it. ||| Эта папка или одна из родительских папок является ссылкой. Лаунчер не может безопасно удалить файлы по такому пути.
+This location may contain runner data or saves. Check the data folders for MiniXS, Darner and Vodka. ||| Здесь могут находиться данные или сохранения раннеров. Проверьте папки данных MiniXS, Darner и Vodka.
+Launch Options may direct runner data, mods or key bindings here. Check the paths in Launch Options. ||| В параметрах запуска эта папка может использоваться для данных, модов или привязок клавиш. Проверьте выбранные пути.
+A runner may use this location for files set through an environment variable. Check your environment settings. ||| Раннер может использовать эту папку для своих файлов. Проверьте пути в переменных среды.
+Deleting this folder could affect the game, launcher, system or personal files. Check the selected folder. ||| Удаление может затронуть игру, лаунчер, системные или личные файлы. Проверьте выбранную папку.
+Clearing this cache could delete launcher files, source code or runner data. Check the cache folder in Settings. ||| Очистка кэша может удалить файлы лаунчера, исходный код или данные раннера. Проверьте папку кэша в настройках.
 Wait for the current operation or game to finish before deleting files. ||| Дождитесь завершения текущей операции или игры, прежде чем удалять файлы.
 Wait for the current operation or game to finish before resetting storage. ||| Дождитесь завершения текущей операции или игры, прежде чем сбрасывать хранилище.
 Which CNF version should Quick Play use? ||| Какую версию CNF должен использовать Quick Play?
@@ -1681,16 +1706,13 @@ Uninstall this CNF runner from your device. ||| Удалить этот CNF-ра
 Delete FoxHound's installed files? ||| Удалить установленные файлы FoxHound?
 The launcher did not download this copy, so it does not delete it. ||| Лаунчер не скачивал эту копию, поэтому не удаляет её.
 VarIable Weather Everywhere ||| VarIable Weather Everywhere
-FasterMP ||| FasterMP
 More varied weather ||| Более разнообразная погода
 When this mod runs, Vodka's own Weather fix setting is turned off. ||| Пока этот мод запущен, собственная настройка Weather fix в Vodka выключена.
 Weather Settings ||| Настройки погоды
 Opens VarIableWeather.ini in the mods folder. ||| Открывает VarIableWeather.ini в папке модов.
 Weather comes in spells: fair weather from the game, then unsettled weather of clouds, rain, thunder and storms. Install asks which runner it is for. Weather Settings edits VarIableWeather.ini (spell lengths, variance, hurricanes). ||| Погода идёт периодами: сначала погода самой игры, затем неустойчивая погода с облаками, дождём, грозой и штормами. Установка спрашивает, для какого раннера мод. Настройки погоды редактируют VarIableWeather.ini (длительность периодов, изменчивость, ураганы).
-Press F8 in the game to open the FasterMP menu. Choose a server to join and play together. ||| Нажмите F8 в игре, чтобы открыть меню FasterMP. Выберите сервер и играйте вместе.
 Host server ||| Хостить сервер
 Opens the hosting guide. ||| Открывает руководство по хостингу.
-Multiplayer for Larp: see each other, drive, fight and talk together. Install asks which runner it is for. Host server explains how to run a server. ||| Мультиплеер для Larp: видеть друг друга, ездить, сражаться и общаться вместе. Установка спрашивает, для какого раннера мод. Хостинг сервера объясняет, как его запустить.
 Vodka-RDNA ||| Vodka-RDNA
 Vodka - AMD Radeon ||| Vodka — AMD Radeon
 Theme ||| Тема
@@ -2194,6 +2216,9 @@ Resolution and the game's graphics settings. ||| Разрешение и гра�
 Install Release ▾ ||| Установить релиз ▾
 Choose a release ||| Выберите релиз
 Vodka - Nvidia Only ||| Vodka - только NVIDIA
+Only for Nvidia ||| Только для Nvidia
+Experimental: Native PC renderer ||| Экспериментально: нативный PC-рендерер
+Needs Vodka Continued 1.1.2 or newer. HDR, Ray Reconstruction, FSR, XeSS and mods do not work with it yet, and it crashes on some cards. Your saves are backed up before it starts. ||| Нужен Vodka Continued 1.1.2 или новее. HDR, Ray Reconstruction, FSR, XeSS и моды с ним пока не работают, а на некоторых картах он вылетает. Перед запуском делается копия сохранений.
 Trainer and Online Co-Op menu for DirectX 12 runners. Install asks which runner it is for. ||| Меню трейнера и онлайн-кооператива для раннеров DirectX 12. При установке спросит, для какого раннера.
 Custom Radio with Vise Mod ||| Custom Radio with Vise Mod
 Adds your own station to the radio wheel: local music, YouTube, Plex or Spotify. Install runs the author's installer for each chosen runner (VISE is installed too if it is missing). Delete keeps your music, settings and VISE. ||| Добавляет вашу станцию в колесо радио: локальная музыка, YouTube, Plex или Spotify. «Установить» запускает установщик автора для каждого выбранного раннера (VISE тоже устанавливается, если его нет). «Удалить» сохраняет вашу музыку, настройки и VISE.
@@ -2359,7 +2384,6 @@ The CPU needs AVX2. If you built the runner yourself, clear any RUSTFLAGS target
 Installed {0} to {1}. ||| Установлено {0} в {1}.
 Removed from {0}. ||| Удалено из {0}.
 No {0} in {1}. ||| Нет {0} в {1}.
-Delete FasterMP from {0}? ||| Удалить FasterMP из {0}?
 Delete VarIable Weather Everywhere from {0}? Its VarIableWeather.ini settings are deleted too. ||| Удалить VarIable Weather Everywhere из {0}? Его настройки VarIableWeather.ini тоже будут удалены.
 New Setup: {0} ||| Новая настройка: {0}
 Runner: {0}. Check Update, then Play Series S or Series X. ||| Раннер: {0}. Проверьте обновление, затем запустите Series S или Series X.
@@ -2416,6 +2440,7 @@ For Darner, enable mods when asked during install. You can also change Load mods
 Français ||| Français
 Galego ||| Galego
 Game Extension ||| Расширение игры
+PC Specific and Fixes ||| Для ПК и исправления
 Game folder ||| Папка игры
 Game settings ||| Настройки игры
 Gimzzy ||| gimzzy
@@ -2476,7 +2501,8 @@ Update now ||| Обновить сейчас
 VIctory - Bogdy ||| VIctory - Bogdy
 Version: - ||| Версия: -
 ViceX ||| ViceX
-ViceX is a mod pack from the DracoZs/ViceX project that adds its own mods to the game. Install copies its mods folder into the runner you choose: Vodka, Vodka-RDNA, Larpcity, Larp More Better or Darner. Check for updates compares your copy with the newest vX.Y.Z release, and the trash button removes only the files the launcher copied. Key: ||| ViceX — набор модов из проекта DracoZs/ViceX, который добавляет в игру собственные моды. «Установить» копирует его папку модов в выбранный раннер: Vodka, Vodka-RDNA, Larpcity, Larp More Better или Darner. «Проверить обновления» сравнивает вашу копию с новейшим релизом vX.Y.Z, а кнопка корзины удаляет только файлы, скопированные лаунчером. Клавиша:
+ViceX is a free story mode trainer for GTA VI: 438 options in 12 languages, no telemetry. Press ||| ViceX — бесплатный трейнер для сюжетного режима GTA VI: 438 опций на 12 языках, без телеметрии. Нажмите
+in the game to open the menu. ||| в игре, чтобы открыть меню.
 Vise Mod ||| Vise Mod
 Vise Mod is the script extender that the trainer menu, Luau scripts and many mods run on. Open the trainer menu in the game with ||| Vise Mod — расширитель скриптов, на котором работают меню трейнера, скрипты Luau и многие моды. Откройте меню трейнера в игре клавишей
 Vodka ||| vodka
@@ -2666,5 +2692,60 @@ Works with: Vodka, Vodka-RDNA, Project-Kovak, VIctory - Bogdy, Larpcity (Communi
 Works with: {0} ||| Работает с: {0}
 Leonida Exchange: no installed runner was found to update. ||| Leonida Exchange: не найдено установленных раннеров для обновления.
 Vodka no longer runs from builds, so your mods have been deleted. Download the mods again from the Mods page. ||| Так как Vodka больше не работает на сборках, ваши моды удалены. Скачайте моды заново на странице Mods.
+# ---- Mods page: Skip Player Inputs
+Straight into the game, nothing pressed ||| Сразу в игру, ничего не нажимая
+Skips the two presses the game waits for before it starts: the ACCOUNT PICKER / PLAYER start screen, and the "Controller Disconnected" message that would follow it. The game goes straight from the shader compile to loading your most recent save. ||| Пропускает два нажатия, которых игра ждёт перед стартом: стартовый экран ACCOUNT PICKER / PLAYER и сообщение «Controller Disconnected», которое было бы после него. Игра сразу переходит от компиляции шейдеров к загрузке вашего последнего сохранения.
+No input is sent or made up: the mod runs the game's own code that a press leads to. Any keyboard, mouse or controller works as usual afterwards. ||| Никакой ввод не отправляется и не подделывается: мод запускает код самой игры, к которому приводит нажатие. Клавиатура, мышь или контроллер затем работают как обычно.
+Works with: Vodka, Vodka-RDNA, Larpcity (Community), Larp More Better, VIctory - Bogdy. It changes the game's own code in memory, so the runner does not matter. Install asks which one gets it and copies larp_skip_player_inputs.dll into its mods folder. Game build 1.0.2.1 only: on any other build the mod changes nothing. ||| Работает с: Vodka, Vodka-RDNA, Larpcity (Community), Larp More Better, VIctory - Bogdy. Мод меняет код самой игры в памяти, поэтому раннер не важен. Установка спрашивает, какой раннер его получит, и копирует larp_skip_player_inputs.dll в его папку mods. Только версия игры 1.0.2.1: на любой другой версии мод ничего не меняет.
+Open log ||| Открыть журнал
+Remove Skip Player Inputs ||| Удалить Skip Player Inputs
+Add Skip Player Inputs to which runner? ||| В какой раннер добавить Skip Player Inputs?
+Close the game first, then install Skip Player Inputs. ||| Сначала закройте игру, затем установите Skip Player Inputs.
+This Skip Player Inputs release has no SHA-256 list, so its download cannot be checked. Install it anyway? ||| У этого выпуска Skip Player Inputs нет списка SHA-256, поэтому загрузку нельзя проверить. Всё равно установить?
+Skip Player Inputs {0} is installed in {1}. The next start goes straight into the game. ||| Skip Player Inputs {0} установлен в {1}. Следующий запуск сразу ведёт в игру.
+The mod writes its log the first time the game starts with it. Start the game once, then press this again. ||| Мод пишет журнал при первом запуске игры с ним. Запустите игру один раз, затем нажмите здесь снова.
+Could not open the log: {0} ||| Не удалось открыть журнал: {0}
+Close the game first, then remove Skip Player Inputs. ||| Сначала закройте игру, затем удалите Skip Player Inputs.
+Remove Skip Player Inputs? Its DLL is deleted from each runner that has it. The start screen is back on the next start. ||| Удалить Skip Player Inputs? Его DLL удаляется из каждого раннера, где она есть. При следующем запуске стартовый экран вернётся.
+No Skip Player Inputs release with larp_skip_player_inputs.dll was found. ||| Не найден выпуск Skip Player Inputs с larp_skip_player_inputs.dll.
+Get DLSS Runtime ||| Скачать файлы DLSS
+Get FSR Runtime ||| Скачать файлы FSR
+Get SDL3 (Controller Support) ||| Скачать SDL3 (поддержка геймпадов)
+Downloading SDL3... ||| Скачивание SDL3...
+SDL3.dll is in the Darner folder. ||| SDL3.dll находится в папке Darner.
+SDL3 download failed. See the log. ||| Не удалось скачать SDL3. См. журнал.
+Download the DLSS, FSR and SDL3 files Darner can use. ||| Скачивает файлы DLSS, FSR и SDL3, которые может использовать Darner.
+Graphics card ||| Видеокарта
+Move Runner folder to another location ||| Переместить папку раннера в другое место
+Check updates for all mods ||| Проверить обновления всех модов
+Update all mods ||| Обновить все моды
+Another mod is being installed or checked. Wait for it to finish. ||| Устанавливается или проверяется другой мод. Дождитесь окончания.
+Close the game first, then update the mods. ||| Сначала закройте игру, затем обновите моды.
+Checking {0}... ||| Проверка {0}...
+Updating {0}... ||| Обновление {0}...
+Updates available: ||| Доступны обновления:
+Updated: ||| Обновлено:
+Could not check or update: ||| Не удалось проверить или обновить:
+All installed mods are up to date. ||| Все установленные моды обновлены.
+Music in the game's radio ||| Музыка в игровом радио
+AI NPCs (VISE plugin) ||| ИИ NPC (плагин VISE)
+AI NPCs for GTA VI story mode ||| ИИ NPC для сюжетного режима GTA VI
+ViceNET is a VISE plugin. Vise Mod must be installed in the runner first. ||| ViceNET — это плагин VISE. Сначала необходимо установить Vise Mod в раннер.
+NPC styles in shops ||| Стили NPC в магазинах
+NPC styles and clothes in shops ||| Стили и одежда NPC в магазинах
+ExtendedShops is a VISE plugin (0.9.8+). Vise Mod must be installed in the runner first. ||| ExtendedShops — это плагин VISE (0.9.8+). Сначала необходимо установить Vise Mod в раннер.
+TRAP phone app ||| Приложение TRAP
+TRAP phone app & street career ||| Приложение TRAP и уличная карьера
+VICEHUSTLING is a VISE plugin. Vise Mod must be installed in the runner first. ||| VICEHUSTLING — это плагин VISE. Сначала необходимо установить Vise Mod в раннер.
+More phone app slots ||| Больше слотов приложений
+64 custom phone app slots ||| 64 пользовательских слота приложений
+VISE More Tiles is a VISE plugin. Vise Mod must be installed in the runner first. ||| VISE More Tiles — это плагин VISE. Сначала необходимо установить Vise Mod в раннер.
+Emote wheel (VISE plugin) ||| Колесо эмоций (плагин VISE)
+157 emotes, wheel & party mode ||| 157 эмоций, колесо и режим вечеринки
+VI Emotes is a VISE plugin. The latest Vise Mod must be installed in the runner first. ||| VI Emotes — это плагин VISE. Сначала необходимо установить последнюю версию Vise Mod в раннер.
+Classic (3.x) | Native ||| Классический (3.x) | Нативный
+Suspect is not installed. Click Install first. ||| Suspect не установлен. Сначала нажмите «Установить».
+Use Suspect Classic (3.x) ||| Использовать Suspect Classic (3.x)
+Use Suspect Native ||| Использовать Suspect Native
 """;
 }

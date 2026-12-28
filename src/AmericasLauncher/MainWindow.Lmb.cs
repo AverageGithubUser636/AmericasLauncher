@@ -16,7 +16,25 @@ namespace AmericasLauncher;
 /// </summary>
 public partial class MainWindow
 {
+    /// <summary>LMB's runtime list: Vodka's list without the NVIDIA DLSS and DLSS INT8 rows, which LMB does not use.</summary>
+    // A property, not a field: the static order of partial files is not fixed, so VodkaRuntimes may not be set yet.
+    private static VodkaRuntime[] LmbRuntimes =>
+        VodkaRuntimes.Where(r => r.Key is not ("DLSS" or "DLSSINT8")).ToArray();
+
     private LmbPanel? _lmbPanel;
+
+    /// <summary>
+    /// Whether LMB has this runtime file. The v0.9.0 package ships D3D12 and SDL3 in the install folder and NVIDIA's
+    /// DLSS files in bin\streamline, so those places count too.
+    /// </summary>
+    private static bool LmbRuntimeInstalled(VodkaRuntime runtime) =>
+        RuntimeInstalled(LmbService.BinDir, runtime)
+        || LmbService.UsesNativeSetup && runtime.Key switch
+        {
+            "D3D12" or "SDL3" => File.Exists(Path.Combine(LmbService.Root, runtime.Marker)),
+            "DLSS" or "DLSSRR" => File.Exists(Path.Combine(LmbService.BinDir, "streamline", Path.GetFileName(runtime.Marker))),
+            _ => false,
+        };
 
     private void SelectLmbRunner()
     {
@@ -80,6 +98,7 @@ public partial class MainWindow
         if (_lmbPanel != null) return;
         var log = _runnerLogs.Get(RunnerIds.Lmb);
         var panel = new LmbPanel(_keyArtCover, () => _config.GameFolder, ApiHttp, LmbPickVersion, log);
+        panel.MoveFolderRequested = MoveLmbFolder;
         panel.StateChanged += RefreshLmbCard;
         panel.RuntimeRequested += ShowLmbRuntimeDialog;
         panel.ShortcutRequested += LmbShortcut_Requested;
@@ -159,7 +178,7 @@ public partial class MainWindow
             status.Text = "Reading the NVIDIA shader heap...";
             try
             {
-                var current = await NvHeapService.ReadAsync(LmbService.Root, LmbService.BinDir);
+                var current = await NvHeapService.ReadAsync(LmbService.Root, LmbService.EngineDir);
                 if (current == null)
                 {
                     status.Text = "The NVIDIA shader heap cannot be read here. It needs an NVIDIA GPU and the game files.";
@@ -177,8 +196,8 @@ public partial class MainWindow
                     return;
                 }
                 status.Text = "Waiting for administrator permission...";
-                var accepted = await NvHeapService.SetAsync(LmbService.Root, LmbService.BinDir);
-                var after = await NvHeapService.ReadAsync(LmbService.Root, LmbService.BinDir);
+                var accepted = await NvHeapService.SetAsync(LmbService.Root, LmbService.EngineDir);
+                var after = await NvHeapService.ReadAsync(LmbService.Root, LmbService.EngineDir);
                 status.Text = accepted && after >= NvHeapService.TargetMb
                     ? $"The NVIDIA shader heap is set to {after} MB."
                     : "The shader heap was not set. Accept the administrator prompt and try again.";
@@ -202,12 +221,20 @@ public partial class MainWindow
             try
             {
                 // The MFG-Unlocker's DLL is LMB's own: it goes into the mods folder (see InstallMfgToModsAsync).
-                var scriptKeys = keys.Where(k => k != MfgKey).ToArray();
+                // DLSS 5 Neural Rendering has its own pinned archive, so the LMB script never sees it.
+                var scriptKeys = keys.Where(k => k != MfgKey && k != DlssNeuralRendering.Key).ToArray();
                 var code = 0;
                 if (scriptKeys.Length > 0)
                     code = await ScriptAsync(scriptKeys, LmbService.BinDir);
                 if (code == 0 && keys.Contains(MfgKey))
                     code = await InstallMfgToModsAsync();
+                if (code == 0 && keys.Contains(DlssNeuralRendering.Key))
+                {
+                    code = Directory.Exists(LmbService.BinDir)
+                        && await DlssNeuralRendering.InstallForLmbAsync(LmbService.BinDir,
+                            line => _runnerLogs.Get(RunnerIds.Lmb).Write(line), System.Threading.CancellationToken.None)
+                        ? 0 : 1;
+                }
                 status.Text = code == 0 ? $"Done. The runtime files are in {LmbService.BinDir}." : $"Did not finish (exit code {code}). Check the log.";
             }
             catch (Exception ex)
@@ -263,10 +290,14 @@ public partial class MainWindow
             downloadAll.IsEnabled = !busy;
             heap.IsEnabled = !busy;
             rows.Children.Clear();
-            foreach (var runtime in VodkaRuntimes)
+            foreach (var runtime in LmbRuntimes)
             {
-                if (runtime.Key == DlssNeuralRendering.Key) continue;
-                var installed = runtime.Key == MfgKey ? File.Exists(LmbService.MfgPath) : RuntimeInstalled(LmbService.BinDir, runtime);
+                var installed = runtime.Key switch
+                {
+                    MfgKey => File.Exists(LmbService.MfgPath),
+                    DlssNeuralRendering.Key => DlssNeuralRendering.InstalledForLmb(LmbService.BinDir),
+                    _ => LmbRuntimeInstalled(runtime),
+                };
                 var grid = new System.Windows.Controls.Grid { Margin = new Thickness(0, 0, 0, 8) };
                 grid.ColumnDefinitions.Add(new System.Windows.Controls.ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
                 grid.ColumnDefinitions.Add(new System.Windows.Controls.ColumnDefinition { Width = GridLength.Auto });
@@ -293,7 +324,7 @@ public partial class MainWindow
             }
         }
 
-        downloadAll.Click += async (_, _) => await RunAsync(VodkaRuntimes.Select(r => r.Key).Where(k => k != DlssNeuralRendering.Key).ToArray());
+        downloadAll.Click += async (_, _) => await RunAsync(LmbRuntimes.Select(r => r.Key).Where(k => k != DlssNeuralRendering.Key).ToArray());
         heap.Click += async (_, _) => await HeapAsync();
         ultimate.Click += (_, _) =>
         {

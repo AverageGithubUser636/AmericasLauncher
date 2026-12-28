@@ -23,7 +23,11 @@ public partial class LaunchGameCard : Button
     {
         [RunnerIds.Vodka] = new("Vodka - Nvidia Only"),
         [RunnerIds.VodkaRdna] = new("Vodka - AMD Radeon"),
-        [RunnerIds.Bogdy] = new("Best with AMD", PortraitKey: RunnerIds.FoxHound),
+        [RunnerIds.Tequila] = new("Only for Nvidia"),
+        [RunnerIds.VodkaContinued] = new("Vodka Continued - Nvidia and AMD"),
+        [RunnerIds.Bogdy] = new("AMD | NVIDIA", PortraitKey: RunnerIds.FoxHound),
+        [RunnerIds.Coroq] = new("Direct launch (InternalEXE)", PortraitKey: RunnerIds.ReVictory),
+        [RunnerIds.Suspect] = new("Classic (3.x) | Native"),
         [RunnerIds.Lmb] = new(BuiltInRunners.Lmb.Title, PortraitKey: RunnerIds.ReVictory, ShortTitle: "LMB")
     };
 
@@ -44,6 +48,7 @@ public partial class LaunchGameCard : Button
         runner.PropertyChanged += (_, change) =>
         {
             if (change.PropertyName == nameof(RunnerCard.HealthState)) UpdateStatusIcon();
+            if (change.PropertyName == nameof(RunnerCard.Logo) && _hasPortrait) TileBackground.Background = CoverPortraits.Brush(runner, _portraitKey);
         };
     }
 
@@ -51,7 +56,7 @@ public partial class LaunchGameCard : Button
     // icon and tint form a small badge in the bottom corner.
     internal void ApplyCoverArt()
     {
-        if (CoverPortraits.Brush(_portraitKey) is not { } portrait) return;
+        if (CoverPortraits.Brush(Runner, _portraitKey) is not { } portrait) return;
         _hasPortrait = true;
         Tile.Width = Tile.Height = 44;
         TileBackground.Background = portrait;

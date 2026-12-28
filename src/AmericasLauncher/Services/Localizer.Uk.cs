@@ -64,7 +64,7 @@ Up to date ||| Актуальна версія
 New update available ||| Доступне нове оновлення
 Could not check for updates ||| Не вдалося перевірити оновлення
 Best with Both ||| Найкраще з обома
-Best with AMD ||| Найкраще з AMD
+One runner for both makers. It has an AMD | NVIDIA button at the top: it finds your card and opens the right edition. ||| Один раннер для обох виробників. Угорі є кнопка AMD | NVIDIA: вона визначає вашу відеокарту й відкриває потрібну версію.
 Best with Nvidia ||| Найкраще з Nvidia
 Best with Unknown ||| Невідомо, з чим найкраще
 Custom GitHub Repository ||| Власний репозиторій GitHub
@@ -1891,6 +1891,9 @@ Direct3D Agility SDK is missing. Download it in Runtime to enable Play. ||| Не
 Downloads the newest stable MiniXS.exe. ||| Завантажує найновішу стабільну версію MiniXS.exe.
 More runners will be added in the future. ||| Згодом буде додано більше ранерів.
 Vodka - Nvidia Only ||| Vodka - лише Nvidia
+Only for Nvidia ||| Лише для Nvidia
+Experimental: Native PC renderer ||| Експериментально: нативний PC-рендерер
+Needs Vodka Continued 1.1.2 or newer. HDR, Ray Reconstruction, FSR, XeSS and mods do not work with it yet, and it crashes on some cards. Your saves are backed up before it starts. ||| Потрібен Vodka Continued 1.1.2 або новіший. HDR, Ray Reconstruction, FSR, XeSS і моди з ним поки не працюють, а на деяких картах він вилітає. Перед запуском створюється копія збережень.
 Keyboard and mouse controls for Vodka, through the release's own installer. Install downloads the newest release and checks it. ||| Керування клавіатурою й мишею для Vodka через власний інсталятор релізу. «Встановити» завантажує найновіший реліз і перевіряє його.
 Remove truekeys from Vodka ||| Вилучити truekeys з Vodka
 Trainer and Online Co-Op menu for DirectX 12 runners. Install asks which runner it is for. ||| Меню трейнера й онлайн-кооперативу для ранерів DirectX 12. «Встановити» запитує, для якого ранера.
@@ -2175,16 +2178,13 @@ Edit your character in the game. Install asks which runner it is for. ||| Змі
 Latest release: {0} ||| Останній реліз: {0}
 Could not read latest version. ||| Не вдалося прочитати останню версію.
 VarIable Weather Everywhere ||| VarIable Weather Everywhere
-FasterMP ||| FasterMP
 More varied weather ||| Різноманітніша погода
 When this mod runs, Vodka's own Weather fix setting is turned off. ||| Поки цей мод запущено, власне налаштування Weather fix у Vodka вимкнено.
 Weather Settings ||| Налаштування погоди
 Opens VarIableWeather.ini in the mods folder. ||| Відкриває VarIableWeather.ini у папці модів.
 Weather comes in spells: fair weather from the game, then unsettled weather of clouds, rain, thunder and storms. Install asks which runner it is for. Weather Settings edits VarIableWeather.ini (spell lengths, variance, hurricanes). ||| Погода йде періодами: спочатку погода самої гри, потім нестабільна з хмарами, дощем, грозою та штормами. Встановлення питає, для якого раннера. Налаштування погоди редагують VarIableWeather.ini (тривалість періодів, мінливість, урагани).
-Press F8 in the game to open the FasterMP menu. Choose a server to join and play together. ||| Натисніть F8 у грі, щоб відкрити меню FasterMP. Оберіть сервер і грайте разом.
 Host server ||| Розмістити сервер
 Opens the hosting guide. ||| Відкриває посібник з розміщення.
-Multiplayer for Larp: see each other, drive, fight and talk together. Install asks which runner it is for. Host server explains how to run a server. ||| Мультиплеєр для Larp: бачити одне одного, їздити, битися й розмовляти разом. Встановлення питає, для якого раннера. Розміщення сервера пояснює, як його запустити.
 Vodka-RDNA ||| Vodka-RDNA
 Vodka - AMD Radeon ||| Vodka — AMD Radeon
 Theme ||| Тема
@@ -2345,7 +2345,6 @@ The CPU needs AVX2. If you built the runner yourself, clear any RUSTFLAGS target
 Installed {0} to {1}. ||| Встановлено {0} до {1}.
 Removed from {0}. ||| Видалено з {0}.
 No {0} in {1}. ||| Немає {0} у {1}.
-Delete FasterMP from {0}? ||| Видалити FasterMP з {0}?
 Delete VarIable Weather Everywhere from {0}? Its VarIableWeather.ini settings are deleted too. ||| Видалити VarIable Weather Everywhere з {0}? Його налаштування VarIableWeather.ini також буде видалено.
 New Setup: {0} ||| Нове налаштування: {0}
 Runner: {0}. Check Update, then Play Series S or Series X. ||| Раннер: {0}. Перевірте оновлення, потім грайте в Series S або Series X.
@@ -2408,6 +2407,7 @@ For Darner, enable mods when asked during install. You can also change Load mods
 Français ||| Français
 Galego ||| Galego
 Game Extension ||| Розширення гри
+PC Specific and Fixes ||| Для ПК та виправлення
 Game folder ||| Папка гри
 Game settings ||| Налаштування гри
 Gimzzy ||| gimzzy
@@ -2468,7 +2468,8 @@ Update now ||| Оновити зараз
 VIctory - Bogdy ||| VIctory - Bogdy
 Version: - ||| Версія: -
 ViceX ||| ViceX
-ViceX is a mod pack from the DracoZs/ViceX project that adds its own mods to the game. Install copies its mods folder into the runner you choose: Vodka, Vodka-RDNA, Larpcity, Larp More Better or Darner. Check for updates compares your copy with the newest vX.Y.Z release, and the trash button removes only the files the launcher copied. Key: ||| ViceX — набір модів із проєкту DracoZs/ViceX, що додає власні моди до гри. Install копіює його папку модів у вибраний раннер: Vodka, Vodka-RDNA, Larpcity, Larp More Better або Darner. Check for updates порівнює вашу копію з найновішим релізом vX.Y.Z, а кнопка смітника видаляє лише файли, скопійовані лаунчером. Клавіша:
+ViceX is a free story mode trainer for GTA VI: 438 options in 12 languages, no telemetry. Press ||| ViceX — безкоштовний трейнер для сюжетного режиму GTA VI: 438 опцій 12 мовами, без телеметрії. Натисніть
+in the game to open the menu. ||| у грі, щоб відкрити меню.
 Vise Mod ||| Vise Mod
 Vise Mod is the script extender that the trainer menu, Luau scripts and many mods run on. Open the trainer menu in the game with ||| Vise Mod — розширювач скриптів, на якому працюють меню трейнера, скрипти Luau та багато модів. Відкрийте меню трейнера в грі клавішею
 Vodka ||| vodka
@@ -2736,5 +2737,60 @@ Your saves could not be moved: {0} ||| Не вдалося перемістит�
 Close Vodka and any game windows, then try again. ||| Закрийте Vodka та всі вікна гри, потім спробуйте ще раз.
 Your saves were recovered. ||| Ваші збереження відновлено.
 They are now in {0}. ||| Тепер вони в {0}.
+# ---- Mods page: Skip Player Inputs
+Straight into the game, nothing pressed ||| Одразу в гру, нічого не натискаючи
+Skips the two presses the game waits for before it starts: the ACCOUNT PICKER / PLAYER start screen, and the "Controller Disconnected" message that would follow it. The game goes straight from the shader compile to loading your most recent save. ||| Пропускає два натискання, на які гра чекає перед стартом: стартовий екран ACCOUNT PICKER / PLAYER і повідомлення «Controller Disconnected», яке було б після нього. Гра одразу переходить від компіляції шейдерів до завантаження вашого останнього збереження.
+No input is sent or made up: the mod runs the game's own code that a press leads to. Any keyboard, mouse or controller works as usual afterwards. ||| Жодне введення не надсилається й не підробляється: мод запускає код самої гри, до якого веде натискання. Клавіатура, миша чи контролер потім працюють як завжди.
+Works with: Vodka, Vodka-RDNA, Larpcity (Community), Larp More Better, VIctory - Bogdy. It changes the game's own code in memory, so the runner does not matter. Install asks which one gets it and copies larp_skip_player_inputs.dll into its mods folder. Game build 1.0.2.1 only: on any other build the mod changes nothing. ||| Працює з: Vodka, Vodka-RDNA, Larpcity (Community), Larp More Better, VIctory - Bogdy. Мод змінює код самої гри в пам'яті, тож ранер не важливий. Встановлення питає, який ранер його отримає, і копіює larp_skip_player_inputs.dll у його теку mods. Лише версія гри 1.0.2.1: на будь-якій іншій версії мод нічого не змінює.
+Open log ||| Відкрити журнал
+Remove Skip Player Inputs ||| Видалити Skip Player Inputs
+Add Skip Player Inputs to which runner? ||| До якого ранера додати Skip Player Inputs?
+Close the game first, then install Skip Player Inputs. ||| Спочатку закрийте гру, потім встановіть Skip Player Inputs.
+This Skip Player Inputs release has no SHA-256 list, so its download cannot be checked. Install it anyway? ||| Цей випуск Skip Player Inputs не має списку SHA-256, тож завантаження неможливо перевірити. Все одно встановити?
+Skip Player Inputs {0} is installed in {1}. The next start goes straight into the game. ||| Skip Player Inputs {0} встановлено в {1}. Наступний запуск одразу веде в гру.
+The mod writes its log the first time the game starts with it. Start the game once, then press this again. ||| Мод пише журнал під час першого запуску гри з ним. Запустіть гру один раз, потім натисніть тут знову.
+Could not open the log: {0} ||| Не вдалося відкрити журнал: {0}
+Close the game first, then remove Skip Player Inputs. ||| Спочатку закрийте гру, потім видаліть Skip Player Inputs.
+Remove Skip Player Inputs? Its DLL is deleted from each runner that has it. The start screen is back on the next start. ||| Видалити Skip Player Inputs? Його DLL видаляється з кожного ранера, де вона є. Під час наступного запуску стартовий екран повернеться.
+No Skip Player Inputs release with larp_skip_player_inputs.dll was found. ||| Не знайдено випуску Skip Player Inputs із larp_skip_player_inputs.dll.
+Get DLSS Runtime ||| Отримати файли DLSS
+Get FSR Runtime ||| Отримати файли FSR
+Get SDL3 (Controller Support) ||| Отримати SDL3 (підтримка контролерів)
+Downloading SDL3... ||| Завантаження SDL3...
+SDL3.dll is in the Darner folder. ||| SDL3.dll у теці Darner.
+SDL3 download failed. See the log. ||| Не вдалося завантажити SDL3. Див. журнал.
+Download the DLSS, FSR and SDL3 files Darner can use. ||| Завантажує файли DLSS, FSR і SDL3, які може використовувати Darner.
+Graphics card ||| Відеокарта
+Move Runner folder to another location ||| Перемістити теку раннера в інше місце
+Check updates for all mods ||| Перевірити оновлення всіх модів
+Update all mods ||| Оновити всі моди
+Another mod is being installed or checked. Wait for it to finish. ||| Встановлюється або перевіряється інший мод. Дочекайтеся завершення.
+Close the game first, then update the mods. ||| Спочатку закрийте гру, потім оновіть моди.
+Checking {0}... ||| Перевірка {0}...
+Updating {0}... ||| Оновлення {0}...
+Updates available: ||| Доступні оновлення:
+Updated: ||| Оновлено:
+Could not check or update: ||| Не вдалося перевірити або оновити:
+All installed mods are up to date. ||| Усі встановлені моди оновлені.
+Music in the game's radio ||| Музика в ігровому радіо
+AI NPCs (VISE plugin) ||| ШІ NPC (плагін VISE)
+AI NPCs for GTA VI story mode ||| ШІ NPC для сюжетного режиму GTA VI
+ViceNET is a VISE plugin. Vise Mod must be installed in the runner first. ||| ViceNET — це плагін VISE. Спочатку встановіть Vise Mod.
+NPC styles in shops ||| Стилі NPC у магазинах
+NPC styles and clothes in shops ||| Стилі та одяг NPC у магазинах
+ExtendedShops is a VISE plugin (0.9.8+). Vise Mod must be installed in the runner first. ||| ExtendedShops — це плагін VISE (0.9.8+). Спочатку встановіть Vise Mod.
+TRAP phone app ||| Застосунок TRAP
+TRAP phone app & street career ||| Застосунок TRAP і вулична кар'єра
+VICEHUSTLING is a VISE plugin. Vise Mod must be installed in the runner first. ||| VICEHUSTLING — це плагін VISE. Спочатку встановіть Vise Mod.
+More phone app slots ||| Більше слотів застосунків
+64 custom phone app slots ||| 64 власні слоти застосунків
+VISE More Tiles is a VISE plugin. Vise Mod must be installed in the runner first. ||| VISE More Tiles — це плагін VISE. Спочатку встановіть Vise Mod.
+Emote wheel (VISE plugin) ||| Колесо емоцій (плагін VISE)
+157 emotes, wheel & party mode ||| 157 емоцій, колесо та режим вечірки
+VI Emotes is a VISE plugin. The latest Vise Mod must be installed in the runner first. ||| VI Emotes — це плагін VISE. Спочатку встановіть найновіший Vise Mod.
+Classic (3.x) | Native ||| Класичний (3.x) | Нативний
+Suspect is not installed. Click Install first. ||| Suspect не встановлено. Спочатку натисніть «Встановити».
+Use Suspect Classic (3.x) ||| Використовувати Suspect Classic (3.x)
+Use Suspect Native ||| Використовувати Suspect Native
 """;
 }

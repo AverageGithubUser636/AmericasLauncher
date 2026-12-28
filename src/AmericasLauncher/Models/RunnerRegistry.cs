@@ -36,7 +36,7 @@ internal sealed class RunnerRegistry
     // which page checks it for updates. Both lists open the same CNF panel.
     private static readonly RunnerDefinition[] ListedDefinitions =
     [
-        new(RunnerIds.Vodka, RunnerPage.LaunchGame, [GitHubRelease],
+        new(RunnerIds.Vodka, RunnerPage.OtherRunners, [GitHubRelease],
             launcherOptions: new(CanCloseOnStart: true, CanCloseOnExit: true),
             capabilities: VodkaFamilyCapabilities | ProPreset | SharedQuickSetup | FirstLaunchNotice | FirstInstallPresets,
             launchOptions: LaunchOptionFormat.Larp,
@@ -45,6 +45,10 @@ internal sealed class RunnerRegistry
             launcherOptions: new(CanCloseOnStart: true, CanCloseOnExit: true),
             capabilities: VodkaFamilyCapabilities | ShaderReplacement | SharedQuickSetup | FirstLaunchNotice | FirstInstallPresets,
             launchOptions: LaunchOptionFormat.Larp, existingInstallation: new(Executable, "vodka.exe")),
+        new(RunnerIds.VodkaContinued, RunnerPage.LaunchGame, [GitHubRelease],
+            launcherOptions: new(CanCloseOnStart: true, CanCloseOnExit: true),
+            capabilities: VodkaFamilyCapabilities | ProPreset | SharedQuickSetup | FirstLaunchNotice | FirstInstallPresets,
+            launchOptions: LaunchOptionFormat.Larp, existingInstallation: new(Executable, "vodka-continued.exe")),
         CnfEntry(CnfRunner.Community, RunnerPage.LaunchGame),
         CnfEntry(CnfRunner.Amd, RunnerPage.LaunchGame),
         new(RunnerIds.Bogdy, RunnerPage.LaunchGame, [BogdyPackage],
@@ -53,14 +57,21 @@ internal sealed class RunnerRegistry
             existingInstallation: new(ExistingInstallationKind.None, "victory-amd.exe")),
         new(RunnerIds.Lmb, RunnerPage.LaunchGame, [LmbPackage],
             launcherOptions: new(CanCloseOnStart: true, CanCloseOnExit: true)),
+        new(RunnerIds.Tequila, RunnerPage.LaunchGame, [DedicatedRelease],
+            launcherOptions: new(CanCloseOnStart: false, CanCloseOnExit: false)),
+        new(RunnerIds.Coroq, RunnerPage.LaunchGame, [DedicatedRelease],
+            launcherOptions: new(CanCloseOnStart: true, CanCloseOnExit: true)),
+        new(RunnerIds.Darner, RunnerPage.LaunchGame, [DedicatedRelease],
+            launcherOptions: new(CanCloseOnStart: false, CanCloseOnExit: false),
+            existingInstallation: new(Folder, "darner.exe", AllowEmptyFolder: true)),
+        new(RunnerIds.Suspect, RunnerPage.LaunchGame, [DedicatedRelease],
+            launcherOptions: new(CanCloseOnStart: true, CanCloseOnExit: true),
+            capabilities: DirectRuntime | NvidiaProfile),
 
         new(RunnerIds.Sandbar, RunnerPage.OtherRunners, [GitSource],
             launcherOptions: new(CanCloseOnStart: true, CanCloseOnExit: true),
             capabilities: SharedQuickSetup,
             existingInstallation: new(Executable, "victory.exe")),
-        new(RunnerIds.Darner, RunnerPage.OtherRunners, [DedicatedRelease],
-            launcherOptions: new(CanCloseOnStart: false, CanCloseOnExit: false),
-            existingInstallation: new(Folder, "darner.exe", AllowEmptyFolder: true)),
         new(RunnerIds.FoxHound, RunnerPage.OtherRunners, [DedicatedRelease],
             launcherOptions: new(CanCloseOnStart: false, CanCloseOnExit: false),
             capabilities: ExternalConsole,
@@ -164,7 +175,10 @@ internal sealed class RunnerRegistry
     public IReadOnlyList<RunnerProfile> ConfiguredProfiles { get; }
     public IReadOnlyList<RunnerProfile> DedicatedProfiles { get; }
     public IReadOnlyList<RunnerCard> LaunchGameCards { get; }
-    public RunnerCard? DefaultLaunchGameCard => LaunchGameCards.FirstOrDefault();
+    // Favourites first, each group in its original order, so removing a star restores a card's default position.
+    public IEnumerable<RunnerCard> LaunchGameCardsInDisplayOrder => LaunchGameCards.OrderByDescending(card => card.IsFavorite);
+    // Opening Launch Game selects the row shown at the top: the first favourite, if any.
+    public RunnerCard? DefaultLaunchGameCard => LaunchGameCardsInDisplayOrder.FirstOrDefault();
     public IEnumerable<RunnerCard> Cards => _cardsById.Values;
 
     private IEnumerable<RunnerCard> SetupCardsInDisplayOrder()
@@ -261,6 +275,21 @@ internal sealed class RunnerRegistry
         {
             Id = RunnerIds.ReVictory, Author = "  by ReTerryDavis",
             Notes = "Install downloads victory.exe into your Game Folder (set in Settings). Launch Game starts it; Stop Game ends it."
+        });
+        AddDefault(new RunnerProfile
+        {
+            Id = RunnerIds.Suspect, Author = "  by DKSus17", IsNew = true, GitUrl = "https://github.com/DKSus17/Suspect",
+            Notes = "Single card for Suspect Classic (3.x, NVIDIA) and Suspect Native (NVIDIA, AMD, Intel). Switch engines and install from the Install menu."
+        });
+        AddDefault(new RunnerProfile
+        {
+            Id = RunnerIds.Coroq, Author = "  by InternalEXE", IsNew = true, GitUrl = "https://git.gtahub.st/InternalEXE/coroq",
+            Notes = "Installs Coroq-windows-x64.zip into %LOCALAPPDATA%\\coroq. Launch Game starts native\\coroq-engine.exe directly with your Game Executable from Settings."
+        });
+        AddDefault(new RunnerProfile
+        {
+            Id = RunnerIds.Tequila, Author = "  by recompdev", IsNew = true, GitUrl = "https://github.com/recompdev/tequila",
+            Notes = "Only for Nvidia. Runs tequila.exe from %LocalAppData%\\tequila-n with the Game Folder from Settings. Install downloads tequila-win64.zip from a Tequila release."
         });
         AddDefault(new RunnerProfile
         {

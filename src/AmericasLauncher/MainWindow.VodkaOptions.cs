@@ -47,7 +47,7 @@ public partial class MainWindow
     /// </summary>
     private void AddVodkaBudgetFields(StackPanel panel, RunnerProfile profile)
     {
-        if (profile.Id != RunnerIds.Vodka) return;
+        if (profile.Id is not (RunnerIds.Vodka or RunnerIds.VodkaContinued)) return;
         var args = VodkaArgs(_launchStore.Get(profile.Id)?.ExtraArgs ?? "");
 
         var defaultStream = VodkaDefaultStreamBudget.ToString(CultureInfo.InvariantCulture);
@@ -183,6 +183,7 @@ public partial class MainWindow
         };
         skip.Click += (_, _) => SetVodkaSkipIntro(profile, skip.IsChecked == true);
         grid.Children.Add(skip);
+        if (profile.Id == RunnerIds.VodkaContinued) grid.Children.Add(VodkaContinuedNativeBox(profile));
 
         panel.Children.Add(grid);
     }

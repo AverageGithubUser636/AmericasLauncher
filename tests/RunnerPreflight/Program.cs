@@ -55,6 +55,17 @@ try
     File.WriteAllText(Path.Combine(game, "data", "ttdb", "graphics", "ttdb_graphics.ttpf"), "inert");
     Expect(Check().All(i => i.Ok), "a complete setup has no problem: " + string.Join("; ", Check().Where(i => !i.Ok).Select(i => i.Name)));
 
+    // Vodka Continued with its native renderer on: Play starts native\vodka-native.exe, so that file counts too.
+    var native = Path.Combine(runnerDir, "native", "vodka-native.exe");
+    PreflightItem Native(string? refusal = null) =>
+        Item(RunnerPreflight.Check("Vodka Continued", runner, marker, game, exe, saves, native, refusal), "Native PC renderer");
+    Expect(Check().All(i => i.Name != "Native PC renderer"), "no native line while it is off");
+    Expect(Native() is { Ok: false } n && n.Path == native, "missing native renderer");
+    Directory.CreateDirectory(Path.GetDirectoryName(native)!);
+    File.WriteAllText(native, "inert");
+    Expect(Native().Ok, "installed native renderer");
+    Expect(Native("Not on this card.").Fix?.StartsWith("Not on this card.", StringComparison.Ordinal) == true, "native renderer refused on this PC");
+
     // The runner picked as the game, or an exe outside the game folder.
     var asGame = Check(gameExe: runner);
     Expect(Item(asGame, "Game Exe").Fix == GamePaths.ChooseGameExe, "an exe outside the game folder");

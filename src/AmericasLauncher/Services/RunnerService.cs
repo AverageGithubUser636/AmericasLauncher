@@ -37,6 +37,7 @@ public sealed class RunnerService
         if (id == RunnerIds.Vodka) return VodkaRootDirectory;
         if (id == RunnerIds.VodkaRdna) return VodkaRdnaRoot;
         if (id == RunnerIds.Kovak) return KovakRoot;
+        if (id == RunnerIds.VodkaContinued) return VodkaContinuedRoot;
         return null;
     }
 
@@ -70,7 +71,17 @@ public sealed class RunnerService
     public static string EffectiveRunnersRoot =>
         !string.IsNullOrWhiteSpace(CustomRunnersRoot) ? CustomRunnersRoot : Paths.Root;
 
-    public static string SourceDir(RunnerProfile p) => Path.Combine(EffectiveRunnersRoot, "sources", p.Id);
+    /// <summary>Where Vodka Continued's folder was moved to (Manage > Move Runner folder). Empty: the default folder.</summary>
+    public static string VodkaContinuedDir { get; set; } = "";
+
+    public static string DefaultVodkaContinuedRoot => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "vodka-continued");
+
+    public static string VodkaContinuedRoot => string.IsNullOrWhiteSpace(VodkaContinuedDir) ? DefaultVodkaContinuedRoot : VodkaContinuedDir;
+
+    /// <summary>Vodka Continued lives in one folder (<see cref="VodkaContinuedRoot"/>): its build, data, cache and runtime files.</summary>
+    public static string SourceDir(RunnerProfile p) => p.Id == RunnerIds.VodkaContinued
+        ? VodkaContinuedRoot
+        : Path.Combine(EffectiveRunnersRoot, "sources", p.Id);
 
     /// <summary>
     /// Copies the player already had: runner id to its exe. They are only run. Building, updating and deleting stay
@@ -84,13 +95,16 @@ public sealed class RunnerService
         Linked.TryGetValue(profile.Id, out var exe) && profile.Definition.ExistingInstallation.Kind == ExistingInstallationKind.Executable
             ? exe : null;
 
+    /// <summary>The graphics card chosen on the VIctory - Bogdy card; each choice has its own install.</summary>
+    public static bool BogdyNvidia { get; set; }
+
     /// <summary>
     /// The folder the runner runs from ({sourceDir} in launch options): the player's copy, else the installed release
     /// (<see cref="UsesRelease"/>), else the launcher's source folder.
     /// </summary>
     public static string RunDir(RunnerProfile profile)
     {
-        if (profile.Definition.DefaultInstallationMethod == InstallationKind.BogdyPackage) return BogdyPackage.Root;
+        if (profile.Definition.DefaultInstallationMethod == InstallationKind.BogdyPackage) return BogdyPackage.RootFor(BogdyNvidia);
         if (LinkedExe(profile) is { } exe) return InstallFinder.RootOf(exe);
         return UsesRelease(profile) ? ReleaseDir(profile) : SourceDir(profile);
     }
@@ -107,7 +121,7 @@ public sealed class RunnerService
     /// (<see cref="UsesRelease"/>), else the built one (<see cref="SourceExePath"/> returns the player's copy first).</summary>
     public static string ExePath(RunnerProfile profile)
     {
-        if (profile.Definition.DefaultInstallationMethod == InstallationKind.BogdyPackage) return BogdyPackage.ExePath;
+        if (profile.Definition.DefaultInstallationMethod == InstallationKind.BogdyPackage) return BogdyPackage.ExePathFor(BogdyNvidia);
         return GetActiveRelease(profile) is { } release
             ? Path.Combine(ReleaseDir(profile), release.Exe)
             : VodkaFolderExe(profile) ?? SourceExePath(profile);
@@ -220,9 +234,12 @@ public sealed class RunnerService
     // ---- Installed from a GitHub release (Vodka and Custom Runners) ----------------------------------------------------------
 
     /// <summary>Vodka has its own data folder. Each custom slot has a separate directory under releases.</summary>
-    public static string ReleaseDir(RunnerProfile profile) => profile.Definition.Id == RunnerIds.Vodka
-        ? VodkaReleaseDir
-        : Path.Combine(EffectiveRunnersRoot, "releases", profile.Id);
+    public static string ReleaseDir(RunnerProfile profile) => profile.Definition.Id switch
+    {
+        RunnerIds.Vodka => VodkaReleaseDir,
+        RunnerIds.VodkaContinued => VodkaContinuedRoot,
+        _ => Path.Combine(EffectiveRunnersRoot, "releases", profile.Id),
+    };
 
     /// <summary>Where Vodka's runner folder was moved to (Move runner folder). Empty: the default folder below.</summary>
     public static string VodkaInstallDir { get; set; } = "";
@@ -384,7 +401,8 @@ public sealed class RunnerService
                 await Task.Run(() => ReleaseDownload.UnpackInto(downloadPath, releaseDir,
                     dir => !(Directory.GetFileSystemEntries(dir) is [var only] && Directory.Exists(only)),
                     "The zip is empty.",
-                    keepFromOld: previousRelease == null ? null : KeepFile), ct);
+                    // Vodka Continued keeps its data, cache and mods even on a first install into a folder that already has them.
+                    keepFromOld: previousRelease == null && profile.Definition.Id != RunnerIds.VodkaContinued ? null : KeepFile), ct);
                 exeName = FindReleaseExe(profile, releaseDir)
                       ?? throw new InvalidOperationException("the release zip has no .exe in it.");
             }
@@ -596,17 +614,18 @@ public sealed class RunnerService
         }
 
         // Uninstalling or moving the executable can leave installed-version.txt behind.
-        public static BogdyUpdate Read(string? latestTag) =>
-            new(File.Exists(BogdyPackage.ExePath), BogdyPackage.InstalledTag, latestTag);
+        public static BogdyUpdate Read(string? latestTag, bool nvidia) =>
+            new(File.Exists(BogdyPackage.ExePathFor(nvidia)), BogdyPackage.InstalledTagFor(nvidia), latestTag);
     }
 
     internal static async Task<BogdyUpdate> CheckBogdyPackageAsync(CancellationToken ct = default)
     {
-        if (!File.Exists(BogdyPackage.ExePath)) return new BogdyUpdate(false, null, null);
+        var nvidia = BogdyNvidia;
+        if (!File.Exists(BogdyPackage.ExePathFor(nvidia))) return new BogdyUpdate(false, null, null);
         using var cts = CancellationTokenSource.CreateLinkedTokenSource(ct);
         cts.CancelAfter(TimeSpan.FromSeconds(20));
-        var latest = (await BogdyPackage.ListAsync(cts.Token)).FirstOrDefault();
-        return BogdyUpdate.Read(latest?.Tag);
+        var latest = (await BogdyPackage.ListAsync(nvidia, cts.Token)).FirstOrDefault();
+        return BogdyUpdate.Read(latest?.Tag, nvidia);
     }
 
     private async Task<UpdateStatus> CheckGitSourceAsync(RunnerProfile profile, bool sourceOnly, CancellationToken ct)
@@ -807,6 +826,7 @@ public sealed class RunnerService
         var before = HasSource(p) ? await GetHeadAsync(dir, ct, full: true) : "";
         if (HasSource(p))
         {
+            if (!await SyncOriginAsync(p, dir, log, ct)) return false;
             if (await ProcessRunner.RunAsync("git", "fetch --tags --force --prune origin", dir, log, ct) != 0)
             {
                 log("[!!] git fetch failed.");
@@ -850,6 +870,22 @@ public sealed class RunnerService
     public static bool HasSource(RunnerProfile profile) =>
         profile.Definition.DefaultInstallationMethod != InstallationKind.BogdyPackage
         && Directory.Exists(Path.Combine(SourceDir(profile), ".git"));
+
+    /// <summary>
+    /// A built-in runner's checkout may still point at an old origin (for example GitHub, after the
+    /// runner moved). Point origin at the runner's current GitUrl before fetching from it.
+    /// </summary>
+    private static async Task<bool> SyncOriginAsync(RunnerProfile p, string dir, Action<string> log, CancellationToken ct)
+    {
+        var url = (p.GitUrl ?? "").Trim();
+        if (url.Length == 0) return true;
+        var origin = (await ProcessRunner.RunAndCaptureAsync("git", "remote get-url --all origin", dir, ct)).Trim();
+        if (string.Equals(origin, url, StringComparison.OrdinalIgnoreCase)) return true;
+        log("=== Pointing the source at the current download address ===");
+        if (await ProcessRunner.RunAsync("git", $"remote set-url origin \"{url}\"", dir, log, ct) == 0) return true;
+        log("[!!] Could not change the source address.");
+        return false;
+    }
 
     // Removing a custom slot deliberately keeps its checkout. Never assume it belongs to the
     // next repository assigned to that slot. Ask Git locally and keep remote URLs out of logs.
@@ -1069,6 +1105,7 @@ public sealed class RunnerService
         {
             before = await GetHeadAsync(dir, ct, full: true);
             log(reviewStep ? "=== Updating source (download only, nothing is built) ===" : "=== Updating source ===");
+            if (!await SyncOriginAsync(p, dir, log, ct)) return false;
             // Do not overwrite local work when the new revision changes the same files.
             if (await ProcessRunner.RunAsync("git", "fetch --prune origin", dir, log, ct) != 0)
             {
@@ -1266,8 +1303,13 @@ public sealed class RunnerService
             await File.WriteAllLinesAsync(buildScript, lines, new System.Text.UTF8Encoding(false), ct);
 
             var duplicateSymbols = false;
+            var blockedByPolicy = false;
             void BuildLog(string line)
             {
+                // Windows Smart App Control / Device Guard blocks the unsigned build-script exes (os error 4551).
+                if (line.Contains("4551", StringComparison.Ordinal) || line.Contains("Application Control policy", StringComparison.OrdinalIgnoreCase)
+                    || line.Contains("Uygulama Denetimi", StringComparison.Ordinal))
+                    blockedByPolicy = true;
                 if (isBogdyBuild && BogdyBuild.OutputDirectory(line) is { } output)
                     bogdyOutput = output;
                 if (line.Contains("LNK2005", StringComparison.Ordinal) || line.Contains("LNK1169", StringComparison.Ordinal))
@@ -1289,6 +1331,11 @@ public sealed class RunnerService
             if (code != 0)
             {
                 log($"[!!] Command failed with exit code {code}.");
+                if (blockedByPolicy)
+                    log("[!!] Windows blocked the files this build creates (error 4551, Smart App Control or Device Guard). " +
+                        "The launcher cannot sign them. Options: turn Smart App Control off in Windows Security > App & browser control " +
+                        "(Windows only lets you turn it off, not back on without reinstalling), or wait for a signed release. " +
+                        "Then run Install / Update again.");
                 if (code == 1181 || !DependencyService.HasWindowsSdk())
                     log("[!!] LNK1181 means the linker cannot find a system library. Install \"Windows 11 SDK\" (or Windows 10 SDK) " +
                         "with the Visual Studio Installer (Modify on Build Tools), then run Install / Update (or Build) again.");
