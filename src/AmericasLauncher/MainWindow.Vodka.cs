@@ -1098,13 +1098,37 @@ public partial class MainWindow
                 log("[!!] Suspect is not installed. Click Install first.");
                 return false;
             }
-            var vodka = _runnerRegistry.FindProfile(RunnerIds.Vodka);
-            if (vodka == null || !File.Exists(Path.Combine(RuntimeScriptRoot(vodka), "scripts", "get-runtimes.ps1")))
+            var ok = true;
+            if (keys.Contains(DlssNeuralRendering.Key))
             {
-                log("[!!] Suspect runtime downloads require Vodka's scripts/get-runtimes.ps1. Download Vodka first.");
+                log($"=== Runtime: {DlssNeuralRendering.Key} into {suspectDir} ===");
+                ok = await DlssNeuralRendering.InstallAsync(suspectDir, log, CancellationToken.None);
+                keys = keys.Where(k => k != DlssNeuralRendering.Key).ToArray();
+                if (keys.Length == 0) return ok;
+            }
+            var vodka = _runnerRegistry.FindProfile(RunnerIds.Vodka);
+            var localScript = vodka != null ? Path.Combine(RuntimeScriptRoot(vodka), "scripts", "get-runtimes.ps1") : null;
+            if (localScript != null && File.Exists(localScript))
+                return await RunRuntimeScriptAsync(vodka!, localScript, RuntimeScriptRoot(vodka!), keys, log, suspectDir) && ok;
+
+            var tempDir = Path.Combine(Path.GetTempPath(), "AmericasLauncher-suspect-rt-" + Guid.NewGuid().ToString("N"));
+            Directory.CreateDirectory(tempDir);
+            try
+            {
+                var url = vodka?.GitUrl ?? "https://git.gtahub.st/github/git.vodka.build--skuza--vodka";
+                log("Fetching get-runtimes.ps1...");
+                var script = await VodkaSource.SaveRuntimeScriptAsync(url, tempDir, CancellationToken.None);
+                return await RuntimeScript.RunAsync(script, tempDir, suspectDir, keys, log, CancellationToken.None) && ok;
+            }
+            catch (Exception ex)
+            {
+                log("[!!] Could not fetch runtime script: " + ex.Message);
                 return false;
             }
-            return await RunVodkaRuntimeDownloadAsync(vodka, keys, log, suspectDir);
+            finally
+            {
+                try { if (Directory.Exists(tempDir)) Directory.Delete(tempDir, true); } catch { }
+            }
         }
 
         if (IsBogdy(profile))
