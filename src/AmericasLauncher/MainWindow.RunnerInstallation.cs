@@ -12,7 +12,7 @@ public partial class MainWindow
     // a version menu. New Setup awaits PrepareSetup before it can build or enable Save.
     // A shortcut awaits UpdateBeforePlay before starting the game. Null means the method
     // has no action for that entry point.
-    private sealed record ProfileInstaller(
+    internal sealed record ProfileInstaller(
         Func<Task> InstallFromCard,
         Action? ConfigureButtons = null,
         Func<Task>? UpdateSource = null,
@@ -26,7 +26,7 @@ public partial class MainWindow
 
     // The main Install button uses the first method in the definition. A separate
     // action such as Install Release can request a different method for this click.
-    private ProfileInstaller InstallerFor(RunnerProfile profile, InstallationKind? requestedMethod = null)
+    internal ProfileInstaller InstallerFor(RunnerProfile profile, InstallationKind? requestedMethod = null)
     {
         var method = requestedMethod ?? profile.Definition.DefaultInstallationMethod;
         if (!profile.Definition.Offers(method))
@@ -58,7 +58,8 @@ public partial class MainWindow
                 UpdateBeforePlay: () => InstallVodkaReleaseAsync(profile, updateBeforePlay: true)),
 
             InstallationKind.GitHubRelease => new(
-                InstallFromCard: () => ShowCustomReleaseMenuAsync(profile)),
+                InstallFromCard: () => ShowCustomReleaseMenuAsync(profile),
+                PrepareSetup: () => InstallLatestReleaseAsync(profile)),
 
             InstallationKind.BogdyPackage => new(
                 InstallFromCard: ShowBogdyInstallMenuAsync,
