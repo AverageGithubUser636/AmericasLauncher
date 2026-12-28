@@ -2746,5 +2746,24 @@ Key: Insert opens and closes the menu; arrows and Enter change it. Works on game
 Homes, cars and businesses ||| Evler, arabalar ve işletmeler
 Live in Vice City: buy homes, furniture, garages, businesses, cars, clothes and pets from the game's own phone, then live in them, with a career and an underworld. It is a VISE mod for the phone apps, so only runners with VISE installed are offered. Install runs the mod's own installer in a console window for each runner you pick: answer its questions and press Enter when it is done. Delete removes the mod and keeps what you own. ||| Vice City'de yaşayın: oyunun telefonundan ev, mobilya, garaj, işletme, araba, kıyafet ve evcil hayvan satın alıp onlarla yaşayın; kariyer ve yeraltı dünyası da var. Telefon uygulamaları için bir VISE modudur, bu yüzden yalnızca VISE kurulu runner'lar sunulur. Install, seçtiğiniz her runner için modun kendi kurucusunu bir konsol penceresinde çalıştırır: sorularını yanıtlayın ve bitince Enter'a basın. Silme, modu kaldırır ve sahip olduklarınızı korur.
 Needs VISE 0.6 or newer (skip 0.9.0) and Microsoft Edge WebView2. The download is about 330 MB. Tested by its developer only on VODKA, larp-more-better and Tequila; other runners with VISE are offered but untested. ||| VISE 0.6 veya üstü (0.9.0 hariç) ve Microsoft Edge WebView2 gerekir. İndirme yaklaşık 330 MB. Geliştiricisi yalnızca VODKA, larp-more-better ve Tequila'da test etti; VISE kurulu diğer runner'lar da sunulur ama test edilmedi.
+AI NPCs (VISE plugin) ||| Yapay zekâ NPC'ler (VISE eklentisi)
+AI NPCs for GTA VI story mode ||| GTA VI hikâye modu için yapay zekâ NPC'ler
+ViceNET is a VISE plugin. Vise Mod must be installed in the runner first. ||| ViceNET bir VISE eklentisidir. Önce runner'da Vise Mod kurulu olmalıdır.
+NPC styles in shops ||| Mağazalarda NPC stilleri
+NPC styles and clothes in shops ||| Mağazalarda NPC stilleri ve kıyafetleri
+ExtendedShops is a VISE plugin (0.9.8+). Vise Mod must be installed in the runner first. ||| ExtendedShops bir VISE eklentisidir (0.9.8+). Önce runner'da Vise Mod kurulu olmalıdır.
+TRAP phone app ||| TRAP telefon uygulaması
+TRAP phone app & street career ||| TRAP telefon uygulaması ve sokak kariyeri
+VICEHUSTLING is a VISE plugin. Vise Mod must be installed in the runner first. ||| VICEHUSTLING bir VISE eklentisidir. Önce runner'da Vise Mod kurulu olmalıdır.
+More phone app slots ||| Daha fazla telefon uygulaması yuvası
+64 custom phone app slots ||| 64 özel telefon uygulaması yuvası
+VISE More Tiles is a VISE plugin. Vise Mod must be installed in the runner first. ||| VISE More Tiles bir VISE eklentisidir. Önce runner'da Vise Mod kurulu olmalıdır.
+Emote wheel (VISE plugin) ||| Emote tekerleği (VISE eklentisi)
+157 emotes, wheel & party mode ||| 157 emote, tekerlek ve parti modu
+VI Emotes is a VISE plugin. The latest Vise Mod must be installed in the runner first. ||| VI Emotes bir VISE eklentisidir. Önce runner'da en güncel Vise Mod kurulu olmalıdır.
+Classic (3.x) | Native ||| Klasik (3.x) | Native
+Suspect is not installed. Click Install first. ||| Suspect kurulu değil. Önce Install'a tıklayın.
+Use Suspect Classic (3.x) ||| Suspect Classic (3.x) kullan
+Use Suspect Native ||| Suspect Native kullan
 """;
 }

@@ -2703,5 +2703,24 @@ Updated: ||| Actualizados:
 Could not check or update: ||| No se pudo comprobar o actualizar:
 All installed mods are up to date. ||| Todos los mods instalados están al día.
 Music in the game's radio ||| Música en la radio del juego
+AI NPCs (VISE plugin) ||| NPCs con IA (plugin VISE)
+AI NPCs for GTA VI story mode ||| NPCs con IA para el modo historia de GTA VI
+ViceNET is a VISE plugin. Vise Mod must be installed in the runner first. ||| ViceNET es un plugin de VISE. Vise Mod debe estar instalado primero en el runner.
+NPC styles in shops ||| Estilos de NPC en tiendas
+NPC styles and clothes in shops ||| Estilos y ropa de NPC en tiendas
+ExtendedShops is a VISE plugin (0.9.8+). Vise Mod must be installed in the runner first. ||| ExtendedShops es un plugin de VISE (0.9.8+). Vise Mod debe estar instalado primero en el runner.
+TRAP phone app ||| App de teléfono TRAP
+TRAP phone app & street career ||| App de teléfono TRAP y carrera callejera
+VICEHUSTLING is a VISE plugin. Vise Mod must be installed in the runner first. ||| VICEHUSTLING es un plugin de VISE. Vise Mod debe estar instalado primero en el runner.
+More phone app slots ||| Más espacios para apps del teléfono
+64 custom phone app slots ||| 64 espacios personalizados para apps del teléfono
+VISE More Tiles is a VISE plugin. Vise Mod must be installed in the runner first. ||| VISE More Tiles es un plugin de VISE. Vise Mod debe estar instalado primero en el runner.
+Emote wheel (VISE plugin) ||| Rueda de emotes (plugin VISE)
+157 emotes, wheel & party mode ||| 157 emotes, rueda y modo fiesta
+VI Emotes is a VISE plugin. The latest Vise Mod must be installed in the runner first. ||| VI Emotes es un plugin de VISE. La última versión de Vise Mod debe estar instalada primero en el runner.
+Classic (3.x) | Native ||| Clásico (3.x) | Nativo
+Suspect is not installed. Click Install first. ||| Suspect no está instalado. Haz clic en Instalar primero.
+Use Suspect Classic (3.x) ||| Usar Suspect Classic (3.x)
+Use Suspect Native ||| Usar Suspect Native
 """;
 }
