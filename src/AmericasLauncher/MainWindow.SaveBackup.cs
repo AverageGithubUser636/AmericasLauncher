@@ -792,8 +792,13 @@ public partial class MainWindow
             return;
         }
 
-        // Where to: every place that has a saves folder; the place the backup came from first.
-        var targets = SaveBackupSources().Where(s => s.Saves != null && Directory.Exists(s.Saves)).ToList();
+        // Where to: every place that has a saves folder (or a data folder we can create data\7952987A\saves in).
+        var targets = SaveBackupSources()
+            .Select(s => s.Saves != null && Directory.Exists(s.Saves) ? s
+                : Directory.Exists(s.Location) ? s with { Saves = Path.Combine(s.Location, "7952987A", "saves") }
+                : null)
+            .OfType<BackupSource>()
+            .ToList();
         var isShared = _sharedSaves.Protection();
         var excluded = targets.RemoveAll(s => isShared(s.Saves!) || !CanRestoreVodkaTarget(s));
         if (store == _sharedSaves.Backups && _sharedSaves.ReadAvailable() is { } group && SharedSaves.CanRestore(group, e))
