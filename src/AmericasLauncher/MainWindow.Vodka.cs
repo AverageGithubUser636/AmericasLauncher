@@ -1117,8 +1117,8 @@ public partial class MainWindow
             {
                 var url = vodka?.GitUrl ?? "https://git.gtahub.st/github/git.vodka.build--skuza--vodka";
                 log("Fetching get-runtimes.ps1...");
-                var script = await VodkaSource.DownloadRuntimeScriptAsync(url, tempDir, CancellationToken.None);
-                return await RuntimeScript.RunAsync(script, tempDir, suspectDir, keys, log, CancellationToken.None) && ok;
+                var suspectScript = await VodkaSource.DownloadRuntimeScriptAsync(url, tempDir, CancellationToken.None);
+                return await RuntimeScript.RunAsync(suspectScript, tempDir, suspectDir, keys, log, CancellationToken.None) && ok;
             }
             catch (Exception ex)
             {
