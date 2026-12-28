@@ -229,6 +229,12 @@ public sealed class AppConfig
     /// <summary>Superhero Mod (SuperGTA): runner ID -> installed release tag.</summary>
     public Dictionary<string, string> SuperheroInstalled { get; set; } = new();
 
+    /// <summary>Real Car Logos: runner ID -> installed release tag.</summary>
+    public Dictionary<string, string> CarLogosInstalled { get; set; } = new();
+
+    /// <summary>Welcome to Miami: runner ID -> installed release tag.</summary>
+    public Dictionary<string, string> WelcomeToMiamiInstalled { get; set; } = new();
+
     /// <summary>VR Mod: runner ID -> installed release tag.</summary>
     public Dictionary<string, string> VrModInstalled { get; set; } = new();
 
