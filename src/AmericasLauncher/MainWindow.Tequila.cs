@@ -271,9 +271,17 @@ public partial class MainWindow
         try
         {
             void Log(string line) => Dispatcher.BeginInvoke(() => { show(line); TequilaLog(line); });
-            if (await RuntimeScript.RunAsync(TequilaService.RuntimeScriptPath, TequilaService.Dir, TequilaService.Dir,
-                    keys, Log, CancellationToken.None))
-                Log("[ok] Downloaded and verified.");
+            var ok = true;
+            if (keys.Contains(DlssNeuralRendering.Key))
+            {
+                Log($"=== Runtime: {DlssNeuralRendering.Key} into {TequilaService.Dir} ===");
+                ok = await DlssNeuralRendering.InstallAsync(TequilaService.Dir, Log, CancellationToken.None);
+                keys = keys.Where(k => k != DlssNeuralRendering.Key).ToArray();
+            }
+            if (keys.Length > 0)
+                ok = await RuntimeScript.RunAsync(TequilaService.RuntimeScriptPath, TequilaService.Dir, TequilaService.Dir,
+                    keys, Log, CancellationToken.None) && ok;
+            if (ok) Log("[ok] Downloaded and verified.");
         }
         catch (Exception ex)
         {
