@@ -90,23 +90,53 @@ public partial class MainWindow
         var dataFolders = new List<string?> { Path.Combine(rdnaRoot, "data") };
         foreach (var profile in _profiles)
         {
-            if (profile.Definition.EnvironmentPrefix is not { } prefix) continue;
             var exe = RunnerService.ExePath(profile);
-            if (!File.Exists(exe) && profile != rdna) continue;
+            bool installed = File.Exists(exe);
+            if (!installed && profile != rdna) continue;
             var runDir = RunnerService.RunDir(profile);
             var options = LaunchService.MergeOptions(profile, _launchStore.Get(profile.Id), SelectedGpu,
                 _config.UseRecommended, runDir, Path.GetDirectoryName(exe) ?? "", out _);
             var env = LaunchOptionsService.ResolveEnv(options, runDir, _config.GameFolder, _config.GameExe, _ => { });
             // Skipped values fall back to Launch's default. An explicit unset does not.
-            if (env.TryGetValue(prefix + "MODS_DIR", out var mods))
-                activeMods[profile.Id] = mods == null ? null : VodkaOptionPath(profile, mods, expand: false);
-            if (env.TryGetValue(prefix + "DATA_DIR", out var data) && data != null)
-                dataFolders.Add(VodkaOptionPath(profile, data, expand: false));
+            // Custom profiles can pass either family of explicit overrides to Launch.
+            foreach (string prefix in new[] { "LARP_", "KOVAK_" })
+            {
+                string Folder(string value) => Path.TrimEndingDirectorySeparator(
+                    Path.GetFullPath(value, Path.GetDirectoryName(exe)!));
+                try
+                {
+                    if (installed && env.TryGetValue(prefix + "MODS_DIR", out var mods))
+                    {
+                        var path = mods == null ? null : Folder(mods);
+                        if (prefix == profile.Definition.EnvironmentPrefix)
+                            activeMods[profile.Definition.Id] = path;
+                        else if (path != null)
+                            dataFolders.Add(path); // No picker destination owns this override.
+                    }
+                    if (env.TryGetValue(prefix + "DATA_DIR", out var data) && data != null)
+                        dataFolders.Add(Folder(data));
+                }
+                catch (Exception e) when (e is IOException or ArgumentException or NotSupportedException)
+                {
+                    return Array.Empty<PortwatchRunner>();
+                }
+            }
         }
         if (rdna != null) dataFolders.Add(VodkaDataHome(rdna));
 
-        bool Overlaps(string target, string? path) => !string.IsNullOrWhiteSpace(path) &&
-            (AtOrUnder(target, path) || AtOrUnder(path, target));
+        var aliases = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        string Physical(string path) => aliases.TryGetValue(path, out var resolved)
+            ? resolved : aliases[path] = RunnerCleanup.ResolveFolderAliases(Path.GetFullPath(path));
+        bool Overlaps(string target, string? path)
+        {
+            if (string.IsNullOrWhiteSpace(path)) return false;
+            static bool Related(string a, string b) => AtOrUnder(a, b) || AtOrUnder(b, a);
+            try { return Related(target, path) || Related(Physical(target), Physical(path)); }
+            catch (Exception e) when (e is IOException or UnauthorizedAccessException or ArgumentException or NotSupportedException)
+            {
+                return true;
+            }
+        }
 
         void Add(string build, string name, string exe, string? folder)
         {
@@ -128,10 +158,12 @@ public partial class MainWindow
             }
             // Darner and ReVIctory can live in the game directory while their mods live in AppData.
             bool plugins = !Protected(Path.Combine(bin, "plugins")) && !Protected(Path.Combine(bin, "scripts"));
+            bool hadMods = folder != null;
             if (folder != null && (Protected(folder) || !DedicatedModsFolder(folder, rdnaRoot))) folder = null;
             if (folder == null && (!plugins || !File.Exists(Path.Combine(bin, "vise.ini")) ||
                 !File.Exists(Path.Combine(bin, "vise_core.dll")))) return;
-            runners.Add(new(build, name, exe, folder, plugins));
+            runners.Add(new(build, name, exe, folder, plugins, folder == null &&
+                (hadMods || activeMods.ContainsKey(build))));
         }
 
         void AddProfile(Models.RunnerProfile profile, string build, string? folder)
@@ -150,9 +182,10 @@ public partial class MainWindow
         {
             // Limit Portwatch to managed builds. Linked installs are player-owned.
             if (profile == null || RunnerService.LinkedExe(profile) != null) return;
-            bool redirected = activeMods.TryGetValue(profile.Id, out var path) &&
+            var build = profile.Definition.Id;
+            bool redirected = activeMods.TryGetValue(build, out var path) &&
                 !string.Equals(path, folder, StringComparison.OrdinalIgnoreCase);
-            AddProfile(profile, profile.Id, redirected ? null : folder);
+            AddProfile(profile, build, redirected ? null : folder);
         }
         AddVodka(RuntimeVodkaProfile(), RunnerService.VodkaModsDirectory);
         AddVodka(rdna, Path.Combine(rdnaRoot, "mods"));
