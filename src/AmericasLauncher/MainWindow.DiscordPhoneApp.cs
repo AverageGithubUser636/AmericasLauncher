@@ -110,7 +110,32 @@ public partial class MainWindow
             LocBox.Show("Install VISE first on at least one runner.", "Discord Phone App", MessageBoxButton.OK, MessageBoxImage.Information);
             return;
         }
-        var picked = PickViseRunners("Discord Phone App", installed);
+        var rows = installed.Select(r => (r.T, r.Dir, Box: new CheckBox
+        {
+            Content = r.Vise ? r.T.Runner.Title : $"{r.T.Runner.Title} (VISE not installed)",
+            IsEnabled = r.Vise,
+            Margin = new Thickness(0, 4, 0, 0),
+        })).ToList();
+        var pickedFlag = false;
+        var win = NewDialog("Discord Phone App", 420, 360);
+        var ok = new Button { Content = "Install", Style = (Style)FindResource("PatriotBlueButton"), Padding = new Thickness(18, 6, 18, 6), IsDefault = true, Margin = new Thickness(0, 0, 8, 0) };
+        var cancel = new Button { Content = "Cancel", Style = (Style)FindResource("SecondaryButton"), Padding = new Thickness(16, 6, 16, 6), IsCancel = true };
+        ok.Click += (_, _) =>
+        {
+            if (rows.All(r => r.Box.IsChecked != true))
+            {
+                LocBox.Show(win, "Choose at least one runner.", "Discord Phone App", MessageBoxButton.OK, MessageBoxImage.Information);
+                return;
+            }
+            pickedFlag = true;
+            win.Close();
+        };
+        var panel = new StackPanel();
+        panel.Children.Add(Txt("Install Discord Phone App into:", 14, "Text.Heading"));
+        foreach (var r in rows) panel.Children.Add(r.Box);
+        win.Content = DialogLayout(new ScrollViewer { Content = panel, VerticalScrollBarVisibility = ScrollBarVisibility.Auto }, ok, cancel);
+        win.ShowDialog();
+        var picked = pickedFlag ? rows.Where(r => r.Box.IsChecked == true).Select(r => (r.T, r.Dir)).ToList() : new List<(ViseTarget T, string Dir)>();
         if (picked.Count == 0) return;
 
         _discordPhoneBusy = true;
