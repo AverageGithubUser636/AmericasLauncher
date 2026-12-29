@@ -589,14 +589,14 @@
                                 </Border>
                             </DockPanel>
                         </RadioButton>
-                        <RadioButton x:Name="RuntimeNavButton" GroupName="Nav"
+                        <RadioButton x:Name="RuntimeNavButton" GroupName="Nav" IsEnabled="False"
                                      Style="{StaticResource NavRadioStyle}" HorizontalContentAlignment="Stretch"
                                      Checked="Nav_Checked">
                             <DockPanel>
-                                <TextBlock Style="{StaticResource NavIcon}" Margin="0" HorizontalAlignment="Left" Text="&#xE70F;"/>
-                                <TextBlock Text="Runtime" Margin="12,0,0,0" VerticalAlignment="Center"/>
-                                <Border Tag="new:runtime" Background="Transparent" CornerRadius="4" Padding="6,1" Margin="8,0,10,0" HorizontalAlignment="Right" VerticalAlignment="Center">
-                                    <TextBlock Text="New" FontSize="{StaticResource Type.Caption}" FontWeight="SemiBold" Foreground="{DynamicResource Badge.InfoText}"/>
+                                <TextBlock Style="{StaticResource NavIcon}" Margin="0" HorizontalAlignment="Left" Text="&#xE7FC;"/>
+                                <TextBlock Text="Runners" Margin="12,0,0,0" VerticalAlignment="Center"/>
+                                <Border Background="Transparent" CornerRadius="4" Padding="6,1" Margin="8,0,10,0" HorizontalAlignment="Right" VerticalAlignment="Center">
+                                    <TextBlock Text="Soon" FontSize="{StaticResource Type.Caption}" FontWeight="SemiBold" Foreground="{DynamicResource Text.Muted}"/>
                                 </Border>
                             </DockPanel>
                         </RadioButton>
