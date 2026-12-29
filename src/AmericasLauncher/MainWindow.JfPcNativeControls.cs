@@ -69,7 +69,7 @@ public partial class MainWindow
         if (targets.Count == 0) text = "No supported runner is installed yet (Vodka, Vodka-RDNA, Larpcity, Larp More Better or VIctory - Bogdy).";
         else if (installed.Count == 0)
         {
-            text = "Not installed.";
+            text = "Not installed for any runner.";
             if (_jfLatestTag != null) text += $" Latest version: {_jfLatestTag}.";
         }
         else

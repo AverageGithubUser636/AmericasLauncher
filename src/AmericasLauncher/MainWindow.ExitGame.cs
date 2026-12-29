@@ -68,7 +68,7 @@ public partial class MainWindow
         string text;
         if (targets.Count == 0) text = "No supported runner is installed yet (Vodka, Vodka-RDNA, Larpcity, Larp More Better or VIctory - Bogdy).";
         else if (installed.Count == 0)
-            text = _exitGameLatestTag == null ? "Not installed." : $"Not installed. Latest version: {_exitGameLatestTag}.";
+            text = _exitGameLatestTag == null ? "Not installed for any runner." : $"Not installed for any runner. Latest version: {_exitGameLatestTag}.";
         else if (string.IsNullOrEmpty(tag)) text = $"Installed in {where}.";
         else if (_exitGameLatestTag == null) text = $"Installed in {where}: {tag}.";
         else if (string.Equals(tag, _exitGameLatestTag, StringComparison.OrdinalIgnoreCase)) text = $"Installed in {where}: {tag}. Up to date.";

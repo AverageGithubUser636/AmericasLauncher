@@ -57,7 +57,7 @@ public partial class MainWindow
         checkBtn.IsEnabled = !mod.Busy;
         deleteBtn.IsEnabled = !mod.Busy && installed.Count > 0;
         statusText.Text = mod.Busy ? "Working..."
-            : installed.Count == 0 ? "Not installed."
+            : installed.Count == 0 ? "Not installed for any runner."
             : "Installed for: " + string.Join(", ", installed.Select(r => r.T.Runner.Title))
               + (mod.LatestTag != null ? $"  (Latest: {mod.LatestTag})" : "");
     }

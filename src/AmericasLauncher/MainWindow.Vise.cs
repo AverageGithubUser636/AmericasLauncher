@@ -90,14 +90,14 @@ public partial class MainWindow
         var hasUpdate = _viseLatestTag != null && rows.Any(r =>
             !string.Equals(ViseNorm(ViseInstalledVersion(r.Dir)), ViseNorm(_viseLatestTag), StringComparison.OrdinalIgnoreCase));
 
-        ViseRunnersText.Text = installed.Count == 0 ? "Not installed" : string.Join(", ", installed);
+        ViseRunnersText.Text = installed.Count == 0 ? "Not installed for any runner." : string.Join(", ", installed);
         ViseInstallButton.IsEnabled = !_viseBusy;
         ViseCheckButton.IsEnabled = !_viseBusy;
         ViseDeleteButton.IsEnabled = !_viseBusy && installed.Count > 0;
 
         string status;
         if (_viseBusy) status = "Working...";
-        else if (installed.Count == 0) status = _viseLatestTag == null ? "Not installed." : $"Not installed. Latest version: {_viseLatestTag}.";
+        else if (installed.Count == 0) status = _viseLatestTag == null ? "Not installed for any runner." : $"Not installed for any runner. Latest version: {_viseLatestTag}.";
         else
         {
             var v = versions.Count == 1 ? versions[0] : "different versions";

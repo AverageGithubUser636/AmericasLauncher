@@ -117,7 +117,7 @@ public partial class MainWindow
         var installed = File.Exists(SawgrassExe);
         SawgrassInstallButton.IsEnabled = SawgrassCheckButton.IsEnabled = !_sawgrassBusy;
         SawgrassLaunchButton.IsEnabled = SawgrassDeleteButton.IsEnabled = !_sawgrassBusy && installed;
-        SawgrassRunnersText.Text = installed ? $"Installed ({SawgrassVersion() ?? "?"})." : "Not installed.";
+        SawgrassRunnersText.Text = installed ? $"Installed ({SawgrassVersion() ?? "?"})." : "Not installed for any runner.";
         SawgrassStatusText.Text = ModPanelStatus(_sawgrassBusy, _sawgrassLatestTag,
             installed ? [SawgrassVersion() ?? "?"] : []);
     }
