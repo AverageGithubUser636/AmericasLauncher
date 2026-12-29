@@ -17,6 +17,7 @@ public partial class MainWindow
     private static readonly string[] CacheFolderNames =
     [
         "cache",
+        "cache-next",
         "pipelines",
         "pipeline-cache",
         "shader-cache",
@@ -113,7 +114,7 @@ public partial class MainWindow
                 [Path.Combine(local, "suspect-classic", "cache")]);
         if (SuspectPackage.IsInstalled(true))
             Add(RunnerIds.Suspect, "Suspect Native", SuspectPackage.DirFor(true),
-                [Path.Combine(local, "suspect-native", "cache")]);
+                [Path.Combine(local, "suspect-native", "cache-next"), Path.Combine(local, "suspect-native", "cache")]);
         if (CoroqService.IsInstalled)
             Add(RunnerIds.Coroq, BuiltInRunners.Coroq.Title, CoroqService.Dir);
 
