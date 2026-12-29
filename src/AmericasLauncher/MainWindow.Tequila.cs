@@ -227,6 +227,11 @@ public partial class MainWindow
             TequilaService.PrepareFolder();
             var state = TequilaService.LoadState();
             var (arguments, environment) = TequilaService.PlayStart(state, gameFolder);
+            var launchOptions = _launchStore.Get(RunnerIds.Tequila);
+            if (launchOptions?.Env is { Count: > 0 } savedEnv)
+                foreach (var (k, v) in savedEnv) environment[k] = v;
+            if (!string.IsNullOrWhiteSpace(launchOptions?.ExtraArgs))
+                arguments = $"{arguments} {launchOptions.ExtraArgs.Trim()}";
             TequilaLog($"Launching Tequila ({(state.SeriesS ? "Series S" : "Series X")}{(state.Native ? ", native" : "")}) for {gameFolder}");
             HideRunProblem();
             var code = await ProcessRunner.RunAsync(TequilaService.EngineExe, arguments,
