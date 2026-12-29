@@ -332,6 +332,7 @@ public partial class MainWindow
                 line.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
                 line.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
                 line.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+                line.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
                 line.Children.Add(new TextBlock { Text = label, FontSize = 13, Foreground = ThemeBrushes.Get("Text.Body"), VerticalAlignment = VerticalAlignment.Center, TextWrapping = TextWrapping.Wrap });
                 var status = new TextBlock
                 {
@@ -341,17 +342,40 @@ public partial class MainWindow
                 };
                 Grid.SetColumn(status, 1);
                 line.Children.Add(status);
+                var marker = runtime.Marker;
                 if (!done)
                 {
                     var install = new Button { Content = "Install", Style = (Style)FindResource("SecondaryButton"), Padding = new Thickness(12, 3, 12, 4), FontSize = 12, Margin = new Thickness(12, 0, 0, 0) };
                     install.Click += async (_, _) =>
                     {
+                        if (key == RuntimeUninstall.MfgKey && !RuntimeUninstall.ConfirmMfgInstall(window)) return;
                         install.IsEnabled = false;
                         await DownloadTequilaRuntimeAsync(new[] { key }, msg => note.Text = msg);
                         await Refresh();
                     };
                     Grid.SetColumn(install, 2);
                     line.Children.Add(install);
+                }
+                else
+                {
+                    var remove = new Button { Content = "Uninstall", Style = (Style)FindResource("SecondaryButton"), Padding = new Thickness(10, 3, 10, 4), FontSize = 12, Margin = new Thickness(12, 0, 0, 0) };
+                    remove.Click += async (_, _) =>
+                    {
+                        if (LocBox.Show(window, $"Uninstall {label}?", "Uninstall runtime",
+                                MessageBoxButton.YesNo, MessageBoxImage.Warning) != MessageBoxResult.Yes) return;
+                        try
+                        {
+                            RuntimeUninstall.Remove(TequilaService.Dir, key, marker);
+                            note.Text = $"Removed {label}.";
+                        }
+                        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+                        {
+                            note.Text = $"Could not remove {label}: {ex.Message}";
+                        }
+                        await Refresh();
+                    };
+                    Grid.SetColumn(remove, 2);
+                    line.Children.Add(remove);
                 }
                 rows.Children.Add(line);
             }
@@ -360,7 +384,10 @@ public partial class MainWindow
         downloadAll.Click += async (_, _) =>
         {
             downloadAll.IsEnabled = false;
-            await DownloadTequilaRuntimeAsync(TequilaService.Runtimes.Where(r => !r.Optional).Select(r => r.Key).ToArray(), msg => note.Text = msg);
+            var keys = TequilaService.Runtimes
+                .Where(r => !r.Optional && !(RuntimeUninstall.IsRtx50 && r.Key == RuntimeUninstall.MfgKey))
+                .Select(r => r.Key).ToArray();
+            await DownloadTequilaRuntimeAsync(keys, msg => note.Text = msg);
             downloadAll.IsEnabled = true;
             await Refresh();
         };

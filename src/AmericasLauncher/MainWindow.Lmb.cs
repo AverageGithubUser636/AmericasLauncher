@@ -316,6 +316,7 @@ public partial class MainWindow
                 grid.ColumnDefinitions.Add(new System.Windows.Controls.ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
                 grid.ColumnDefinitions.Add(new System.Windows.Controls.ColumnDefinition { Width = GridLength.Auto });
                 grid.ColumnDefinitions.Add(new System.Windows.Controls.ColumnDefinition { Width = GridLength.Auto });
+                grid.ColumnDefinitions.Add(new System.Windows.Controls.ColumnDefinition { Width = GridLength.Auto });
                 var label = Txt(runtime.Label, 12.5, "Text.Body");
                 label.VerticalAlignment = VerticalAlignment.Center;
                 grid.Children.Add(label);
@@ -331,14 +332,52 @@ public partial class MainWindow
                     Padding = new Thickness(12, 4, 12, 4), IsEnabled = !busy
                 };
                 var key = runtime.Key;
-                install.Click += async (_, _) => await RunAsync(new[] { key });
+                var marker = runtime.Marker;
+                install.Click += async (_, _) =>
+                {
+                    if (key == MfgKey && !RuntimeUninstall.ConfirmMfgInstall(win)) return;
+                    await RunAsync(new[] { key });
+                };
                 System.Windows.Controls.Grid.SetColumn(install, 2);
                 grid.Children.Add(install);
+                if (installed)
+                {
+                    var remove = new System.Windows.Controls.Button
+                    {
+                        Content = "Uninstall", Style = (Style)FindResource("SecondaryButton"),
+                        Padding = new Thickness(10, 4, 10, 4), Margin = new Thickness(6, 0, 0, 0), IsEnabled = !busy
+                    };
+                    remove.Click += (_, _) =>
+                    {
+                        if (LocBox.Show(win, $"Uninstall {runtime.Label}?", "Uninstall runtime",
+                                MessageBoxButton.YesNo, MessageBoxImage.Warning) != MessageBoxResult.Yes) return;
+                        try
+                        {
+                            if (key == MfgKey) RuntimeUninstall.TryDeleteFile(LmbService.MfgPath);
+                            else if (key == DlssNeuralRendering.Key)
+                            {
+                                var nrDir = Path.Combine(LmbService.BinDir, "dlssnr");
+                                if (Directory.Exists(nrDir)) Directory.Delete(nrDir, recursive: true);
+                            }
+                            else RuntimeUninstall.Remove(LmbService.BinDir, key, marker);
+                            status.Text = $"Removed {runtime.Label}.";
+                        }
+                        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+                        {
+                            status.Text = $"Could not remove {runtime.Label}: {ex.Message}";
+                        }
+                        Refresh();
+                    };
+                    System.Windows.Controls.Grid.SetColumn(remove, 3);
+                    grid.Children.Add(remove);
+                }
                 rows.Children.Add(grid);
             }
         }
 
-        downloadAll.Click += async (_, _) => await RunAsync(LmbRuntimes.Select(r => r.Key).Where(k => k != DlssNeuralRendering.Key).ToArray());
+        downloadAll.Click += async (_, _) => await RunAsync(LmbRuntimes.Select(r => r.Key)
+            .Where(k => k != DlssNeuralRendering.Key && !(RuntimeUninstall.IsRtx50 && k == MfgKey))
+            .ToArray());
         heap.Click += async (_, _) => await HeapAsync();
         ultimate.Click += (_, _) =>
         {
