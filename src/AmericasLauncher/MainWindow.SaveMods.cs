@@ -265,7 +265,7 @@ public partial class MainWindow
         return false;
     }
 
-    private bool DedicatedModsFolder(string folder)
+    private bool DedicatedModsFolder(string folder, bool portwatch = false)
     {
         var roots = new[] { VictoryHome(), VictoryBasedHome(), RunnerService.VodkaRootDirectory, CnfOriginalFolder,
             CnfCommunityFolder, LmbService.Root, CnfAmdFolder, CnfGimzzyFolder, MiniXsService.Dir };
@@ -275,7 +275,7 @@ public partial class MainWindow
             RunnerService.CustomCacheRoot, RunnerService.CustomRunnersRoot,
             Environment.GetEnvironmentVariable("VICTORY_DATA_DIR"), Environment.GetEnvironmentVariable("DARNER_DATA_DIR"),
             Environment.GetEnvironmentVariable("LARP_DATA_DIR"), Environment.GetEnvironmentVariable("LARP_MNK_BINDINGS") };
-        return ModsFolder.IsDedicated(folder, roots, protectedPaths.Concat(
+        return ModsFolder.IsDedicated(folder, portwatch ? roots.Append(RunnerService.VodkaRdnaRoot) : roots, protectedPaths.Concat(
                 _runnerRegistry.ProfilesWithSourceFolders.Select(RunnerService.SourceDir).Concat(StoragePaths.ProtectedFolders())));
     }
 

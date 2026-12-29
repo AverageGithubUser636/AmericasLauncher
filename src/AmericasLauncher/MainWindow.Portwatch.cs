@@ -98,7 +98,7 @@ public partial class MainWindow
             }
             // Darner and ReVIctory can live in the game directory while their mods live in AppData.
             bool plugins = !Protected(Path.Combine(bin, "plugins")) && !Protected(Path.Combine(bin, "scripts"));
-            if (folder != null && (Protected(folder) || !DedicatedModsFolder(folder))) folder = null;
+            if (folder != null && (Protected(folder) || !DedicatedModsFolder(folder, portwatch: true))) folder = null;
             if (folder == null && (!plugins || !File.Exists(Path.Combine(bin, "vise.ini")) ||
                 !File.Exists(Path.Combine(bin, "vise_core.dll")))) return;
             runners.Add(new(build, name, exe, folder, plugins));
@@ -124,6 +124,14 @@ public partial class MainWindow
             if (option != null && !string.Equals(folder, VodkaOptionPath(vodka, option), StringComparison.OrdinalIgnoreCase))
                 folder = null;
             AddProfile(vodka, "vodka", folder);
+        }
+        if (RuntimeVodkaRdnaProfile() is { } rdna)
+        {
+            string? folder = RunnerService.SeparateModsFolder(rdna);
+            var option = VodkaOption(rdna, "LARP_MODS_DIR");
+            if (option != null && !string.Equals(folder, VodkaOptionPath(rdna, option), StringComparison.OrdinalIgnoreCase))
+                folder = null;
+            AddProfile(rdna, RunnerIds.VodkaRdna, folder);
         }
         if (RuntimeVodkaContinuedProfile() is { } continued)
             AddProfile(continued, "vodka-continued", RunnerService.VodkaModsFor(continued));

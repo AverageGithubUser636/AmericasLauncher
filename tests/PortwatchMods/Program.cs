@@ -5,6 +5,48 @@ using System.Security.Cryptography;
 using System.Text.Json;
 using AmericasLauncher.Services;
 
+using AmericasLauncher;
+using AmericasLauncher.Models;
+using System.Reflection;
+using System.Runtime.CompilerServices;
+
+static void CheckRdnaPicker()
+{
+    var tmp = Directory.CreateTempSubdirectory("rdna-picker-");
+    var previous = RunnerService.CustomRunnersRoot;
+    try
+    {
+        RunnerService.CustomRunnersRoot = tmp.FullName;
+        using var reader = new StreamReader(typeof(ConfigService).Assembly.GetManifestResourceStream("Data/runners.json")!);
+        var registry = new RunnerRegistry(ConfigService.ParseRunners(reader.ReadToEnd())!);
+        var window = RuntimeHelpers.GetUninitializedObject(typeof(MainWindow));
+        const BindingFlags flags = BindingFlags.Instance | BindingFlags.NonPublic;
+        void Set(string field, object value) => typeof(MainWindow).GetField(field, flags)!.SetValue(window, value);
+        Set("_config", new AppConfig { UseRecommended = false });
+        Set("_profiles", registry.ConfiguredProfiles);
+        Set("_runnerRegistry", registry);
+        Set("_launchStore", LaunchOptionsStore.Load(Path.Combine(tmp.FullName, "options.json")));
+        var exe = Path.Combine(tmp.FullName, "sources", "vodka-rdna", "target", "release", "vodka.exe");
+        Directory.CreateDirectory(Path.GetDirectoryName(exe)!);
+        File.WriteAllText(exe, "");
+        var method = typeof(MainWindow).GetMethod("PortwatchRunners", flags)!;
+        IEnumerable<PortwatchRunner> Pick() => ((IEnumerable<PortwatchRunner>)method.Invoke(window, null)!).Where(r => r.Build == "vodka-rdna");
+        var rdna = Pick().Single();
+        var expected = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "app.vglalala.vodka-rdna", "mods");
+        if (rdna.Name != "Vodka-RDNA" || rdna.Exe != exe || rdna.Mods != expected || rdna.Destination("Example.dll") != Path.Combine(expected, "Example.dll"))
+            throw new Exception($"Incorrect RDNA destination {rdna}");
+        File.Delete(exe);
+        if (Pick().Any()) throw new Exception("Missing RDNA executable listed");
+        Console.WriteLine($"Portwatch picker verified: {rdna.Name} => {expected}");
+    }
+    finally
+    {
+        RunnerService.CustomRunnersRoot = previous;
+        tmp.Delete(true);
+    }
+}
+CheckRdnaPicker();
+
 int checks = 0;
 void Check(bool ok, string message)
 {
