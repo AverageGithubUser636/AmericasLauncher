@@ -108,8 +108,8 @@ internal static class RunnerRegistryChecks
                 if (window.InstallerFor(profile, method).PrepareSetup == null)
                     throw new Exception($"Quick Play offers '{card.RunnerId}' but New Setup cannot install it using {method}.");
         }
-        // Suspect and the other dedicated downloads have no New Setup dialog and must not be offered.
-        CheckIds("runners with their own New Setup dialog", [RunnerIds.Darner, RunnerIds.MiniXs], separate);
+        // Darner, MiniXS and Tequila handle Quick Play setup separately.
+        CheckIds("runners with their own New Setup dialog", [RunnerIds.Darner, RunnerIds.MiniXs, RunnerIds.Tequila], separate);
     }
 
     private static void CheckShortcutArguments(RunnerRegistry registry)
