@@ -348,14 +348,4 @@ public partial class MainWindow
         catch { }
         return total;
     }
-
-    private static string FormatBytes(long bytes)
-    {
-        if (bytes < 1024) return $"{bytes} B";
-        double kb = bytes / 1024.0;
-        if (kb < 1024) return $"{kb:0.0} KB";
-        double mb = kb / 1024.0;
-        if (mb < 1024) return $"{mb:0.0} MB";
-        return $"{mb / 1024.0:0.00} GB";
-    }
 }
