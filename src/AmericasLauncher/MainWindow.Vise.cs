@@ -186,15 +186,37 @@ public partial class MainWindow
     {
         Directory.CreateDirectory(MenyooService.LogDir);
         var log = Path.Combine(MenyooService.LogDir, $"{logName}-{DateTime.Now:yyyyMMdd-HHmmss}.log");
-        var psi = new ProcessStartInfo(script)
+        var ps1 = Path.ChangeExtension(script, ".ps1");
+        ProcessStartInfo psi;
+        if (File.Exists(ps1))
         {
-            UseShellExecute = false,
-            CreateNoWindow = true,
-            RedirectStandardOutput = true,
-            RedirectStandardError = true,
-            WorkingDirectory = Path.GetDirectoryName(script)!
-        };
-        foreach (var a in args) psi.ArgumentList.Add(a);
+            psi = new ProcessStartInfo("powershell.exe")
+            {
+                UseShellExecute = false,
+                CreateNoWindow = true,
+                RedirectStandardOutput = true,
+                RedirectStandardError = true,
+                WorkingDirectory = Path.GetDirectoryName(script)!
+            };
+            psi.ArgumentList.Add("-NoProfile");
+            psi.ArgumentList.Add("-ExecutionPolicy");
+            psi.ArgumentList.Add("Bypass");
+            psi.ArgumentList.Add("-File");
+            psi.ArgumentList.Add(ps1);
+            foreach (var a in args) psi.ArgumentList.Add(a);
+        }
+        else
+        {
+            psi = new ProcessStartInfo(script)
+            {
+                UseShellExecute = false,
+                CreateNoWindow = true,
+                RedirectStandardOutput = true,
+                RedirectStandardError = true,
+                WorkingDirectory = Path.GetDirectoryName(script)!
+            };
+            foreach (var a in args) psi.ArgumentList.Add(a);
+        }
         using var proc = Process.Start(psi) ?? throw new InvalidOperationException("the VISE installer did not start.");
         var stdout = proc.StandardOutput.ReadToEndAsync();
         var stderr = proc.StandardError.ReadToEndAsync();
