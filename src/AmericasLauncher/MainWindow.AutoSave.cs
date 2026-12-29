@@ -106,6 +106,26 @@ public partial class MainWindow
         };
     }
 
+    private bool IsAutoSaveRunnerInstalled(string id) => id switch
+    {
+        RunnerIds.Darner => DarnerInstalled,
+        RunnerIds.Vodka => RuntimeVodkaProfile() is { } v && RunnerInstalled(v),
+        RunnerIds.VodkaRdna => RuntimeVodkaRdnaProfile() is { } vr && RunnerInstalled(vr),
+        RunnerIds.VodkaContinued => RuntimeVodkaContinuedProfile() is { } vc && RunnerInstalled(vc),
+        RunnerIds.Tequila => TequilaService.IsInstalled,
+        RunnerIds.Coroq => CoroqService.IsInstalled,
+        RunnerIds.Suspect => SuspectPackage.IsInstalled(false) || SuspectPackage.IsInstalled(true),
+        RunnerIds.ReVictory => !string.IsNullOrWhiteSpace(_config.ReVIctoryFolder) && File.Exists(Path.Combine(_config.ReVIctoryFolder, "victory.exe")),
+        RunnerIds.MiniXs => !string.IsNullOrWhiteSpace(MiniXsService.Exe) && File.Exists(MiniXsService.Exe),
+        RunnerIds.Bogdy => File.Exists(BogdyPackage.ExePathFor(RunnerService.BogdyNvidia)),
+        RunnerIds.Lmb => LmbService.IsInstalled,
+        RunnerIds.CnfOriginal => File.Exists(Path.Combine(CnfOriginalFolder, "bin", "larp.exe")),
+        RunnerIds.CnfCommunity => File.Exists(Path.Combine(CnfCommunityFolder, "bin", "larp.exe")),
+        RunnerIds.CnfAmd => File.Exists(Path.Combine(CnfAmdFolder, "bin", "larp.exe")),
+        RunnerIds.CnfGimzzy => File.Exists(Path.Combine(CnfGimzzyFolder, "bin", "larp.exe")),
+        _ => false,
+    };
+
     private static string AutoSaveBackupPath(string saves) =>
         Path.Combine(Path.GetDirectoryName(saves)!, AutoSaveBackupName);
 
@@ -223,9 +243,16 @@ public partial class MainWindow
             return;
         }
 
+        var installedRunners = AutoSaveRunners.Where(r => IsAutoSaveRunnerInstalled(r.Id)).ToList();
+        if (installedRunners.Count == 0)
+        {
+            LocBox.Show("No runners are installed yet. Install a runner first.", "Auto Save", MessageBoxButton.OK, MessageBoxImage.Information);
+            return;
+        }
+
         var ok = new Button { Content = "Install", Style = (Style)FindResource("PatriotBlueButton"), Padding = new Thickness(18, 8, 18, 8), IsDefault = true };
         var cancel = new Button { Content = "Cancel", Style = (Style)FindResource("SecondaryButton"), Padding = new Thickness(18, 8, 18, 8), IsCancel = true };
-        var choices = AutoSaveRunners.Select(runner => (Runner: runner, Box: new CheckBox
+        var choices = installedRunners.Select(runner => (Runner: runner, Box: new CheckBox
         {
             Content = runner.Title,
             IsChecked = runner.Id == RunnerIds.Darner,
