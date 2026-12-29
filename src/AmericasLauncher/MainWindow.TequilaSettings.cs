@@ -1,14 +1,16 @@
-using System;
-using System.Collections.Generic;
+// SPDX-License-Identifier: GPL-2.0-only
+using System.Diagnostics;
 using System.IO;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using AmericasLauncher.Services;
 
 namespace AmericasLauncher;
 
-/// <summary>Tequila's Game Settings: the start options AL passes to tequila.exe, and the graphics options of settings.ini.</summary>
+/// <summary>
+/// Modern, compact, single-screen Game Settings dialog for Tequila (matching Suspect and Vodka Continued).
+/// Edits start options in TequilaService state and graphics options in data\7952987A\settings.ini.
+/// </summary>
 public partial class MainWindow
 {
     private void TequilaGameSettings_Click(object sender, RoutedEventArgs e) => ShowTequilaGameSettings();
@@ -17,123 +19,222 @@ public partial class MainWindow
 
     private void ShowTequilaGameSettings()
     {
-        // First, so that the settings of the old Tequila are copied over before this window reads or writes them.
         try { TequilaService.PrepareFolder(); }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { TequilaLog("ERROR: " + ex.Message); }
 
         var state = TequilaService.LoadState();
         var values = TequilaSettings.Load();
+        var path = TequilaSettings.SettingsPath;
 
-        static string Label(string value) => value switch
+        static string Nice(string value) => value switch
         {
             "default" => "Default",
             "dlss" => "DLSS", "fsr" => "FSR", "xess" => "XeSS",
             "series-s" => "Series S", "series-x" => "Series X",
+            "on" => "On", "off" => "Off", "boost" => "Boost",
             _ => value.Length > 0 && char.IsLetter(value[0]) ? char.ToUpperInvariant(value[0]) + value[1..] : value,
         };
 
         ComboBox Combo(string[] choices, string current)
         {
-            var combo = new ComboBox { Width = 220, HorizontalAlignment = HorizontalAlignment.Left };
-            foreach (var choice in choices) combo.Items.Add(new ComboBoxItem { Content = Label(choice), Tag = choice });
-            combo.SelectedIndex = Math.Max(0, Array.IndexOf(choices, current));
-            return combo;
+            var box = new ComboBox
+            {
+                Style = (Style)FindResource("ModernComboBox"),
+                MinWidth = 195,
+                Padding = new Thickness(10, 4, 10, 4),
+                HorizontalAlignment = HorizontalAlignment.Right,
+            };
+            foreach (var c in choices) box.Items.Add(new ComboBoxItem { Content = Nice(c), Tag = c });
+            var idx = Array.FindIndex(choices, c => string.Equals(c, current, StringComparison.OrdinalIgnoreCase));
+            box.SelectedIndex = Math.Max(0, idx);
+            return box;
         }
-        static string Chosen(ComboBox combo) => (string)((ComboBoxItem)combo.SelectedItem).Tag;
+        static string Chosen(ComboBox box) => (string)((ComboBoxItem)box.SelectedItem).Tag;
 
-        UIElement Row(string label, ComboBox combo)
+        UIElement Row(string label, FrameworkElement control)
         {
-            var row = new Grid { Margin = new Thickness(0, 4, 0, 4) };
-            row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(150) });
+            var row = new Grid { Margin = new Thickness(0, 2, 0, 2) };
             row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+            row.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
             row.Children.Add(new TextBlock
             {
-                Text = label, FontSize = 13, VerticalAlignment = VerticalAlignment.Center,
-                Foreground = ThemeBrushes.Get("Text.Body"), TextWrapping = TextWrapping.Wrap,
+                Text = label,
+                FontSize = 12.5,
+                VerticalAlignment = VerticalAlignment.Center,
+                Foreground = ThemeBrushes.Get("Text.Body"),
+                Margin = new Thickness(0, 0, 10, 0),
             });
-            Grid.SetColumn(combo, 1);
-            row.Children.Add(combo);
+            Grid.SetColumn(control, 1);
+            row.Children.Add(control);
             return row;
         }
 
-        TextBlock Header(string text) => new()
+        Border Section(string title, string subtitle, UIElement content)
         {
-            Text = text, FontSize = 14, FontWeight = FontWeights.SemiBold,
-            Foreground = ThemeBrushes.Get("Text.Heading"), Margin = new Thickness(0, 0, 0, 8),
-        };
-
-        CheckBox Check(string text, bool value) => new() { Content = text, IsChecked = value, Margin = new Thickness(0, 6, 0, 0) };
-
-        var console = Combo(new[] { "series-s", "series-x" }, state.SeriesS ? "series-s" : "series-x");
-        var resolution = Combo(TequilaSettings.Resolutions, state.Resolution);
-        var native = Check("Experimental: Native PC renderer", state.Native);
-        native.ToolTip = "Makes a Windows version of the game from your copy. The first start needs 7.5 GB and can take half an hour or more.";
-        var skipIntro = Check("Skip intro", state.SkipIntro);
-        var vsync = Check("VSync", state.Vsync);
-        var overlay = Check("Performance overlay", state.PerfOverlay);
-        var trophies = Check("Trophies", state.Trophies);
-        var weather = Check("Dynamic weather fix", state.WeatherFix);
-        var ultimate = Check("DLC: Ultimate Edition", state.UltimateEdition);
-        var viceCity = Check("DLC: Vice City Pack", state.ViceCityPack);
-
-        var left = new StackPanel { Margin = new Thickness(0, 0, 20, 0) };
-        left.Children.Add(Header("Start options"));
-        left.Children.Add(Row("Console", console));
-        left.Children.Add(Row("Resolution", resolution));
-        foreach (var box in new[] { native, skipIntro, vsync, overlay, trophies, weather, ultimate, viceCity }) left.Children.Add(box);
-
-        var right = new StackPanel();
-        right.Children.Add(Header("Graphics"));
-        var combos = new Dictionary<string, ComboBox>();
-        foreach (var field in TequilaSettings.Fields)
-        {
-            combos[field.Id] = Combo(field.Choices, values.GetValueOrDefault(field.Id, TequilaSettings.Default));
-            right.Children.Add(Row(field.Label, combos[field.Id]));
+            var stack = new StackPanel();
+            stack.Children.Add(new TextBlock
+            {
+                Text = title,
+                FontSize = 13.5,
+                FontWeight = FontWeights.SemiBold,
+                Foreground = ThemeBrushes.Get("Text.Heading"),
+            });
+            stack.Children.Add(new TextBlock
+            {
+                Text = subtitle,
+                FontSize = 11,
+                Foreground = ThemeBrushes.Get("Text.Muted"),
+                Margin = new Thickness(0, 1, 0, 6),
+            });
+            stack.Children.Add(content);
+            return new Border
+            {
+                Background = ThemeBrushes.Get("Surface.Field"),
+                BorderBrush = ThemeBrushes.Get("Border.Card"),
+                BorderThickness = new Thickness(1),
+                CornerRadius = new CornerRadius(10),
+                Padding = new Thickness(14, 10, 14, 10),
+                Margin = new Thickness(0, 0, 0, 10),
+                Child = stack,
+            };
         }
 
-        var columns = new Grid();
-        columns.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
-        columns.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
-        Grid.SetColumn(right, 1);
-        columns.Children.Add(left);
-        columns.Children.Add(right);
+        CheckBox Toggle(string text, bool isChecked) => new()
+        {
+            Content = text,
+            IsChecked = isChecked,
+            FontSize = 12.5,
+            Foreground = ThemeBrushes.Get("Text.Body"),
+            Margin = new Thickness(0, 3, 18, 3),
+        };
+
+        var consoleBox = Combo(["series-s", "series-x"], state.SeriesS ? "series-s" : "series-x");
+        var resBox = Combo(TequilaSettings.Resolutions, state.Resolution);
+
+        var combos = new Dictionary<string, ComboBox>();
+        var leftStack = new StackPanel();
+        leftStack.Children.Add(Row("Console", consoleBox));
+        leftStack.Children.Add(Row("Resolution", resBox));
+
+        var rightStack = new StackPanel();
+        var fields = TequilaSettings.Fields;
+        for (var i = 0; i < fields.Length; i++)
+        {
+            var f = fields[i];
+            var box = Combo(f.Choices, values.GetValueOrDefault(f.Id, TequilaSettings.Default));
+            combos[f.Id] = box;
+            (i < 5 ? leftStack : rightStack).Children.Add(Row(f.Label, box));
+        }
+
+        var native = Toggle("Experimental: Native PC renderer", state.Native);
+        native.ToolTip = "Makes a Windows version of the game from your copy. The first start needs 7.5 GB and can take half an hour or more.";
+        var skipIntro = Toggle("Skip intro", state.SkipIntro);
+        var vsync = Toggle("VSync", state.Vsync);
+        var overlay = Toggle("Performance overlay", state.PerfOverlay);
+        var trophies = Toggle("Trophies", state.Trophies);
+        var weather = Toggle("Dynamic weather fix", state.WeatherFix);
+        var ultimate = Toggle("DLC: Ultimate Edition", state.UltimateEdition);
+        var viceCity = Toggle("DLC: Vice City Pack", state.ViceCityPack);
+
+        var toggleWrap = new WrapPanel { Margin = new Thickness(0, 2, 0, 0) };
+        foreach (var t in new[] { native, skipIntro, vsync, overlay, trophies, weather, ultimate, viceCity })
+            toggleWrap.Children.Add(t);
+
+        var cols = new Grid();
+        cols.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+        cols.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(12) });
+        cols.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+
+        var leftCard = Section("Display & Upscaling", "Console, resolution, upscaler and frame generation.", leftStack);
+        var rightCard = Section("Performance & Picture", "Frame-rate cap, Reflex, window mode and effects.", rightStack);
+        Grid.SetColumn(rightCard, 2);
+        cols.Children.Add(leftCard);
+        cols.Children.Add(rightCard);
+
+        var featuresCard = Section("Start Options & DLC", "Native PC renderer, gameplay toggles, and DLC options (LARP_OWNED).", toggleWrap);
+
+        var header = new StackPanel { Margin = new Thickness(0, 0, 0, 10) };
+        header.Children.Add(new TextBlock
+        {
+            Text = "Tequila — Game Settings",
+            FontSize = 17,
+            FontWeight = FontWeights.SemiBold,
+            Foreground = ThemeBrushes.Get("Text.Heading"),
+        });
+        header.Children.Add(new TextBlock
+        {
+            Text = path,
+            FontSize = 11,
+            Foreground = ThemeBrushes.Get("Text.Muted"),
+            Margin = new Thickness(0, 2, 0, 0),
+            TextTrimming = TextTrimming.CharacterEllipsis,
+        });
 
         var status = new TextBlock
         {
-            TextWrapping = TextWrapping.Wrap, FontSize = 12, Margin = new Thickness(0, 12, 0, 0),
+            TextWrapping = TextWrapping.Wrap,
+            FontSize = 11.5,
             Foreground = ThemeBrushes.Get("Text.Muted"),
-            Text = "Changes apply the next time the game starts. More options are in Tequila Launcher.",
+            Text = "Changes apply the next time the game starts. You can change other settings in-game by pressing F10.",
         };
-        Button Dock(string text) => new()
-        {
-            Content = text, Style = (Style)FindResource("SecondaryButton"),
-            Padding = new Thickness(18, 6, 18, 7), Margin = new Thickness(0, 14, 10, 0),
-        };
-        var save = Dock("Save");
-        save.IsDefault = true;
-        var heap = Dock("Set NVIDIA shader heap");
-        var close = Dock("Close");
-        close.IsCancel = true;
 
-        var window = new Window
-        {
-            Title = "Tequila game settings",
-            Owner = this,
-            Width = 860,
-            SizeToContent = SizeToContent.Height,
-            ResizeMode = ResizeMode.NoResize,
-            WindowStartupLocation = WindowStartupLocation.CenterOwner,
-            Background = ThemeBrushes.Get("Surface.Card"),
-        };
-        ThemeService.ApplyWindowTheme(window);
+        var root = new StackPanel { Margin = new Thickness(18, 12, 18, 6) };
+        root.Children.Add(header);
+        root.Children.Add(cols);
+        root.Children.Add(featuresCard);
+        root.Children.Add(status);
 
-        save.Click += (_, _) =>
+        var heapBtn = new Button { Content = "Nvidia Shader Heap", Style = (Style)FindResource("SecondaryButton"), Padding = new Thickness(14, 7, 14, 7), Margin = new Thickness(0, 0, 8, 0) };
+        var openBtn = new Button { Content = "Open settings.ini", Style = (Style)FindResource("SecondaryButton"), Padding = new Thickness(14, 7, 14, 7), Margin = new Thickness(0, 0, 8, 0) };
+        var saveBtn = new Button { Content = "Save", Style = (Style)FindResource("PatriotBlueButton"), Padding = new Thickness(20, 7, 20, 7), Margin = new Thickness(0, 0, 8, 0), IsDefault = true };
+        var closeBtn = new Button { Content = "Close", Style = (Style)FindResource("SecondaryButton"), Padding = new Thickness(16, 7, 16, 7), IsCancel = true };
+
+        var footer = new DockPanel { LastChildFill = false, Margin = new Thickness(0, 6, 0, 0) };
+        DockPanel.SetDock(heapBtn, Dock.Left);
+        DockPanel.SetDock(openBtn, Dock.Left);
+        footer.Children.Add(heapBtn);
+        footer.Children.Add(openBtn);
+        DockPanel.SetDock(closeBtn, Dock.Right);
+        DockPanel.SetDock(saveBtn, Dock.Right);
+        footer.Children.Add(closeBtn);
+        footer.Children.Add(saveBtn);
+
+        var window = NewDialog("Tequila — Game Settings", 960, 620);
+        window.SizeToContent = SizeToContent.Height;
+        var outer = new DockPanel { Margin = new Thickness(18, 0, 18, 14) };
+        DockPanel.SetDock(footer, Dock.Bottom);
+        outer.Children.Add(footer);
+        outer.Children.Add(root);
+        window.Content = outer;
+
+        heapBtn.Click += async (_, _) =>
+        {
+            heapBtn.IsEnabled = false;
+            try { status.Text = await SetTequilaShaderHeapAsync(); }
+            finally { heapBtn.IsEnabled = true; }
+        };
+
+        openBtn.Click += (_, _) =>
+        {
+            try
+            {
+                if (!File.Exists(path))
+                {
+                    status.Text = "settings.ini does not exist yet. Start Tequila once or click Save to create it.";
+                    return;
+                }
+                Process.Start(new ProcessStartInfo("notepad.exe", $"\"{path}\"") { UseShellExecute = true });
+            }
+            catch (Exception ex) { status.Text = "Could not open file: " + ex.Message; }
+        };
+
+        saveBtn.Click += (_, _) =>
         {
             try
             {
                 var next = TequilaService.LoadState();
-                next.SeriesS = Chosen(console) == "series-s";
-                next.Resolution = Chosen(resolution);
+                next.SeriesS = Chosen(consoleBox) == "series-s";
+                next.Resolution = Chosen(resBox);
                 next.Native = native.IsChecked == true;
                 next.SkipIntro = skipIntro.IsChecked == true;
                 next.Vsync = vsync.IsChecked == true;
@@ -143,11 +244,11 @@ public partial class MainWindow
                 next.UltimateEdition = ultimate.IsChecked == true;
                 next.ViceCityPack = viceCity.IsChecked == true;
                 TequilaService.SaveState(next);
+
                 var changes = new Dictionary<string, string>();
-                foreach (var (id, combo) in combos)
+                foreach (var (id, box) in combos)
                 {
-                    // An untouched box keeps the file's line, also a value this list does not have.
-                    var chosen = Chosen(combo);
+                    var chosen = Chosen(box);
                     var before = values.GetValueOrDefault(id, TequilaSettings.Default);
                     if (chosen != before && !(chosen == TequilaSettings.Default && Array.IndexOf(Array.Find(TequilaSettings.Fields, f => f.Id == id)!.Choices, before) < 0))
                         changes[id] = chosen;
@@ -160,53 +261,35 @@ public partial class MainWindow
                 status.Text = "Could not save: " + ex.Message;
             }
         };
-        heap.Click += async (_, _) => status.Text = await SetTequilaShaderHeapAsync();
-        close.Click += (_, _) => window.Close();
 
-        window.Content = new ScrollViewer
-        {
-            MaxHeight = 800,
-            VerticalScrollBarVisibility = ScrollBarVisibility.Auto,
-            Content = new StackPanel
-            {
-                Margin = new Thickness(20),
-                Children =
-                {
-                    columns, status,
-                    new StackPanel { Orientation = Orientation.Horizontal, Children = { save, heap, close } },
-                },
-            },
-        };
+        closeBtn.Click += (_, _) => window.Close();
         window.ShowDialog();
     }
 
-    /// <summary>tequila.exe nvprofile with administrator permission: it puts NVIDIA's shader heap setting into its driver profile.</summary>
-    private static async Task<string> SetTequilaShaderHeapAsync()
+    /// <summary>Runs tequila.exe's own nvprofile command, asking Windows for administrator rights when needed.</summary>
+    private async Task<string> SetTequilaShaderHeapAsync()
     {
         if (!TequilaService.IsInstalled) return "Install Tequila first.";
-        var start = new System.Diagnostics.ProcessStartInfo(TequilaService.EngineExe, "nvprofile")
-        {
-            UseShellExecute = true,
-            Verb = "runas",
-            WorkingDirectory = TequilaService.Dir,
-            WindowStyle = System.Diagnostics.ProcessWindowStyle.Hidden,
-        };
+        if (_tqRunning) return "Close the game before changing the NVIDIA shader heap.";
         try
         {
-            using var process = System.Diagnostics.Process.Start(start);
-            if (process == null) return "tequila.exe could not be started.";
-            await Task.Run(() => process.WaitForExit(30000));
-            if (!process.HasExited) return "tequila.exe did not finish.";
-            return process.ExitCode switch
+            var code = await ProcessRunner.RunAsync(TequilaService.EngineExe, "nvprofile",
+                TequilaService.Dir, line => TequilaLog(line), CancellationToken.None);
+            if (code == 0) return "NVIDIA shader heap updated.";
+            var start = new ProcessStartInfo(TequilaService.EngineExe, "nvprofile")
             {
-                0 => "The NVIDIA shader heap is set. It applies the next time the game starts.",
-                3 => "There is nothing to set on this PC.",
-                var code => $"The shader heap was not set (exit code {code}).",
+                WorkingDirectory = TequilaService.Dir,
+                UseShellExecute = true,
+                Verb = "runas",
             };
+            using var proc = Process.Start(start);
+            if (proc == null) return "Could not start tequila.exe.";
+            await proc.WaitForExitAsync();
+            return proc.ExitCode == 0 ? "NVIDIA shader heap updated." : $"nvprofile exited with code {proc.ExitCode}.";
         }
-        catch (System.ComponentModel.Win32Exception)
+        catch (Exception ex)
         {
-            return "Administrator permission was cancelled or failed.";
+            return "Could not set NVIDIA shader heap: " + ex.Message;
         }
     }
 }

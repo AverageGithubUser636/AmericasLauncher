@@ -285,7 +285,7 @@ public partial class MainWindow
             TextWrapping = TextWrapping.Wrap,
             FontSize = 11.5,
             Foreground = ThemeBrushes.Get("Text.Muted"),
-            Text = "Changes apply to settings.ini. Resolution and CVV apply on next start.",
+            Text = "Changes apply to settings.ini. Resolution and CVV apply on next start. You can change other settings in-game by pressing F10.",
         };
 
         var root = new StackPanel { Margin = new Thickness(18, 12, 18, 6) };
