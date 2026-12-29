@@ -3119,7 +3119,7 @@
                                     <WrapPanel ItemWidth="280">
                                     <RadioButton x:Name="ModPickAutoIndicators" GroupName="ModPicks" Style="{StaticResource ModPickCard}" Checked="ModPick_Checked">
                                         <DockPanel>
-                                            <Border DockPanel.Dock="Right" Background="{DynamicResource Badge.InfoSurface}" CornerRadius="4" Padding="6,1" Margin="8,0,0,0" VerticalAlignment="Center">
+                                            <Border Tag="new:mod:autoindicators" DockPanel.Dock="Right" Background="{DynamicResource Badge.InfoSurface}" CornerRadius="4" Padding="6,1" Margin="8,0,0,0" VerticalAlignment="Center">
                                                 <TextBlock Text="New" FontSize="{StaticResource Type.Caption}" FontWeight="SemiBold" Foreground="{DynamicResource Badge.InfoText}"/>
                                             </Border>
                                             <Border DockPanel.Dock="Left" Style="{StaticResource ModTile}" Background="{StaticResource Mod.PcFixes}"><TextBlock Text="&#xE804;" Style="{StaticResource ModTileGlyph}"/></Border>
@@ -3131,7 +3131,7 @@
                                     </RadioButton>
                                     <RadioButton x:Name="ModPickImmersiveLights" GroupName="ModPicks" Style="{StaticResource ModPickCard}" Checked="ModPick_Checked">
                                         <DockPanel>
-                                            <Border DockPanel.Dock="Right" Background="{DynamicResource Badge.InfoSurface}" CornerRadius="4" Padding="6,1" Margin="8,0,0,0" VerticalAlignment="Center">
+                                            <Border Tag="new:mod:immersivelights" DockPanel.Dock="Right" Background="{DynamicResource Badge.InfoSurface}" CornerRadius="4" Padding="6,1" Margin="8,0,0,0" VerticalAlignment="Center">
                                                 <TextBlock Text="New" FontSize="{StaticResource Type.Caption}" FontWeight="SemiBold" Foreground="{DynamicResource Badge.InfoText}"/>
                                             </Border>
                                             <Border DockPanel.Dock="Left" Style="{StaticResource ModTile}" Background="{StaticResource Mod.PcFixes}"><TextBlock Text="&#xE706;" Style="{StaticResource ModTileGlyph}"/></Border>
@@ -3143,7 +3143,7 @@
                                     </RadioButton>
                                     <RadioButton x:Name="ModPickRadioVolume" GroupName="ModPicks" Style="{StaticResource ModPickCard}" Checked="ModPick_Checked">
                                         <DockPanel>
-                                            <Border DockPanel.Dock="Right" Background="{DynamicResource Badge.InfoSurface}" CornerRadius="4" Padding="6,1" Margin="8,0,0,0" VerticalAlignment="Center">
+                                            <Border Tag="new:mod:radiovolume" DockPanel.Dock="Right" Background="{DynamicResource Badge.InfoSurface}" CornerRadius="4" Padding="6,1" Margin="8,0,0,0" VerticalAlignment="Center">
                                                 <TextBlock Text="New" FontSize="{StaticResource Type.Caption}" FontWeight="SemiBold" Foreground="{DynamicResource Badge.InfoText}"/>
                                             </Border>
                                             <Border DockPanel.Dock="Left" Style="{StaticResource ModTile}" Background="{StaticResource Mod.PcFixes}"><TextBlock Text="&#xE767;" Style="{StaticResource ModTileGlyph}"/></Border>
@@ -3155,7 +3155,7 @@
                                     </RadioButton>
                                     <RadioButton x:Name="ModPickRealisticDamage" GroupName="ModPicks" Style="{StaticResource ModPickCard}" Checked="ModPick_Checked">
                                         <DockPanel>
-                                            <Border DockPanel.Dock="Right" Background="{DynamicResource Badge.InfoSurface}" CornerRadius="4" Padding="6,1" Margin="8,0,0,0" VerticalAlignment="Center">
+                                            <Border Tag="new:mod:realisticdamage" DockPanel.Dock="Right" Background="{DynamicResource Badge.InfoSurface}" CornerRadius="4" Padding="6,1" Margin="8,0,0,0" VerticalAlignment="Center">
                                                 <TextBlock Text="New" FontSize="{StaticResource Type.Caption}" FontWeight="SemiBold" Foreground="{DynamicResource Badge.InfoText}"/>
                                             </Border>
                                             <Border DockPanel.Dock="Left" Style="{StaticResource ModTile}" Background="{StaticResource Mod.PcFixes}"><TextBlock Text="&#xE7BA;" Style="{StaticResource ModTileGlyph}"/></Border>
@@ -3167,7 +3167,7 @@
                                     </RadioButton>
                                     <RadioButton x:Name="ModPickViceNet" GroupName="ModPicks" Style="{StaticResource ModPickCard}" Checked="ModPick_Checked">
                                         <DockPanel>
-                                            <Border DockPanel.Dock="Right" Background="{DynamicResource Badge.InfoSurface}" CornerRadius="4" Padding="6,1" Margin="8,0,0,0" VerticalAlignment="Center">
+                                            <Border Tag="new:mod:vicenet" DockPanel.Dock="Right" Background="{DynamicResource Badge.InfoSurface}" CornerRadius="4" Padding="6,1" Margin="8,0,0,0" VerticalAlignment="Center">
                                                 <TextBlock Text="New" FontSize="{StaticResource Type.Caption}" FontWeight="SemiBold" Foreground="{DynamicResource Badge.InfoText}"/>
                                             </Border>
                                             <Border DockPanel.Dock="Left" Style="{StaticResource ModTile}" Background="{StaticResource Mod.PcFixes}"><TextBlock Text="&#xE8F2;" Style="{StaticResource ModTileGlyph}"/></Border>
@@ -3179,7 +3179,7 @@
                                     </RadioButton>
                                     <RadioButton x:Name="ModPickExtendedShops" GroupName="ModPicks" Style="{StaticResource ModPickCard}" Checked="ModPick_Checked">
                                         <DockPanel>
-                                            <Border DockPanel.Dock="Right" Background="{DynamicResource Badge.InfoSurface}" CornerRadius="4" Padding="6,1" Margin="8,0,0,0" VerticalAlignment="Center">
+                                            <Border Tag="new:mod:extendedshops" DockPanel.Dock="Right" Background="{DynamicResource Badge.InfoSurface}" CornerRadius="4" Padding="6,1" Margin="8,0,0,0" VerticalAlignment="Center">
                                                 <TextBlock Text="New" FontSize="{StaticResource Type.Caption}" FontWeight="SemiBold" Foreground="{DynamicResource Badge.InfoText}"/>
                                             </Border>
                                             <Border DockPanel.Dock="Left" Style="{StaticResource ModTile}" Background="{StaticResource Mod.PcFixes}"><TextBlock Text="&#xE719;" Style="{StaticResource ModTileGlyph}"/></Border>
@@ -3331,7 +3331,7 @@
                                     <WrapPanel ItemWidth="280">
                                     <RadioButton x:Name="ModPickViceHustling" GroupName="ModPicks" Style="{StaticResource ModPickCard}" Checked="ModPick_Checked">
                                         <DockPanel>
-                                            <Border DockPanel.Dock="Right" Background="{DynamicResource Badge.InfoSurface}" CornerRadius="4" Padding="6,1" Margin="8,0,0,0" VerticalAlignment="Center">
+                                            <Border Tag="new:mod:vicehustling" DockPanel.Dock="Right" Background="{DynamicResource Badge.InfoSurface}" CornerRadius="4" Padding="6,1" Margin="8,0,0,0" VerticalAlignment="Center">
                                                 <TextBlock Text="New" FontSize="{StaticResource Type.Caption}" FontWeight="SemiBold" Foreground="{DynamicResource Badge.InfoText}"/>
                                             </Border>
                                             <Border DockPanel.Dock="Left" Style="{StaticResource ModTile}" Background="{StaticResource Mod.PhoneApps}"><TextBlock Text="&#xE8C7;" Style="{StaticResource ModTileGlyph}"/></Border>
@@ -3343,7 +3343,7 @@
                                     </RadioButton>
                                     <RadioButton x:Name="ModPickMoreAppSlots" GroupName="ModPicks" Style="{StaticResource ModPickCard}" Checked="ModPick_Checked">
                                         <DockPanel>
-                                            <Border DockPanel.Dock="Right" Background="{DynamicResource Badge.InfoSurface}" CornerRadius="4" Padding="6,1" Margin="8,0,0,0" VerticalAlignment="Center">
+                                            <Border Tag="new:mod:moreappslots" DockPanel.Dock="Right" Background="{DynamicResource Badge.InfoSurface}" CornerRadius="4" Padding="6,1" Margin="8,0,0,0" VerticalAlignment="Center">
                                                 <TextBlock Text="New" FontSize="{StaticResource Type.Caption}" FontWeight="SemiBold" Foreground="{DynamicResource Badge.InfoText}"/>
                                             </Border>
                                             <Border DockPanel.Dock="Left" Style="{StaticResource ModTile}" Background="{StaticResource Mod.PhoneApps}"><TextBlock Text="&#xE80A;" Style="{StaticResource ModTileGlyph}"/></Border>
@@ -3355,7 +3355,7 @@
                                     </RadioButton>
                                     <RadioButton x:Name="ModPickDiscordPhoneApp" GroupName="ModPicks" Style="{StaticResource ModPickCard}" Checked="ModPick_Checked">
                                         <DockPanel>
-                                            <Border DockPanel.Dock="Right" Background="{DynamicResource Badge.InfoSurface}" CornerRadius="4" Padding="6,1" Margin="8,0,0,0" VerticalAlignment="Center">
+                                            <Border Tag="new:mod:discordphoneapp" DockPanel.Dock="Right" Background="{DynamicResource Badge.InfoSurface}" CornerRadius="4" Padding="6,1" Margin="8,0,0,0" VerticalAlignment="Center">
                                                 <TextBlock Text="New" FontSize="{StaticResource Type.Caption}" FontWeight="SemiBold" Foreground="{DynamicResource Badge.InfoText}"/>
                                             </Border>
                                             <Border DockPanel.Dock="Left" Style="{StaticResource ModTile}" Background="{StaticResource Mod.PhoneApps}"><TextBlock Text="&#xE8BD;" Style="{StaticResource ModTileGlyph}"/></Border>
@@ -3450,7 +3450,7 @@
                                     <WrapPanel ItemWidth="280">
                                     <RadioButton x:Name="ModPickViEmotes" GroupName="ModPicks" Style="{StaticResource ModPickCard}" Checked="ModPick_Checked">
                                         <DockPanel>
-                                            <Border DockPanel.Dock="Right" Background="{DynamicResource Badge.InfoSurface}" CornerRadius="4" Padding="6,1" Margin="8,0,0,0" VerticalAlignment="Center">
+                                            <Border Tag="new:mod:viemotes" DockPanel.Dock="Right" Background="{DynamicResource Badge.InfoSurface}" CornerRadius="4" Padding="6,1" Margin="8,0,0,0" VerticalAlignment="Center">
                                                 <TextBlock Text="New" FontSize="{StaticResource Type.Caption}" FontWeight="SemiBold" Foreground="{DynamicResource Badge.InfoText}"/>
                                             </Border>
                                             <Border DockPanel.Dock="Left" Style="{StaticResource ModTile}" Background="{StaticResource Mod.Fun}"><TextBlock Text="&#xE76E;" Style="{StaticResource ModTileGlyph}"/></Border>
