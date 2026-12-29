@@ -589,15 +589,12 @@
                                 </Border>
                             </DockPanel>
                         </RadioButton>
-                        <RadioButton x:Name="RuntimeNavButton" GroupName="Nav" IsEnabled="False"
+                        <RadioButton x:Name="RuntimeNavButton" GroupName="Nav"
                                      Style="{StaticResource NavRadioStyle}" HorizontalContentAlignment="Stretch"
                                      Checked="Nav_Checked">
                             <DockPanel>
                                 <TextBlock Style="{StaticResource NavIcon}" Margin="0" HorizontalAlignment="Left" Text="&#xE7FC;"/>
                                 <TextBlock Text="Runners" Margin="12,0,0,0" VerticalAlignment="Center"/>
-                                <Border Background="Transparent" CornerRadius="4" Padding="6,1" Margin="8,0,10,0" HorizontalAlignment="Right" VerticalAlignment="Center">
-                                    <TextBlock Text="Soon" FontSize="{StaticResource Type.Caption}" FontWeight="SemiBold" Foreground="{DynamicResource Text.Muted}"/>
-                                </Border>
                             </DockPanel>
                         </RadioButton>
                         <!-- Opens the download page in the browser (no page, so it is not in the Nav group) -->
@@ -2982,20 +2979,20 @@
 
 <!-- VIEW: MODS (Darner & Victory Based Runners in one page) -->
                 <ScrollViewer x:Name="RuntimeView" Visibility="Collapsed" Style="{StaticResource PageScroller}" PanningMode="VerticalOnly" VerticalScrollBarVisibility="Auto">
-                    <StackPanel Margin="0,0,0,16">
-                        <Grid Margin="0,0,0,24">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="Auto"/>
-                                <ColumnDefinition Width="*"/>
-                            </Grid.ColumnDefinitions>
-                            <TextBlock Text="Runtime" Style="{StaticResource PageTitle}" VerticalAlignment="Center"/>
-                            <TextBlock Grid.Column="1" TextWrapping="Wrap" Text="Not every runtime is required to run the game. You can download only the ones you need."
-                                       Foreground="{DynamicResource Status.Attention}" FontSize="13" VerticalAlignment="Center" Margin="16,0,0,0"/>
-                        </Grid>
-                        <!-- One row per runner (built in MainWindow.Runtime.cs) -->
-                        <Border Style="{StaticResource FolderListCard}">
-                            <StackPanel x:Name="RuntimePanel"/>
-                        </Border>
+                    <StackPanel Margin="0,0,0,20">
+                        <DockPanel Margin="0,0,18,18">
+                            <Button DockPanel.Dock="Right" Content="Refresh" Style="{StaticResource CompactSecondaryButton}" Padding="14,6,14,6" VerticalAlignment="Center" Click="RunnersPageRefresh_Click"/>
+                            <StackPanel>
+                                <TextBlock Text="Runners" Style="{StaticResource PageTitle}"/>
+                                <TextBlock Text="Manage installed runners, disk usage, cache/pipeline folders, and move locations." Style="{StaticResource PageNote}" Margin="0,4,0,0"/>
+                            </StackPanel>
+                        </DockPanel>
+                        <TextBlock x:Name="RunnersPageEmptyText" Visibility="Collapsed"
+                                   Text="No runners are installed yet. Install a runner on the Launch Game page first."
+                                   FontSize="{StaticResource Type.Body}" Foreground="{DynamicResource Text.Muted}" Margin="0,12,0,0"/>
+                        <WrapPanel x:Name="RunnersPageGrid"/>
+                        <!-- Hidden legacy RuntimePanel kept for MainWindow.Runtime.cs compatibility -->
+                        <StackPanel x:Name="RuntimePanel" Visibility="Collapsed"/>
                     </StackPanel>
                 </ScrollViewer>
                 <ScrollViewer x:Name="ModsView" Visibility="Collapsed" Margin="8,8,14,4" VerticalScrollBarVisibility="Disabled">
