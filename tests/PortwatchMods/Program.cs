@@ -14,10 +14,12 @@ static void CheckRdnaPicker()
 {
     var tmp = Directory.CreateTempSubdirectory("rdna-picker-");
     var previous = RunnerService.CustomRunnersRoot;
+    var previousVodkaInstall = RunnerService.VodkaInstallDir;
     try
     {
         var managed = Path.Combine(tmp.FullName, "managed");
         RunnerService.CustomRunnersRoot = managed;
+        RunnerService.VodkaInstallDir = Path.Combine(tmp.FullName, "vodka-release");
         using var reader = new StreamReader(typeof(ConfigService).Assembly.GetManifestResourceStream("Data/runners.json")!);
         var profiles = ConfigService.ParseRunners(reader.ReadToEnd())!.ToList();
         profiles.Single(p => p.Id == "vodka-rdna").Id = "Vodka-RDNA";
@@ -115,6 +117,7 @@ static void CheckRdnaPicker()
     finally
     {
         RunnerService.CustomRunnersRoot = previous;
+        RunnerService.VodkaInstallDir = previousVodkaInstall;
         tmp.Delete(true);
     }
 }
