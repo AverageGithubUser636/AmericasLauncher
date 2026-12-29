@@ -40,10 +40,21 @@ internal static class RunnerLogos
         catch (Exception) { /* already gone, or in use: nothing reads it any more */ }
 
         var files = cards.Select(card => (Card: card, File: FileFor(card))).ToList();
-        foreach (var (card, file) in files) Show(card, file, await Task.Run(() => ReadSaved(file)));
+        var needDownload = new List<(RunnerCard Card, string File)>();
+        foreach (var (card, file) in files)
+        {
+            if (ReadBundled(card.RunnerId) is { } bundled)
+            {
+                card.Logo = bundled;
+                continue;
+            }
+            Show(card, file, await Task.Run(() => ReadSaved(file)));
+            if (File.GetLastWriteTimeUtc(file) < DateTime.UtcNow.AddDays(-1))
+                needDownload.Add((card, file));
+        }
 
         // A missing file has a write time in 1601.
-        var stale = files.Where(f => File.GetLastWriteTimeUtc(f.File) < DateTime.UtcNow.AddDays(-1)).ToList();
+        var stale = needDownload;
         if (stale.Count == 0) return;
         try
         {
@@ -115,6 +126,15 @@ internal static class RunnerLogos
     // The repository is part of the name, so a custom runner never shows the picture of its previous one.
     private static string FileFor(RunnerCard card) => Path.Combine(Paths.Root, "runner-logos", Convert.ToHexString(
         SHA256.HashData(Encoding.UTF8.GetBytes($"{card.RunnerId}\n{card.Profile?.GitUrl}")))[..24]);
+
+    private static BitmapImage? ReadBundled(string runnerId)
+    {
+        using var stream = typeof(RunnerLogos).Assembly.GetManifestResourceStream($"logos/{runnerId}.png");
+        if (stream == null) return null;
+        using var ms = new MemoryStream();
+        stream.CopyTo(ms);
+        return Decode(ms.ToArray());
+    }
 
     private static BitmapImage? ReadSaved(string file)
     {
