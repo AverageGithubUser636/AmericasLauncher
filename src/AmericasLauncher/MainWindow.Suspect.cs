@@ -252,6 +252,7 @@ public partial class MainWindow
     {
         var label = native ? "Native" : "Classic";
         _suspectBusy = true;
+        var wasInstalled = SuspectPackage.IsInstalled(native);
         _suspectStatus = $"Preparing Suspect {label} installation...";
         UpdatePageRunnerUi();
         try
@@ -277,6 +278,12 @@ public partial class MainWindow
             SuspectLog($"Installed Suspect {label} {chosen.Tag} ({chosen.AssetName}) in {SuspectPackage.DirFor(native)}.");
             SyncPageRunnerStates();
             RefreshLocationBars();
+            if (!wasInstalled && _runnerRegistry.FindProfile(RunnerIds.Suspect) is { } suspectProfile)
+            {
+                Opened("runtime:suspect");
+                UpdateRuntimeButtonColor(suspectProfile);
+                Dispatcher.BeginInvoke(() => ShowVodkaRuntimeDialog(suspectProfile));
+            }
         }
         catch (Exception ex)
         {
