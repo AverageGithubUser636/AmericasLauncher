@@ -45,6 +45,38 @@ public partial class MainWindow
     private void OfferSaveCopyOnFirstInstall(string runnerName, string dataDir, Action<string>? log = null)
     {
         if (string.IsNullOrWhiteSpace(dataDir)) return;
+
+        // Issue #1322: if Shared saves is already turned on, offer to join the new runner directly.
+        try
+        {
+            if (_sharedSaves.Read() is { Enabled: true } shared)
+            {
+                var savesDir = Path.Combine(dataDir, shared.Title, "saves");
+                if (!shared.Runners.Any(r => string.Equals(r.Folder, savesDir, StringComparison.OrdinalIgnoreCase)))
+                {
+                    var join = LocBox.Show(
+                        $"Shared saves is turned on. Would you like {runnerName} to use the shared save folder?",
+                        runnerName,
+                        MessageBoxButton.YesNo,
+                        MessageBoxImage.Question);
+                    if (join == MessageBoxResult.Yes)
+                    {
+                        Directory.CreateDirectory(savesDir);
+                        var runnerId = runnerName.ToLowerInvariant().Replace(' ', '-');
+                        _sharedSaves.AddRunner(new SharedSaves.Runner(runnerId, runnerName, savesDir));
+                        var joinedMsg = $"{runnerName} joined Shared saves.";
+                        log?.Invoke(joinedMsg);
+                        LocBox.Show(joinedMsg, runnerName, MessageBoxButton.OK, MessageBoxImage.Information);
+                        return;
+                    }
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+            log?.Invoke("[!!] Could not add runner to Shared saves: " + ex.Message);
+        }
+
         var saves = CollectAvailableBackupSaves();
         if (saves.Count == 0) return;
 

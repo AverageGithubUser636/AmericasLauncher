@@ -313,6 +313,39 @@ internal sealed partial class SharedSaves(string root)
         }
     }
 
+    internal void AddRunner(Runner runner, Action? confirm = null)
+    {
+        using var gate = Lock();
+        confirm?.Invoke();
+        var saved = FinishPendingChange(Read())
+            ?? throw new IOException("Shared saves is not enabled.");
+        if (!saved.Enabled)
+            throw new IOException("Shared saves is not enabled.");
+        if (saved.Runners.Any(r => PathsEqual.Equals(r.Folder, runner.Folder) || PathsEqual.Equals(r.Id, runner.Id)))
+            return;
+        if (!ValidPath(runner.Folder) || !PathsEqual.Equals(runner.Title, saved.Title)
+            || Overlap(runner.Folder, root) || Overlap(runner.Folder, DataFolder(saved))
+            || Overlap(runner.Original, DataFolder(saved))
+            || saved.Runners.Any(other => Overlap(runner.Folder, other.Folder)))
+            throw new IOException("Choose a separate local saves folder for the same title.");
+        FolderTransfer.Measure(runner.Folder);
+        if (Path.Exists(runner.Original) || new DirectoryInfo(runner.Original).LinkTarget != null)
+            throw new IOException("An original save already exists. Nothing was replaced at " + runner.Original);
+
+        var updated = saved with { Runners = saved.Runners.Append(runner).ToList() };
+        Write(Index, updated with { Switching = true });
+        try
+        {
+            Connect(runner);
+            Write(Index, updated with { Switching = false });
+        }
+        catch
+        {
+            Write(Index, saved with { Switching = false });
+            throw;
+        }
+    }
+
     private static bool Overlap(string a, string b) => PathsEqual.Equals(a, b)
         || a.StartsWith(b + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase)
         || b.StartsWith(a + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase);
