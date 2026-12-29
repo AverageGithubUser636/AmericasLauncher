@@ -2743,7 +2743,7 @@
                             <Border Grid.Column="2" Style="{StaticResource FolderListCard}" Padding="20,18" VerticalAlignment="Top">
                                 <DockPanel>
                                     <TextBlock DockPanel.Dock="Bottom" Text="All Victory-based runners support this page." Style="{StaticResource PanelNote}" Margin="0,12,0,0"/>
-                                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                    <ScrollViewer PreviewMouseWheel="SaveInnerScroll_PreviewMouseWheel" VerticalScrollBarVisibility="Auto">
                                         <StackPanel>
                                             <TextBlock Text="Selected save" Style="{StaticResource PanelNote}" Margin="0"/>
                                             <TextBlock x:Name="SaveSelectedText" Style="{StaticResource PanelTitle}" Text="{Binding SelectedItem.Name, ElementName=AutoSaveListBox, FallbackValue='Pick a save from the list', TargetNullValue='Pick a save from the list'}"
@@ -2788,10 +2788,10 @@
                                     <ColumnDefinition Width="14"/>
                                     <ColumnDefinition Width="5*"/>
                                 </Grid.ColumnDefinitions>
-                                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                <ScrollViewer PreviewMouseWheel="SaveInnerScroll_PreviewMouseWheel" VerticalScrollBarVisibility="Auto">
                                     <StackPanel x:Name="SaveBackupSlotsPanel"/>
                                 </ScrollViewer>
-                                <ScrollViewer Grid.Column="2" VerticalScrollBarVisibility="Auto">
+                                <ScrollViewer PreviewMouseWheel="SaveInnerScroll_PreviewMouseWheel" Grid.Column="2" VerticalScrollBarVisibility="Auto">
                                     <StackPanel>
                                         <StackPanel x:Name="SaveSourcesPanel"/>
                                         <!-- Shared saves: the switch and its status, under Saves found -->
@@ -2813,7 +2813,7 @@
                         </Grid>
 
                         <!-- FOLDERS: one card per runner -->
-                        <ScrollViewer x:Name="SaveFoldersPanel" Grid.Row="1" Visibility="Collapsed" Style="{StaticResource PageScroller}" VerticalScrollBarVisibility="Auto" Padding="0,0,18,0"
+                        <ScrollViewer x:Name="SaveFoldersPanel" PreviewMouseWheel="SaveInnerScroll_PreviewMouseWheel" Grid.Row="1" Visibility="Collapsed" Style="{StaticResource PageScroller}" VerticalScrollBarVisibility="Auto" Padding="0,0,18,0"
                                       IsVisibleChanged="SaveFoldersPanel_IsVisibleChanged">
                             <Border Style="{StaticResource FolderListCard}" VerticalAlignment="Top">
                                 <StackPanel>

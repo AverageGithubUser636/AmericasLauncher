@@ -911,4 +911,18 @@ public partial class MainWindow
         win.ShowDialog();
         return result;
     }
+
+    private void SaveInnerScroll_PreviewMouseWheel(object sender, System.Windows.Input.MouseWheelEventArgs e)
+    {
+        if (sender is ScrollViewer inner && inner.ScrollableHeight > 0 &&
+            ((e.Delta < 0 && inner.VerticalOffset < inner.ScrollableHeight) || (e.Delta > 0 && inner.VerticalOffset > 0)))
+            return;
+        e.Handled = true;
+        var args = new System.Windows.Input.MouseWheelEventArgs(e.MouseDevice, e.Timestamp, e.Delta)
+        {
+            RoutedEvent = UIElement.MouseWheelEvent,
+            Source = sender,
+        };
+        SaveView.RaiseEvent(args);
+    }
 }
