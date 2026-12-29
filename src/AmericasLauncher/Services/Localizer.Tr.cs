@@ -2765,5 +2765,34 @@ Classic (3.x) | Native ||| Klasik (3.x) | Native
 Suspect is not installed. Click Install first. ||| Suspect kurulu değil. Önce Install'a tıklayın.
 Use Suspect Classic (3.x) ||| Suspect Classic (3.x) kullan
 Use Suspect Native ||| Suspect Native kullan
+Manage installed runners, disk usage, cache/pipeline folders, and move locations. ||| Yüklü runner'ları, disk kullanımını, cache/pipeline klasörlerini ve taşıma konumlarını yönetin.
+No runners are installed yet. Install a runner on the Launch Game page first. ||| Henüz kurulu runner yok. Önce Launch Game sayfasından bir runner kurun.
+Installed runners and the mods currently found in each one. Click a launcher mod to jump to its card. ||| Kurulu runner'lar ve her birinde bulunan modlar. Kartına gitmek için bir launcher moduna tıklayın.
+Total runner size ||| Toplam runner boyutu
+Cache / Pipeline size ||| Cache / Pipeline boyutu
+Clear Cache/Pipeline ||| Cache/Pipeline Temizle
+Uninstall Runner ||| Runner'ı Kaldır
+Calculating... ||| Hesaplanıyor...
+No mods installed for this runner yet. ||| Bu runner için henüz kurulu mod yok.
+No mods ||| Mod yok
+1 mod ||| 1 mod
+Soon ||| Yakında
+Add runner to Shared saves ||| Shared saves'e runner ekle
+Choose a runner to join Shared saves: ||| Shared saves'e eklenecek runner'ı seçin:
+All runners with saves for this game are already using Shared saves. ||| Bu oyun için kaydı olan tüm runner'lar zaten Shared saves kullanıyor.
+Choose a save from Backup History or Shared Saves: ||| Backup History veya Shared Saves'ten bir kayıt seçin:
+No runners are installed yet. Install a runner first. ||| Henüz kurulu runner yok. Önce bir runner kurun.
+Display & Upscaling ||| Görüntü ve Yükseltme
+Latency & World ||| Gecikme ve Dünya
+Latency, Ray Tracing & World ||| Gecikme, Işın İzleme ve Dünya
+Post-Processing & Features ||| İşleme Sonrası ve Özellikler
+Features, Post-Processing & DLC ||| Özellikler, İşleme Sonrası ve DLC
+Open settings.ini ||| settings.ini dosyasını aç
+Nvidia Shader Heap ||| Nvidia Shader Heap
+DLC: Ultimate Edition ||| DLC: Ultimate Edition
+DLC: Vice City Pack ||| DLC: Vice City Pack
+Uninstall runtime ||| Runtime kaldır
+Download Game ||| Oyunu İndir
+Check setup ||| Kurulumu kontrol et
 """;
 }

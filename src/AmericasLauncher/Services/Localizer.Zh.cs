@@ -2715,5 +2715,34 @@ Classic (3.x) | Native ||| 经典版 (3.x) | 原生版
 Suspect is not installed. Click Install first. ||| 尚未安装 Suspect，请先点击安装。
 Use Suspect Classic (3.x) ||| 使用 Suspect Classic (3.x)
 Use Suspect Native ||| 使用 Suspect Native
+Manage installed runners, disk usage, cache/pipeline folders, and move locations. ||| 管理已安装的运行器、磁盘占用、缓存/管线文件夹及移动位置。
+No runners are installed yet. Install a runner on the Launch Game page first. ||| 尚未安装任何运行器。请先在 Launch Game 页面安装运行器。
+Installed runners and the mods currently found in each one. Click a launcher mod to jump to its card. ||| 已安装的运行器及各自检测到的模组。点击模组可跳转到其卡片。
+Total runner size ||| 运行器总大小
+Cache / Pipeline size ||| 缓存 / 管线大小
+Clear Cache/Pipeline ||| 清理缓存/管线
+Uninstall Runner ||| 卸载运行器
+Calculating... ||| 计算中...
+No mods installed for this runner yet. ||| 此运行器尚未安装任何模组。
+No mods ||| 无模组
+1 mod ||| 1 个模组
+Soon ||| 即将推出
+Add runner to Shared saves ||| 将运行器添加到共享存档
+Choose a runner to join Shared saves: ||| 选择要加入共享存档的运行器：
+All runners with saves for this game are already using Shared saves. ||| 所有拥有此游戏存档的运行器均已使用共享存档。
+Choose a save from Backup History or Shared Saves: ||| 从备份历史或共享存档中选择一个存档：
+No runners are installed yet. Install a runner first. ||| 尚未安装任何运行器。请先安装一个运行器。
+Display & Upscaling ||| 显示与超分辨率
+Latency & World ||| 延迟与世界
+Latency, Ray Tracing & World ||| 延迟、光线追踪与世界
+Post-Processing & Features ||| 后处理与功能
+Features, Post-Processing & DLC ||| 功能、后处理与 DLC
+Open settings.ini ||| 打开 settings.ini
+Nvidia Shader Heap ||| Nvidia Shader Heap
+DLC: Ultimate Edition ||| DLC: Ultimate Edition
+DLC: Vice City Pack ||| DLC: Vice City Pack
+Uninstall runtime ||| 卸载 runtime
+Download Game ||| 下载游戏
+Check setup ||| 检查配置
 """;
 }

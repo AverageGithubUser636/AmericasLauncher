@@ -2705,5 +2705,34 @@ Classic (3.x) | Native ||| Klassiek (3.x) | Natief
 Suspect is not installed. Click Install first. ||| Suspect is niet geïnstalleerd. Klik eerst op Installeren.
 Use Suspect Classic (3.x) ||| Suspect Classic (3.x) gebruiken
 Use Suspect Native ||| Suspect Native gebruiken
+Manage installed runners, disk usage, cache/pipeline folders, and move locations. ||| Beheer geïnstalleerde runners, schijfgebruik, cache-/pipelinemappen en locaties.
+No runners are installed yet. Install a runner on the Launch Game page first. ||| Er zijn nog geen runners geïnstalleerd. Installeer eerst een runner op Launch Game.
+Installed runners and the mods currently found in each one. Click a launcher mod to jump to its card. ||| Geïnstalleerde runners en gevonden mods. Klik op een mod om naar de kaart te gaan.
+Total runner size ||| Totale grootte runner
+Cache / Pipeline size ||| Cache- / pipelinegrootte
+Clear Cache/Pipeline ||| Cache/pipeline wissen
+Uninstall Runner ||| Runner verwijderen
+Calculating... ||| Berekenen...
+No mods installed for this runner yet. ||| Nog geen mods geïnstalleerd voor deze runner.
+No mods ||| Geen mods
+1 mod ||| 1 mod
+Soon ||| Binnenkort
+Add runner to Shared saves ||| Runner toevoegen aan gedeelde saves
+Choose a runner to join Shared saves: ||| Kies een runner voor gedeelde saves:
+All runners with saves for this game are already using Shared saves. ||| Alle runners met saves gebruiken al gedeelde saves.
+Choose a save from Backup History or Shared Saves: ||| Kies een save uit geschiedenis of gedeelde saves:
+No runners are installed yet. Install a runner first. ||| Er zijn nog geen runners geïnstalleerd. Installeer eerst een runner.
+Display & Upscaling ||| Weergave & upscaling
+Latency & World ||| Latentie & wereld
+Latency, Ray Tracing & World ||| Latentie, raytracing & wereld
+Post-Processing & Features ||| Nabewerking & functies
+Features, Post-Processing & DLC ||| Functies, nabewerking & DLC
+Open settings.ini ||| settings.ini openen
+Nvidia Shader Heap ||| Nvidia Shader Heap
+DLC: Ultimate Edition ||| DLC: Ultimate Edition
+DLC: Vice City Pack ||| DLC: Vice City Pack
+Uninstall runtime ||| Runtime verwijderen
+Download Game ||| Game downloaden
+Check setup ||| Configuratie controleren
 """;
 }

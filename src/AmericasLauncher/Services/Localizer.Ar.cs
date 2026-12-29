@@ -2791,5 +2791,34 @@ Classic (3.x) | Native ||| كلاسيكي (3.x) | أصلي
 Suspect is not installed. Click Install first. ||| Suspect غير مثبت. انقر على تثبيت أولاً.
 Use Suspect Classic (3.x) ||| استخدام Suspect Classic (3.x)
 Use Suspect Native ||| استخدام Suspect Native
+Manage installed runners, disk usage, cache/pipeline folders, and move locations. ||| إدارة المشغّلات المثبّتة واستخدام القرص ومجلدات التخزين المؤقت والمواقع.
+No runners are installed yet. Install a runner on the Launch Game page first. ||| لا توجد مشغّلات مثبّتة بعد. ثبّت مشغّلاً أولاً من صفحة Launch Game.
+Installed runners and the mods currently found in each one. Click a launcher mod to jump to its card. ||| المشغّلات المثبّتة والتعديلات الموجودة في كل منها. انقر على تعديل للانتقال إلى بطاقته.
+Total runner size ||| الحجم الإجمالي للمشغّل
+Cache / Pipeline size ||| حجم التخزين المؤقت / Pipeline
+Clear Cache/Pipeline ||| مسح التخزين المؤقت/Pipeline
+Uninstall Runner ||| إزالة المشغّل
+Calculating... ||| جارٍ الحساب...
+No mods installed for this runner yet. ||| لا توجد تعديلات مثبّتة لهذا المشغّل بعد.
+No mods ||| لا توجد تعديلات
+1 mod ||| تعديل واحد
+Soon ||| قريباً
+Add runner to Shared saves ||| إضافة مشغّل إلى الحفظ المشترك
+Choose a runner to join Shared saves: ||| اختر مشغّلاً للانضمام إلى الحفظ المشترك:
+All runners with saves for this game are already using Shared saves. ||| جميع المشغّلات التي لديها ملفات حفظ تستخدم الحفظ المشترك بالفعل.
+Choose a save from Backup History or Shared Saves: ||| اختر حفظاً من السجل أو الحفظ المشترك:
+No runners are installed yet. Install a runner first. ||| لا توجد مشغّلات مثبّتة بعد. ثبّت مشغّلاً أولاً.
+Display & Upscaling ||| العرض والتحجيم
+Latency & World ||| الاستجابة والعالم
+Latency, Ray Tracing & World ||| الاستجابة وتتبع الأشعة والعالم
+Post-Processing & Features ||| ما بعد المعالجة والميزات
+Features, Post-Processing & DLC ||| الميزات وما بعد المعالجة وDLC
+Open settings.ini ||| فتح settings.ini
+Nvidia Shader Heap ||| Nvidia Shader Heap
+DLC: Ultimate Edition ||| DLC: Ultimate Edition
+DLC: Vice City Pack ||| DLC: Vice City Pack
+Uninstall runtime ||| إزالة runtime
+Download Game ||| تحميل اللعبة
+Check setup ||| فحص الإعداد
 """;
 }

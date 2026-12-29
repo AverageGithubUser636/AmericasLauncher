@@ -2706,5 +2706,34 @@ Classic (3.x) | Native ||| คลาสสิก (3.x) | เนทีฟ
 Suspect is not installed. Click Install first. ||| ยังไม่ได้ติดตั้ง Suspect คลิก Install ก่อน
 Use Suspect Classic (3.x) ||| ใช้ Suspect Classic (3.x)
 Use Suspect Native ||| ใช้ Suspect Native
+Manage installed runners, disk usage, cache/pipeline folders, and move locations. ||| จัดการ runner ที่ติดตั้ง พื้นที่ดิสก์ โฟลเดอร์แคช/ไปป์ไลน์ และตำแหน่งจัดเก็บ
+No runners are installed yet. Install a runner on the Launch Game page first. ||| ยังไม่มี runner ที่ติดตั้ง โปรดติดตั้ง runner ที่หน้า Launch Game ก่อน
+Installed runners and the mods currently found in each one. Click a launcher mod to jump to its card. ||| runner ที่ติดตั้งและม็อดที่พบในแต่ละตัว คลิกที่ม็อดเพื่อไปยังการ์ดของมัน
+Total runner size ||| ขนาดรวมของ runner
+Cache / Pipeline size ||| ขนาดแคช / ไปป์ไลน์
+Clear Cache/Pipeline ||| ล้างแคช/ไปป์ไลน์
+Uninstall Runner ||| ถอนการติดตั้ง runner
+Calculating... ||| กำลังคำนวณ...
+No mods installed for this runner yet. ||| ยังไม่มีม็อดที่ติดตั้งสำหรับ runner นี้
+No mods ||| ไม่มีม็อด
+1 mod ||| 1 ม็อด
+Soon ||| เร็วๆ นี้
+Add runner to Shared saves ||| เพิ่ม runner ลงในเซฟที่แชร์
+Choose a runner to join Shared saves: ||| เลือก runner เพื่อเข้าร่วมเซฟที่แชร์:
+All runners with saves for this game are already using Shared saves. ||| runner ทั้งหมดที่มีเซฟใช้เซฟที่แชร์อยู่แล้ว
+Choose a save from Backup History or Shared Saves: ||| เลือกเซฟจากประวัติหรือเซฟที่แชร์:
+No runners are installed yet. Install a runner first. ||| ยังไม่มี runner ที่ติดตั้ง โปรดติดตั้งก่อน
+Display & Upscaling ||| การแสดงผลและอัปสเกล
+Latency & World ||| ความหน่วงและโลก
+Latency, Ray Tracing & World ||| ความหน่วง เรย์เทรซิง และโลก
+Post-Processing & Features ||| โพสต์โพรเซสซิงและฟีเจอร์
+Features, Post-Processing & DLC ||| ฟีเจอร์ โพสต์โพรเซสซิง และ DLC
+Open settings.ini ||| เปิด settings.ini
+Nvidia Shader Heap ||| Nvidia Shader Heap
+DLC: Ultimate Edition ||| DLC: Ultimate Edition
+DLC: Vice City Pack ||| DLC: Vice City Pack
+Uninstall runtime ||| ถอนการติดตั้ง runtime
+Download Game ||| ดาวน์โหลดเกม
+Check setup ||| ตรวจสอบการตั้งค่า
 """;
 }

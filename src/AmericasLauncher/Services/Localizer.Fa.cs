@@ -2798,5 +2798,34 @@ Classic (3.x) | Native ||| کلاسیک (3.x) | نیتیو
 Suspect is not installed. Click Install first. ||| Suspect نصب نیست. ابتدا روی Install کلیک کنید.
 Use Suspect Classic (3.x) ||| استفاده از Suspect Classic (3.x)
 Use Suspect Native ||| استفاده از Suspect Native
+Manage installed runners, disk usage, cache/pipeline folders, and move locations. ||| مدیریت اجراکننده‌های نصب‌شده، فضای دیسک، پوشه‌های کش/پایپ‌لاین و مکان‌ها.
+No runners are installed yet. Install a runner on the Launch Game page first. ||| هنوز اجراکننده‌ای نصب نشده است. ابتدا یک اجراکننده از صفحه Launch Game نصب کنید.
+Installed runners and the mods currently found in each one. Click a launcher mod to jump to its card. ||| اجراکننده‌های نصب‌شده و مادهای یافت‌شده در هرکدام. برای رفتن به کارت هر ماد روی آن کلیک کنید.
+Total runner size ||| حجم کل اجراکننده
+Cache / Pipeline size ||| حجم کش / پایپ‌لاین
+Clear Cache/Pipeline ||| پاک‌سازی کش/پایپ‌لاین
+Uninstall Runner ||| حذف اجراکننده
+Calculating... ||| در حال محاسبه...
+No mods installed for this runner yet. ||| هنوز مادی برای این اجراکننده نصب نشده است.
+No mods ||| بدون ماد
+1 mod ||| 1 ماد
+Soon ||| به‌زودی
+Add runner to Shared saves ||| افزودن اجراکننده به سیو مشترک
+Choose a runner to join Shared saves: ||| اجراکننده‌ای برای پیوستن به سیو مشترک انتخاب کنید:
+All runners with saves for this game are already using Shared saves. ||| همه اجراکننده‌های دارای سیو از سیو مشترک استفاده می‌کنند.
+Choose a save from Backup History or Shared Saves: ||| یک سیو از تاریخچه یا سیو مشترک انتخاب کنید:
+No runners are installed yet. Install a runner first. ||| هنوز اجراکننده‌ای نصب نشده است. ابتدا یکی را نصب کنید.
+Display & Upscaling ||| نمایش و ارتقا
+Latency & World ||| تأخیر و جهان
+Latency, Ray Tracing & World ||| تأخیر، رهگیری پرتو و جهان
+Post-Processing & Features ||| پس‌پردازش و ویژگی‌ها
+Features, Post-Processing & DLC ||| ویژگی‌ها، پس‌پردازش و DLC
+Open settings.ini ||| باز کردن settings.ini
+Nvidia Shader Heap ||| Nvidia Shader Heap
+DLC: Ultimate Edition ||| DLC: Ultimate Edition
+DLC: Vice City Pack ||| DLC: Vice City Pack
+Uninstall runtime ||| حذف runtime
+Download Game ||| دانلود بازی
+Check setup ||| بررسی راه‌اندازی
 """;
 }

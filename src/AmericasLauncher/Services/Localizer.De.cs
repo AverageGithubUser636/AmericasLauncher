@@ -2710,5 +2710,34 @@ ExtendedShops adds over 6,400 NPC styles and 27,800 pieces of NPC clothing to th
 VICEHUSTLING adds the TRAP phone app and a free-roam street career to the game story mode: take orders by text and call, meet plugs, run 22 gang blocks, manage trap houses, hire crews, and evade heat and undercover police. Install extracts VICEHUSTLING-*.zip from GitHub Releases into each chosen runner's mods folder. ||| VICEHUSTLING fügt dem GTA-VI-Story-Modus die TRAP-Handy-App und eine Straßenkarriere hinzu: Bestellungen per SMS/Anruf, 22 Gang-Viertel, Trap Houses, Crews und Undercover-Polizei. Install entpackt VICEHUSTLING-*.zip aus den GitHub Releases in den mods-Ordner jedes gewählten Runners.
 VISE More Tiles raises the iFruit phone app registry limit from 32 to 64 custom tiles and removes the stock-screen clone collision check in memory, allowing many modded phone apps to coexist cleanly across multiple home screen pages. Install drops vise-more-tiles.asi into each chosen runner's plugins folder. ||| VISE More Tiles erhöht das Limit der iFruit-Handy-App-Registrierung von 32 auf 64 benutzerdefinierte Kacheln und entfernt die Kollisionsprüfung im Speicher. Install kopiert vise-more-tiles.asi in den plugins-Ordner jedes gewählten Runners.
 VI Emotes adds a Fortnite-style emote wheel with 157 emotes (20 wheel pages), synced group and squad emotes, Conga Line (C or R3 + D-Pad Up), and Party Mode (up to 500 NPCs) powered by a native C++20 pose engine (vi-emotes-pose.asi) with 2-bone Foot IK, cloth/expression sync, and gapless audio. Install extracts the full VI-Emotes-*.zip into each chosen runner's VISE root folder (plugins\ and scripts\). ||| VI Emotes fügt ein Emote-Rad mit 157 Emotes (20 Seiten), synchronisierten Gruppen-Emotes, Conga Line und Party-Modus (bis zu 500 NPCs) mit nativer C++20-Pose-Engine (vi-emotes-pose.asi) hinzu. Install entpackt das vollständige VI-Emotes-*.zip in den VISE-Stammordner (plugins\ und scripts\) jedes gewählten Runners.
+Manage installed runners, disk usage, cache/pipeline folders, and move locations. ||| Installierte Runner, Speicherplatz, Cache-/Pipeline-Ordner und Speicherorte verwalten.
+No runners are installed yet. Install a runner on the Launch Game page first. ||| Es sind noch keine Runner installiert. Installiere zuerst einen Runner auf Launch Game.
+Installed runners and the mods currently found in each one. Click a launcher mod to jump to its card. ||| Installierte Runner und gefundene Mods. Klicke auf eine Mod, um zu ihrer Karte zu springen.
+Total runner size ||| Gesamtgröße des Runners
+Cache / Pipeline size ||| Cache- / Pipeline-Größe
+Clear Cache/Pipeline ||| Cache/Pipeline leeren
+Uninstall Runner ||| Runner deinstallieren
+Calculating... ||| Berechne...
+No mods installed for this runner yet. ||| Für diesen Runner sind noch keine Mods installiert.
+No mods ||| Keine Mods
+1 mod ||| 1 Mod
+Soon ||| Bald
+Add runner to Shared saves ||| Runner zu geteilten Spielständen hinzufügen
+Choose a runner to join Shared saves: ||| Wähle einen Runner für geteilte Spielstände:
+All runners with saves for this game are already using Shared saves. ||| Alle Runner mit Spielständen für dieses Spiel nutzen bereits geteilte Spielstände.
+Choose a save from Backup History or Shared Saves: ||| Wähle einen Spielstand aus dem Verlauf oder den geteilten Spielständen:
+No runners are installed yet. Install a runner first. ||| Es sind noch keine Runner installiert. Installiere zuerst einen Runner.
+Display & Upscaling ||| Anzeige & Hochskalierung
+Latency & World ||| Latenz & Welt
+Latency, Ray Tracing & World ||| Latenz, Raytracing & Welt
+Post-Processing & Features ||| Nachbearbeitung & Funktionen
+Features, Post-Processing & DLC ||| Funktionen, Nachbearbeitung & DLC
+Open settings.ini ||| settings.ini öffnen
+Nvidia Shader Heap ||| Nvidia Shader Heap
+DLC: Ultimate Edition ||| DLC: Ultimate Edition
+DLC: Vice City Pack ||| DLC: Vice City Pack
+Uninstall runtime ||| Runtime deinstallieren
+Download Game ||| Spiel herunterladen
+Check setup ||| Einrichtung prüfen
 """;
 }

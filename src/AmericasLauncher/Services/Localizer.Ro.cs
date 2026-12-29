@@ -2704,5 +2704,34 @@ Classic (3.x) | Native ||| Clasic (3.x) | Nativ
 Suspect is not installed. Click Install first. ||| Suspect nu este instalat. Apasă mai întâi Instalare.
 Use Suspect Classic (3.x) ||| Folosește Suspect Classic (3.x)
 Use Suspect Native ||| Folosește Suspect Native
+Manage installed runners, disk usage, cache/pipeline folders, and move locations. ||| Gestionează runnerele instalate, spațiul pe disc, folderele cache/pipeline și locațiile.
+No runners are installed yet. Install a runner on the Launch Game page first. ||| Nu există încă niciun runner instalat. Instalează mai întâi unul din pagina Launch Game.
+Installed runners and the mods currently found in each one. Click a launcher mod to jump to its card. ||| Runnerele instalate și modurile găsite în fiecare. Apasă pe un mod pentru a merge la cardul lui.
+Total runner size ||| Dimensiune totală runner
+Cache / Pipeline size ||| Dimensiune cache / pipeline
+Clear Cache/Pipeline ||| Șterge cache/pipeline
+Uninstall Runner ||| Dezinstalează runner
+Calculating... ||| Se calculează...
+No mods installed for this runner yet. ||| Nu există moduri instalate pentru acest runner.
+No mods ||| Fără moduri
+1 mod ||| 1 mod
+Soon ||| În curând
+Add runner to Shared saves ||| Adaugă runner la salvări partajate
+Choose a runner to join Shared saves: ||| Alege un runner pentru salvările partajate:
+All runners with saves for this game are already using Shared saves. ||| Toate runnerele cu salvări folosesc deja salvările partajate.
+Choose a save from Backup History or Shared Saves: ||| Alege o salvare din istoric sau din salvările partajate:
+No runners are installed yet. Install a runner first. ||| Nu există încă niciun runner instalat. Instalează mai întâi unul.
+Display & Upscaling ||| Afișaj și upscaling
+Latency & World ||| Latență și lume
+Latency, Ray Tracing & World ||| Latență, Ray Tracing și lume
+Post-Processing & Features ||| Post-procesare și funcții
+Features, Post-Processing & DLC ||| Funcții, post-procesare și DLC
+Open settings.ini ||| Deschide settings.ini
+Nvidia Shader Heap ||| Nvidia Shader Heap
+DLC: Ultimate Edition ||| DLC: Ultimate Edition
+DLC: Vice City Pack ||| DLC: Vice City Pack
+Uninstall runtime ||| Dezinstalează runtime
+Download Game ||| Descarcă jocul
+Check setup ||| Verifică configurarea
 """;
 }

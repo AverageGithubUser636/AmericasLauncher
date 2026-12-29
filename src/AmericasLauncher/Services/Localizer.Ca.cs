@@ -2705,5 +2705,34 @@ Classic (3.x) | Native ||| Clàssic (3.x) | Natiu
 Suspect is not installed. Click Install first. ||| Suspect no està instal·lat. Fes clic a Instal·lar primer.
 Use Suspect Classic (3.x) ||| Usa Suspect Classic (3.x)
 Use Suspect Native ||| Usa Suspect Native
+Manage installed runners, disk usage, cache/pipeline folders, and move locations. ||| Gestiona els runners instal·lats, l'ús de disc, les carpetes de memòria cau/pipeline i ubicacions.
+No runners are installed yet. Install a runner on the Launch Game page first. ||| Encara no hi ha cap runner instal·lat. Instal·la'n primer un a Launch Game.
+Installed runners and the mods currently found in each one. Click a launcher mod to jump to its card. ||| Runners instal·lats i mods trobats en cadascun. Fes clic a un mod per anar a la seva targeta.
+Total runner size ||| Mida total del runner
+Cache / Pipeline size ||| Mida de memòria cau / pipeline
+Clear Cache/Pipeline ||| Neteja memòria cau/pipeline
+Uninstall Runner ||| Desinstal·la runner
+Calculating... ||| Calculant...
+No mods installed for this runner yet. ||| Encara no hi ha mods instal·lats per a aquest runner.
+No mods ||| Sense mods
+1 mod ||| 1 mod
+Soon ||| Aviat
+Add runner to Shared saves ||| Afegeix runner a partides compartides
+Choose a runner to join Shared saves: ||| Tria un runner per a les partides compartides:
+All runners with saves for this game are already using Shared saves. ||| Tots els runners amb partides ja utilitzen partides compartides.
+Choose a save from Backup History or Shared Saves: ||| Tria una partida de l'historial o de partides compartides:
+No runners are installed yet. Install a runner first. ||| Encara no hi ha cap runner instal·lat. Instal·la'n un primer.
+Display & Upscaling ||| Pantalla i escalat
+Latency & World ||| Latència i món
+Latency, Ray Tracing & World ||| Latència, Ray Tracing i món
+Post-Processing & Features ||| Postprocessat i funcions
+Features, Post-Processing & DLC ||| Funcions, postprocessat i DLC
+Open settings.ini ||| Obre settings.ini
+Nvidia Shader Heap ||| Nvidia Shader Heap
+DLC: Ultimate Edition ||| DLC: Ultimate Edition
+DLC: Vice City Pack ||| DLC: Vice City Pack
+Uninstall runtime ||| Desinstal·la runtime
+Download Game ||| Baixa el joc
+Check setup ||| Comprova la configuració
 """;
 }

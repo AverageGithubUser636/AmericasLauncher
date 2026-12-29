@@ -2747,5 +2747,34 @@ Classic (3.x) | Native ||| Классический (3.x) | Нативный
 Suspect is not installed. Click Install first. ||| Suspect не установлен. Сначала нажмите «Установить».
 Use Suspect Classic (3.x) ||| Использовать Suspect Classic (3.x)
 Use Suspect Native ||| Использовать Suspect Native
+Manage installed runners, disk usage, cache/pipeline folders, and move locations. ||| Управление установленными раннерами, занятым местом, папками кэша/пайплайнов и расположением.
+No runners are installed yet. Install a runner on the Launch Game page first. ||| Раннеры ещё не установлены. Сначала установите раннер на странице Launch Game.
+Installed runners and the mods currently found in each one. Click a launcher mod to jump to its card. ||| Установленные раннеры и найденные моды. Нажмите на мод, чтобы перейти к его карточке.
+Total runner size ||| Общий размер раннера
+Cache / Pipeline size ||| Размер кэша / пайплайнов
+Clear Cache/Pipeline ||| Очистить кэш/пайплайны
+Uninstall Runner ||| Удалить раннер
+Calculating... ||| Вычисление...
+No mods installed for this runner yet. ||| Для этого раннера пока нет установленных модов.
+No mods ||| Нет модов
+1 mod ||| 1 мод
+Soon ||| Скоро
+Add runner to Shared saves ||| Добавить раннер в общие сохранения
+Choose a runner to join Shared saves: ||| Выберите раннер для общих сохранений:
+All runners with saves for this game are already using Shared saves. ||| Все раннеры с сохранениями уже используют общие сохранения.
+Choose a save from Backup History or Shared Saves: ||| Выберите сохранение из истории или общих сохранений:
+No runners are installed yet. Install a runner first. ||| Раннеры ещё не установлены. Сначала установите раннер.
+Display & Upscaling ||| Экран и масштабирование
+Latency & World ||| Задержка и мир
+Latency, Ray Tracing & World ||| Задержка, трассировка лучей и мир
+Post-Processing & Features ||| Постобработка и функции
+Features, Post-Processing & DLC ||| Функции, постобработка и DLC
+Open settings.ini ||| Открыть settings.ini
+Nvidia Shader Heap ||| Nvidia Shader Heap
+DLC: Ultimate Edition ||| DLC: Ultimate Edition
+DLC: Vice City Pack ||| DLC: Vice City Pack
+Uninstall runtime ||| Удалить runtime
+Download Game ||| Скачать игру
+Check setup ||| Проверить настройку
 """;
 }
