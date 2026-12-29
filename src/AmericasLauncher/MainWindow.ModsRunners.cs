@@ -40,6 +40,7 @@ public partial class MainWindow
         ("Realistic Damage", ModPickRealisticDamage, RealisticDamageStatusText),
         ("Discord Phone App", ModPickDiscordPhoneApp, DiscordPhoneStatusText),
         ("VI-Emotes", ModPickViEmotes, ViEmotesStatusText),
+        ("Realistic Guns and Sounds", ModPickRealisticGuns, RealisticGunsStatusText),
         ("ViceHustling", ModPickViceHustling, ViceHustlingStatusText),
         ("VISE More Tiles", ModPickMoreAppSlots, MoreAppSlotsStatusText),
         ("Extended Shops", ModPickExtendedShops, ExtendedShopsStatusText),
