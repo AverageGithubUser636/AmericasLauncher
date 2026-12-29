@@ -16,25 +16,57 @@ static void CheckRdnaPicker()
     var previous = RunnerService.CustomRunnersRoot;
     try
     {
-        RunnerService.CustomRunnersRoot = tmp.FullName;
+        var managed = Path.Combine(tmp.FullName, "managed");
+        RunnerService.CustomRunnersRoot = managed;
         using var reader = new StreamReader(typeof(ConfigService).Assembly.GetManifestResourceStream("Data/runners.json")!);
         var registry = new RunnerRegistry(ConfigService.ParseRunners(reader.ReadToEnd())!);
-        var window = RuntimeHelpers.GetUninitializedObject(typeof(MainWindow));
+        var window = (MainWindow)RuntimeHelpers.GetUninitializedObject(typeof(MainWindow));
         const BindingFlags flags = BindingFlags.Instance | BindingFlags.NonPublic;
         void Set(string field, object value) => typeof(MainWindow).GetField(field, flags)!.SetValue(window, value);
         Set("_config", new AppConfig { UseRecommended = false });
         Set("_profiles", registry.ConfiguredProfiles);
         Set("_runnerRegistry", registry);
-        Set("_launchStore", LaunchOptionsStore.Load(Path.Combine(tmp.FullName, "options.json")));
-        var exe = Path.Combine(tmp.FullName, "sources", "vodka-rdna", "target", "release", "vodka.exe");
+        var options = LaunchOptionsStore.Load(Path.Combine(tmp.FullName, "options.json"));
+        Set("_launchStore", options);
+        var exe = Path.Combine(managed, "sources", "vodka-rdna", "target", "release", "vodka.exe");
         Directory.CreateDirectory(Path.GetDirectoryName(exe)!);
         File.WriteAllText(exe, "");
-        var method = typeof(MainWindow).GetMethod("PortwatchRunners", flags)!;
-        IEnumerable<PortwatchRunner> Pick() => ((IEnumerable<PortwatchRunner>)method.Invoke(window, null)!).Where(r => r.Build == "vodka-rdna");
+        var home = Directory.CreateDirectory(Path.Combine(tmp.FullName, "rdna-home")).FullName;
+        var expected = Path.Combine(home, "mods");
+        IEnumerable<PortwatchRunner> Pick() => window.PortwatchRunnersFor(home).Where(r => r.Build == "vodka-rdna");
         var rdna = Pick().Single();
-        var expected = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "app.vglalala.vodka-rdna", "mods");
         if (rdna.Name != "Vodka-RDNA" || rdna.Exe != exe || rdna.Mods != expected || rdna.Destination("Example.dll") != Path.Combine(expected, "Example.dll"))
             throw new Exception($"Incorrect RDNA destination {rdna}");
+        void Option(string id, string key, string value) =>
+            options.Set(id, new RunnerLaunchOptions { Env = { [key] = value } });
+        var source = Path.Combine(managed, "sources", "vodka-rdna");
+        Option("vodka-rdna", "LARP_MODS_DIR", "{file:location.txt}");
+        if (Pick().Single().Mods != expected) throw new Exception("Missing file should use default mods");
+        File.WriteAllText(Path.Combine(source, "location.txt"), expected);
+        if (Pick().Single().Mods != expected) throw new Exception("Default from file was ignored");
+        File.WriteAllText(Path.Combine(source, "location.txt"), tmp.FullName);
+        if (Pick().Any()) throw new Exception("Redirected mods accepted");
+        Option("vodka-rdna", "LARP_MODS_DIR", "");
+        if (Pick().Any()) throw new Exception("Explicit unset treated as default");
+        Option("vodka-rdna", "LARP_DATA_DIR", Path.Combine(expected, "saves"));
+        if (Pick().Any()) throw new Exception("Data overlap accepted");
+        options.Set("vodka-rdna", new());
+        string vodka = Path.Combine(managed, "sources", "vodka", "target", "release", "vodka.exe");
+        Directory.CreateDirectory(Path.GetDirectoryName(vodka)!);
+        File.WriteAllText(vodka, "");
+        Option("vodka", "LARP_MODS_DIR", expected);
+        if (Pick().Any()) throw new Exception("Shared mods folder accepted");
+        options.Set("vodka", new());
+        string bin = Path.GetDirectoryName(exe)!;
+        File.WriteAllText(Path.Combine(bin, "vise.ini"), "");
+        File.WriteAllText(Path.Combine(bin, "vise_core.dll"), "");
+        Option("vodka-rdna", "LARP_MODS_DIR", tmp.FullName);
+        var redirected = Pick().Single();
+        if (redirected.Mods != null || redirected.Destination("plugins/Test.asi") != Path.Combine(bin, "plugins", "Test.asi"))
+            throw new Exception("Redirect should still allow explicit VISE layout");
+        try { redirected.Destination("Test.asi"); throw new Exception("Assumed VISE with unknown ViceHook state"); }
+        catch (InvalidDataException) { }
+        options.Set("vodka-rdna", new());
         File.Delete(exe);
         if (Pick().Any()) throw new Exception("Missing RDNA executable listed");
         Console.WriteLine($"Portwatch picker verified: {rdna.Name} => {expected}");

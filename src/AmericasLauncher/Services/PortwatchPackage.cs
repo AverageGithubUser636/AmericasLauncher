@@ -31,7 +31,7 @@ internal sealed record PortwatchRunner(string Build, string Name, string Exe, st
             area = ext switch
             {
                 ".dll" => "mods",
-                ".asi" when vise && !viceHook => "plugins",
+                ".asi" when vise && !viceHook && (mods != null || Build != Models.RunnerIds.VodkaRdna) => "plugins",
                 ".asi" when viceHook && !vise => "mods",
                 ".asi" => throw new InvalidDataException("This ASI needs a single identifiable loader. Check the creator’s instructions for VISE or ViceHook."),
                 ".luau" => "scripts",
