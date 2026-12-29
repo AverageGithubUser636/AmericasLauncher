@@ -24,11 +24,13 @@ public static class NvHeapService
     }
 
     /// <summary>The lowest heap (MiB) across the engine binaries, or null when it cannot be read.</summary>
-    public static async Task<int?> ReadAsync(string root, string binDir)
+    public static async Task<int?> ReadAsync(string root, string binDir, string? gameFolder = null)
     {
+        var exe = Path.Combine(binDir, "larp.exe");
+        if (!File.Exists(exe)) return null;
         var leaves = Leaves(binDir);
         var args = "nv-profile" + string.Concat(leaves.Select(l => " --exe " + l));
-        var psi = new ProcessStartInfo(Path.Combine(binDir, "larp.exe"), args)
+        var psi = new ProcessStartInfo(exe, args)
         {
             WorkingDirectory = root,
             UseShellExecute = false,
@@ -36,6 +38,7 @@ public static class NvHeapService
             RedirectStandardOutput = true,
             RedirectStandardError = true,
         };
+        if (!string.IsNullOrWhiteSpace(gameFolder)) psi.Environment["LARP_GAME_DIR"] = gameFolder;
         using var proc = Process.Start(psi);
         if (proc == null) return null;
         var stdout = proc.StandardOutput.ReadToEndAsync();
@@ -72,7 +75,10 @@ public static class NvHeapService
             if (hits != 1 || mb == null) return null;
             min = min == null ? mb : Math.Min(min.Value, mb.Value);
         }
-        return min;
+        if (min != null) return min;
+        // Fallback if a newer LMB build prints a single "shader heap ... N MiB" line without the "larp.exe:" prefix.
+        var fallback = Regex.Match(output, @"shader heap[^\d\r\n]*(\d+)\s*MiB", RegexOptions.IgnoreCase);
+        return fallback.Success && int.TryParse(fallback.Groups[1].Value, out var parsed) ? parsed : null;
     }
 
     /// <summary>Sets the heap with administrator permission. False when the UAC prompt is declined or the command fails.</summary>

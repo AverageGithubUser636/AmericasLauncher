@@ -223,10 +223,25 @@ public static class LmbService
     /// True from v0.9.0 on: larp.exe is no longer in the zip. LMB's own Native Setup creates it in the install
     /// folder itself, not in bin.
     /// </summary>
-    public static bool UsesNativeSetup => Version.TryParse(InstalledVersion(), out var v) && v >= new Version(0, 9, 0);
+    public static bool UsesNativeSetup
+    {
+        get
+        {
+            var raw = InstalledVersion()?.Trim().TrimStart('v', 'V').Split('-', '+')[0];
+            return Version.TryParse(raw, out var v) && v >= new Version(0, 9, 0);
+        }
+    }
 
-    /// <summary>The folder larp.exe is in: the install folder from v0.9.0 on, bin before that.</summary>
-    public static string EngineDir => UsesNativeSetup ? Root : BinDir;
+    /// <summary>The folder larp.exe is in: checks Root and bin first, otherwise Root from v0.9.0 on and bin before that.</summary>
+    public static string EngineDir
+    {
+        get
+        {
+            if (File.Exists(Path.Combine(Root, "larp.exe"))) return Root;
+            if (File.Exists(Path.Combine(BinDir, "larp.exe"))) return BinDir;
+            return UsesNativeSetup ? Root : BinDir;
+        }
+    }
 
     public static string EngineExe => Path.Combine(EngineDir, "larp.exe");
 

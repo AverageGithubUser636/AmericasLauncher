@@ -192,10 +192,15 @@ public partial class MainWindow
             status.Text = "Reading the NVIDIA shader heap...";
             try
             {
-                var current = await NvHeapService.ReadAsync(LmbService.Root, LmbService.EngineDir);
+                if (!File.Exists(LmbService.EngineExe))
+                {
+                    status.Text = $"larp.exe was not found in {LmbService.EngineDir}. Start Larp More Better once so Native Setup creates it.";
+                    return;
+                }
+                var current = await NvHeapService.ReadAsync(LmbService.Root, LmbService.EngineDir, _config.GameFolder);
                 if (current == null)
                 {
-                    status.Text = "The NVIDIA shader heap cannot be read here. It needs an NVIDIA GPU and the game files.";
+                    status.Text = $"The NVIDIA shader heap could not be read using {LmbService.EngineExe}. Check that the NVIDIA driver and game files are accessible.";
                     return;
                 }
                 if (current >= NvHeapService.TargetMb)
