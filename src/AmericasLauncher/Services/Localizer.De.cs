@@ -1077,13 +1077,13 @@ soon ||| bald
 Update Available ||| Update verfügbar
 Launcher Language ||| Launcher-Sprache
 Show Runners Name: ON ||| Runner-Name anzeigen: AN
-Show the runner's name on Discord while a game is running. Turn this off to only show GTA VI. ||| Den Namen des Runners auf Discord anzeigen, während ein Spiel läuft. Ausschalten, um nur GTA VI anzuzeigen.
+Show the runner's name on Discord while a game is running. Turn this off to only show Game Name. ||| Den Namen des Runners auf Discord anzeigen, während ein Spiel läuft. Ausschalten, um nur Game Name anzuzeigen.
 Pipeline / shared cache for CNF ||| Pipeline-/Shared-Cache für CNF
 Pipeline / shared cache for Original CNF ||| Pipeline-/Shared-Cache für Original CNF
 Pipeline / shared cache for Larpcity ||| Pipeline-/Shared-Cache für Larpcity
 Pipeline / shared cache for Larp-AMD ||| Pipeline-/Shared-Cache für Larp-AMD
 Show your Americas Launcher status on Discord while the launcher is open. ||| Deinen Americas-Launcher-Status auf Discord anzeigen, solange der Launcher geöffnet ist.
-Show the active build name on Discord while a game is running. Turn this off to only show GTA VI. ||| Den Namen des aktiven Builds auf Discord anzeigen, während ein Spiel läuft. Ausschalten, um nur GTA VI anzuzeigen.
+Show the active build name on Discord while a game is running. Turn this off to only show Game Name. ||| Den Namen des aktiven Builds auf Discord anzeigen, während ein Spiel läuft. Ausschalten, um nur Game Name anzuzeigen.
 If Windows Security flags Original CNF, keep the file blocked. Check the download source and ask the runner’s maintainers to review the alert before running it. ||| Wenn Windows-Sicherheit vor Original CNF warnt, lass die Datei blockiert. Prüfe die Downloadquelle und bitte das Runner-Team, die Warnung vor dem Start zu überprüfen.
 Mods for CNF may not work yet. This has not been tested. ||| Mods für CNF funktionieren möglicherweise noch nicht. Dies wurde nicht getestet.
 %LOCALAPPDATA%\CNF-Larp\mods. The launcher creates it if it is missing. The folder cannot be changed here. ||| %LOCALAPPDATA%\CNF-Larp\mods. Der Launcher erstellt ihn, falls er fehlt. Der Ordner kann hier nicht geändert werden.
@@ -2459,7 +2459,7 @@ Update now ||| Jetzt aktualisieren
 VIctory - Bogdy ||| VIctory - Bogdy
 Version: - ||| Version: -
 ViceX ||| ViceX
-ViceX is a free story mode trainer for GTA VI: 438 options in 12 languages, no telemetry. Press ||| ViceX ist ein kostenloser Trainer für den Story-Modus von GTA VI: 438 Optionen in 12 Sprachen, ohne Telemetrie. Drücke
+ViceX is a free story mode trainer for the game: 438 options in 12 languages, no telemetry. Press ||| ViceX ist ein kostenloser Trainer für den Story-Modus von the game: 438 Optionen in 12 Sprachen, ohne Telemetrie. Drücke
 in the game to open the menu. ||| im Spiel, um das Menü zu öffnen.
 Vise Mod ||| Vise Mod
 Vise Mod is the script extender that the trainer menu, Luau scripts and many mods run on. Open the trainer menu in the game with ||| Vise Mod ist der Skript-Erweiterer, auf dem das Trainer-Menü, Luau-Skripte und viele Mods laufen. Öffne das Trainer-Menü im Spiel mit
@@ -2687,7 +2687,7 @@ Could not check or update: ||| Prüfen oder Aktualisieren fehlgeschlagen:
 All installed mods are up to date. ||| Alle installierten Mods sind aktuell.
 Music in the game's radio ||| Musik im Spielradio
 AI NPCs (VISE plugin) ||| KI-NPCs (VISE-Plugin)
-AI NPCs for GTA VI story mode ||| KI-NPCs für den GTA-VI-Story-Modus
+AI NPCs for story mode ||| KI-NPCs für den GTA-VI-Story-Modus
 ViceNET is a VISE plugin. Vise Mod must be installed in the runner first. ||| ViceNET ist ein VISE-Plugin. Vise Mod muss zuerst im Runner installiert sein.
 NPC styles in shops ||| NPC-Stile in Geschäften
 NPC styles and clothes in shops ||| NPC-Stile und Kleidung in Geschäften
@@ -2705,9 +2705,9 @@ Classic (3.x) | Native ||| Klassisch (3.x) | Nativ
 Suspect is not installed. Click Install first. ||| Suspect ist nicht installiert. Klicke zuerst auf Installieren.
 Use Suspect Classic (3.x) ||| Suspect Classic (3.x) verwenden
 Use Suspect Native ||| Suspect Native verwenden
-ViceNET gives NPCs in GTA VI story mode AI conversations, voices, memory, relationships, daily schedules, and phone texting. It installs ViceNet-*-vise.zip from GitHub Releases into each chosen runner's mods folder. ||| ViceNET verleiht NPCs im GTA-VI-Story-Modus KI-Gespräche, Stimmen, Erinnerungen, Beziehungen, Tagesabläufe und SMS. Installiert ViceNet-*-vise.zip aus den GitHub Releases in den mods-Ordner jedes gewählten Runners.
-ExtendedShops adds over 6,400 NPC styles and 27,800 pieces of NPC clothing to GTA VI's own barber, tattoo studio, nail salon, and clothing stores, unlocked right inside the game and saved with your save. It also lets you play as one of over 200 story characters with your own clothes, money, and save. Install extracts ExtendedShops-*.zip from GitHub Releases into each chosen runner's mods folder. ||| ExtendedShops fügt über 6.400 NPC-Stile und 27.800 NPC-Kleidungsstücke zu den Friseuren, Tattoostudios, Nagelstudios und Bekleidungsgeschäften von GTA VI hinzu. Außerdem kannst du als einer von über 200 Story-Charakteren spielen. Install entpackt ExtendedShops-*.zip aus den GitHub Releases in den mods-Ordner jedes gewählten Runners.
-VICEHUSTLING adds the TRAP phone app and a free-roam street career to GTA VI story mode: take orders by text and call, meet plugs, run 22 gang blocks, manage trap houses, hire crews, and evade heat and undercover police. Install extracts VICEHUSTLING-*.zip from GitHub Releases into each chosen runner's mods folder. ||| VICEHUSTLING fügt dem GTA-VI-Story-Modus die TRAP-Handy-App und eine Straßenkarriere hinzu: Bestellungen per SMS/Anruf, 22 Gang-Viertel, Trap Houses, Crews und Undercover-Polizei. Install entpackt VICEHUSTLING-*.zip aus den GitHub Releases in den mods-Ordner jedes gewählten Runners.
+ViceNET gives NPCs in the game story mode AI conversations, voices, memory, relationships, daily schedules, and phone texting. It installs ViceNet-*-vise.zip from GitHub Releases into each chosen runner's mods folder. ||| ViceNET verleiht NPCs im GTA-VI-Story-Modus KI-Gespräche, Stimmen, Erinnerungen, Beziehungen, Tagesabläufe und SMS. Installiert ViceNet-*-vise.zip aus den GitHub Releases in den mods-Ordner jedes gewählten Runners.
+ExtendedShops adds over 6,400 NPC styles and 27,800 pieces of NPC clothing to the game's own barber, tattoo studio, nail salon, and clothing stores, unlocked right inside the game and saved with your save. It also lets you play as one of over 200 story characters with your own clothes, money, and save. Install extracts ExtendedShops-*.zip from GitHub Releases into each chosen runner's mods folder. ||| ExtendedShops fügt über 6.400 NPC-Stile und 27.800 NPC-Kleidungsstücke zu den Friseuren, Tattoostudios, Nagelstudios und Bekleidungsgeschäften von the game hinzu. Außerdem kannst du als einer von über 200 Story-Charakteren spielen. Install entpackt ExtendedShops-*.zip aus den GitHub Releases in den mods-Ordner jedes gewählten Runners.
+VICEHUSTLING adds the TRAP phone app and a free-roam street career to the game story mode: take orders by text and call, meet plugs, run 22 gang blocks, manage trap houses, hire crews, and evade heat and undercover police. Install extracts VICEHUSTLING-*.zip from GitHub Releases into each chosen runner's mods folder. ||| VICEHUSTLING fügt dem GTA-VI-Story-Modus die TRAP-Handy-App und eine Straßenkarriere hinzu: Bestellungen per SMS/Anruf, 22 Gang-Viertel, Trap Houses, Crews und Undercover-Polizei. Install entpackt VICEHUSTLING-*.zip aus den GitHub Releases in den mods-Ordner jedes gewählten Runners.
 VISE More Tiles raises the iFruit phone app registry limit from 32 to 64 custom tiles and removes the stock-screen clone collision check in memory, allowing many modded phone apps to coexist cleanly across multiple home screen pages. Install drops vise-more-tiles.asi into each chosen runner's plugins folder. ||| VISE More Tiles erhöht das Limit der iFruit-Handy-App-Registrierung von 32 auf 64 benutzerdefinierte Kacheln und entfernt die Kollisionsprüfung im Speicher. Install kopiert vise-more-tiles.asi in den plugins-Ordner jedes gewählten Runners.
 VI Emotes adds a Fortnite-style emote wheel with 157 emotes (20 wheel pages), synced group and squad emotes, Conga Line (C or R3 + D-Pad Up), and Party Mode (up to 500 NPCs) powered by a native C++20 pose engine (vi-emotes-pose.asi) with 2-bone Foot IK, cloth/expression sync, and gapless audio. Install extracts the full VI-Emotes-*.zip into each chosen runner's VISE root folder (plugins\ and scripts\). ||| VI Emotes fügt ein Emote-Rad mit 157 Emotes (20 Seiten), synchronisierten Gruppen-Emotes, Conga Line und Party-Modus (bis zu 500 NPCs) mit nativer C++20-Pose-Engine (vi-emotes-pose.asi) hinzu. Install entpackt das vollständige VI-Emotes-*.zip in den VISE-Stammordner (plugins\ und scripts\) jedes gewählten Runners.
 """;

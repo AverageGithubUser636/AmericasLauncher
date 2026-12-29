@@ -1011,7 +1011,7 @@ Pipeline / shared cache for Original CNF ||| Cache comun de pipeline pentru Orig
 Pipeline / shared cache for Larpcity ||| Cache comun de pipeline pentru Larpcity
 Pipeline / shared cache for Larp-AMD ||| Cache comun de pipeline pentru Larp-AMD
 Show your Americas Launcher status on Discord while the launcher is open. ||| Afișează starea dumneavoastră Americas Launcher pe Discord cât timp launcherul este deschis.
-Show the active build name on Discord while a game is running. Turn this off to only show GTA VI. ||| Afișează numele versiunii active pe Discord cât timp rulează un joc. Dezactivați pentru a afișa doar GTA VI.
+Show the active build name on Discord while a game is running. Turn this off to only show Game Name. ||| Afișează numele versiunii active pe Discord cât timp rulează un joc. Dezactivați pentru a afișa doar Game Name.
 If Windows Security flags Original CNF, keep the file blocked. Check the download source and ask the runner’s maintainers to review the alert before running it. ||| Dacă Securitate Windows afișează o alertă pentru Original CNF, lasă fișierul blocat. Verifică sursa descărcării și cere echipei runnerului să analizeze alerta înainte de a-l rula.
 Mods for CNF may not work yet. This has not been tested. ||| Modurile pentru CNF pot să nu funcționeze încă. Nu a fost testat.
 %LOCALAPPDATA%\CNF-Larp\mods. The launcher creates it if it is missing. The folder cannot be changed here. ||| %LOCALAPPDATA%\CNF-Larp\mods. Launcherul îl creează dacă lipsește. Folderul nu poate fi modificat aici.
@@ -1295,7 +1295,7 @@ Re-Save brings back the saves from before Install for:  ||| „Resalvează” re
 Re-Save failed:  ||| Resalvarea a eșuat: 
 Select Version (+ Pre-Release) ||| Selectează versiunea (toate)
 Show Runners Name: ON ||| Afișează numele runnerului: ACTIVAT
-Show the runner's name on Discord while a game is running. Turn this off to only show GTA VI. ||| Afișează numele runnerului pe Discord cât timp rulează un joc. Dezactivați pentru a afișa doar GTA VI.
+Show the runner's name on Discord while a game is running. Turn this off to only show Game Name. ||| Afișează numele runnerului pe Discord cât timp rulează un joc. Dezactivați pentru a afișa doar Game Name.
 Some files could not be deleted:\n ||| Unele fișiere nu au putut fi șterse:\n
 Stable Last ||| Ultima stabilă
 Start  ||| Pornește 
@@ -2458,7 +2458,7 @@ Update now ||| Actualizează acum
 VIctory - Bogdy ||| VIctory - Bogdy
 Version: - ||| Versiune: -
 ViceX ||| ViceX
-ViceX is a free story mode trainer for GTA VI: 438 options in 12 languages, no telemetry. Press ||| ViceX este un trainer gratuit pentru modul poveste din GTA VI: 438 de opțiuni în 12 limbi, fără telemetrie. Apasă
+ViceX is a free story mode trainer for the game: 438 options in 12 languages, no telemetry. Press ||| ViceX este un trainer gratuit pentru modul poveste din the game: 438 de opțiuni în 12 limbi, fără telemetrie. Apasă
 in the game to open the menu. ||| în joc pentru a deschide meniul.
 Vise Mod ||| Vise Mod
 Vise Mod is the script extender that the trainer menu, Luau scripts and many mods run on. Open the trainer menu in the game with ||| Vise Mod este extensia de scripturi pe care rulează meniul trainer, scripturile Luau și multe mod-uri. Deschide meniul trainer în joc cu
@@ -2686,7 +2686,7 @@ Could not check or update: ||| Nu s-a putut verifica sau actualiza:
 All installed mods are up to date. ||| Toate modurile instalate sunt la zi.
 Music in the game's radio ||| Muzică în radioul jocului
 AI NPCs (VISE plugin) ||| NPC-uri cu AI (plugin VISE)
-AI NPCs for GTA VI story mode ||| NPC-uri cu AI pentru modul poveste din GTA VI
+AI NPCs for story mode ||| NPC-uri cu AI pentru modul poveste din the game
 ViceNET is a VISE plugin. Vise Mod must be installed in the runner first. ||| ViceNET este un plugin VISE. Vise Mod trebuie instalat mai întâi.
 NPC styles in shops ||| Stiluri NPC în magazine
 NPC styles and clothes in shops ||| Stiluri și haine NPC în magazine

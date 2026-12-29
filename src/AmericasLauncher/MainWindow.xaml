@@ -6222,7 +6222,7 @@
                                                       Style="{StaticResource SettingsSwitchRow}"
                                                       Content="Show Runners Name: ON"
                                                       IsChecked="True"
-                                                      ToolTip="Show the runner's name on Discord while a game is running. Turn this off to only show GTA VI." IsEnabled="{Binding IsChecked, ElementName=DiscordRpcToggle}"
+                                                      ToolTip="Show the runner's name on Discord while a game is running. Turn this off to only show Game Name." IsEnabled="{Binding IsChecked, ElementName=DiscordRpcToggle}"
                                                       Checked="DiscordRpcShowBuild_Changed"
                                                       Unchecked="DiscordRpcShowBuild_Changed" Padding="44,12,20,14"/>
                                     </StackPanel>

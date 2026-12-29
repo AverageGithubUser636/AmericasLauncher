@@ -1086,13 +1086,13 @@ soon ||| pronto
 Update Available ||| Actualización disponible
 Launcher Language ||| Idioma del launcher
 Show Runners Name: ON ||| Mostrar nombre del runner: ON
-Show the runner's name on Discord while a game is running. Turn this off to only show GTA VI. ||| Muestra el nombre del runner en Discord mientras un juego está en ejecución. Desactívalo para mostrar solo GTA VI.
+Show the runner's name on Discord while a game is running. Turn this off to only show Game Name. ||| Muestra el nombre del runner en Discord mientras un juego está en ejecución. Desactívalo para mostrar solo Game Name.
 Pipeline / shared cache for CNF ||| Pipeline / caché compartida de CNF
 Pipeline / shared cache for Original CNF ||| Pipeline / caché compartida de Original CNF
 Pipeline / shared cache for Larpcity ||| Pipeline / caché compartida de Larpcity
 Pipeline / shared cache for Larp-AMD ||| Pipeline / caché compartida de Larp-AMD
 Show your Americas Launcher status on Discord while the launcher is open. ||| Muestra el estado de Americas Launcher en Discord mientras el lanzador está abierto.
-Show the active build name on Discord while a game is running. Turn this off to only show GTA VI. ||| Muestra el nombre de la compilación activa en Discord mientras un juego está en ejecución. Desactívalo para mostrar solo GTA VI.
+Show the active build name on Discord while a game is running. Turn this off to only show Game Name. ||| Muestra el nombre de la compilación activa en Discord mientras un juego está en ejecución. Desactívalo para mostrar solo Game Name.
 If Windows Security flags Original CNF, keep the file blocked. Check the download source and ask the runner’s maintainers to review the alert before running it. ||| Si Seguridad de Windows muestra una alerta sobre Original CNF, mantén el archivo bloqueado. Comprueba el origen de la descarga y pide a los responsables del runner que revisen la alerta antes de ejecutarlo.
 Mods for CNF may not work yet. This has not been tested. ||| Los mods de CNF puede que aún no funcionen. No se ha probado.
 %LOCALAPPDATA%\CNF-Larp\mods. The launcher creates it if it is missing. The folder cannot be changed here. ||| %LOCALAPPDATA%\CNF-Larp\mods. El launcher la crea si falta. La carpeta no se puede cambiar aquí.
@@ -2476,7 +2476,7 @@ Update now ||| Actualizar ahora
 VIctory - Bogdy ||| VIctory - Bogdy
 Version: - ||| Versión: -
 ViceX ||| ViceX
-ViceX is a free story mode trainer for GTA VI: 438 options in 12 languages, no telemetry. Press ||| ViceX es un trainer gratuito del modo historia de GTA VI: 438 opciones en 12 idiomas, sin telemetría. Pulsa
+ViceX is a free story mode trainer for the game: 438 options in 12 languages, no telemetry. Press ||| ViceX es un trainer gratuito del modo historia de the game: 438 opciones en 12 idiomas, sin telemetría. Pulsa
 in the game to open the menu. ||| en el juego para abrir el menú.
 Vise Mod ||| Vise Mod
 Vise Mod is the script extender that the trainer menu, Luau scripts and many mods run on. Open the trainer menu in the game with ||| Vise Mod es el extensor de scripts sobre el que corren el menú de trainer, los scripts de Luau y muchos mods. Abre el menú de trainer en el juego con
@@ -2704,7 +2704,7 @@ Could not check or update: ||| No se pudo comprobar o actualizar:
 All installed mods are up to date. ||| Todos los mods instalados están al día.
 Music in the game's radio ||| Música en la radio del juego
 AI NPCs (VISE plugin) ||| NPCs con IA (plugin VISE)
-AI NPCs for GTA VI story mode ||| NPCs con IA para el modo historia de GTA VI
+AI NPCs for story mode ||| NPCs con IA para el modo historia de the game
 ViceNET is a VISE plugin. Vise Mod must be installed in the runner first. ||| ViceNET es un plugin de VISE. Vise Mod debe estar instalado primero en el runner.
 NPC styles in shops ||| Estilos de NPC en tiendas
 NPC styles and clothes in shops ||| Estilos y ropa de NPC en tiendas

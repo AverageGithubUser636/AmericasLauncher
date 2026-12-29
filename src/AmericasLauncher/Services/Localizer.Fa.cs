@@ -1178,13 +1178,13 @@ soon ||| به‌زودی
 Update Available ||| به‌روزرسانی موجود است
 Launcher Language ||| زبان لانچر
 Show Runners Name: ON ||| نمایش نام runner: روشن
-Show the runner's name on Discord while a game is running. Turn this off to only show GTA VI. ||| هنگام اجرای بازی، نام runner را در Discord نشان می‌دهد. برای نمایش فقط GTA VI خاموش کنید.
+Show the runner's name on Discord while a game is running. Turn this off to only show Game Name. ||| هنگام اجرای بازی، نام runner را در Discord نشان می‌دهد. برای نمایش فقط Game Name خاموش کنید.
 Pipeline / shared cache for CNF ||| Pipeline / کش مشترک CNF
 Pipeline / shared cache for Original CNF ||| Pipeline / کش مشترک Original CNF
 Pipeline / shared cache for Larpcity ||| Pipeline / کش مشترک Larpcity
 Pipeline / shared cache for Larp-AMD ||| Pipeline / کش مشترک Larp-AMD
 Show your Americas Launcher status on Discord while the launcher is open. ||| وقتی لانچر باز است، وضعیت Americas Launcher را در Discord نشان بده.
-Show the active build name on Discord while a game is running. Turn this off to only show GTA VI. ||| هنگام اجرای بازی، نام نسخه فعال را در Discord نشان بده. برای نمایش فقط GTA VI این گزینه را خاموش کنید.
+Show the active build name on Discord while a game is running. Turn this off to only show Game Name. ||| هنگام اجرای بازی، نام نسخه فعال را در Discord نشان بده. برای نمایش فقط Game Name این گزینه را خاموش کنید.
 If Windows Security flags Original CNF, keep the file blocked. Check the download source and ask the runner’s maintainers to review the alert before running it. ||| اگر امنیت Windows دربارهٔ Original CNF هشدار داد، فایل را مسدود نگه دارید. منبع دانلود را بررسی کنید و پیش از اجرا از نگه‌دارندگان اجراکننده بخواهید هشدار را بررسی کنند.
 Which runner's saves do you want to bring back? ||| ذخیره‌های کدام runner را می‌خواهید برگردانید؟
 Wait until CNF has finished. ||| صبر کنید تا CNF تمام شود.
@@ -2474,7 +2474,7 @@ Update now ||| همین حالا به‌روزرسانی کن
 VIctory - Bogdy ||| VIctory - Bogdy
 Version: - ||| نسخه: -
 ViceX ||| ViceX
-ViceX is a free story mode trainer for GTA VI: 438 options in 12 languages, no telemetry. Press ||| ViceX یک ترینر رایگان حالت داستانی GTA VI است: ۴۳۸ گزینه در ۱۲ زبان، بدون تله‌متری. برای باز کردن منو کلید
+ViceX is a free story mode trainer for the game: 438 options in 12 languages, no telemetry. Press ||| ViceX یک ترینر رایگان حالت داستانی the game است: ۴۳۸ گزینه در ۱۲ زبان، بدون تله‌متری. برای باز کردن منو کلید
 in the game to open the menu. ||| را در بازی فشار دهید.
 Vise Mod ||| Vise Mod
 Vise Mod is the script extender that the trainer menu, Luau scripts and many mods run on. Open the trainer menu in the game with ||| Vise Mod همان افزونه اسکریپتی است که منوی Trainer، اسکریپت‌های Luau و بسیاری از مودها روی آن اجرا می‌شوند. منوی Trainer را در بازی با
@@ -2780,7 +2780,7 @@ Could not check or update: ||| بررسی یا به‌روزرسانی نامو�
 All installed mods are up to date. ||| همه مادهای نصب‌شده به‌روز هستند.
 Music in the game's radio ||| موسیقی در رادیوی بازی
 AI NPCs (VISE plugin) ||| NPCهای هوش مصنوعی (افزونه VISE)
-AI NPCs for GTA VI story mode ||| NPCهای هوش مصنوعی برای بخش داستانی GTA VI
+AI NPCs for story mode ||| NPCهای هوش مصنوعی برای بخش داستانی the game
 ViceNET is a VISE plugin. Vise Mod must be installed in the runner first. ||| ViceNET یک افزونه VISE است. ابتدا باید Vise Mod نصب شود.
 NPC styles in shops ||| استایل‌های NPC در فروشگاه‌ها
 NPC styles and clothes in shops ||| استایل‌ها و لباس‌های NPC در فروشگاه‌ها

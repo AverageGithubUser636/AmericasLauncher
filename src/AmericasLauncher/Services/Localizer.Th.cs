@@ -759,13 +759,13 @@ soon ||| เร็วๆ นี้
 Update Available ||| มีการอัปเดตใหม่
 Launcher Language ||| ภาษาของลอนเชอร์
 Show Runners Name: ON ||| แสดงชื่อ runner: เปิด
-Show the runner's name on Discord while a game is running. Turn this off to only show GTA VI. ||| แสดงชื่อ runner บน Discord ขณะเกมทำงาน ปิดเพื่อแสดงเฉพาะ GTA VI
+Show the runner's name on Discord while a game is running. Turn this off to only show Game Name. ||| แสดงชื่อ runner บน Discord ขณะเกมทำงาน ปิดเพื่อแสดงเฉพาะ Game Name
 Pipeline / shared cache for CNF ||| แคช Pipeline / แคชที่ใช้ร่วมกันของ CNF
 Pipeline / shared cache for Original CNF ||| แคช Pipeline / แคชที่ใช้ร่วมกันของ Original CNF
 Pipeline / shared cache for Larpcity ||| แคช Pipeline / แคชที่ใช้ร่วมกันของ Larpcity
 Pipeline / shared cache for Larp-AMD ||| แคช Pipeline / แคชที่ใช้ร่วมกันของ Larp-AMD
 Show your Americas Launcher status on Discord while the launcher is open. ||| แสดงสถานะ Americas Launcher บน Discord ขณะที่เปิดตัวเรียกใช้งานอยู่
-Show the active build name on Discord while a game is running. Turn this off to only show GTA VI. ||| แสดงชื่อ Build ที่ใช้งานอยู่บน Discord ขณะที่เกมทำงานอยู่ ปิดเพื่อแสดงเฉพาะ GTA VI
+Show the active build name on Discord while a game is running. Turn this off to only show Game Name. ||| แสดงชื่อ Build ที่ใช้งานอยู่บน Discord ขณะที่เกมทำงานอยู่ ปิดเพื่อแสดงเฉพาะ Game Name
 If Windows Security flags Original CNF, keep the file blocked. Check the download source and ask the runner’s maintainers to review the alert before running it. ||| หากความปลอดภัยของ Windows แจ้งเตือนเกี่ยวกับ Original CNF ให้คงการบล็อกไฟล์ไว้ ตรวจสอบแหล่งดาวน์โหลดและขอให้ผู้ดูแลรันเนอร์ตรวจสอบคำเตือนก่อนเรียกใช้
 Mods for CNF may not work yet. This has not been tested. ||| ม็อดสำหรับ CNF อาจยังใช้ไม่ได้ เนื่องจากยังไม่ได้ทดสอบ
 %LOCALAPPDATA%\CNF-Larp\mods. The launcher creates it if it is missing. The folder cannot be changed here. ||| %LOCALAPPDATA%\CNF-Larp\mods หากไม่มี Launcher จะสร้างให้ ไม่สามารถเปลี่ยนโฟลเดอร์ได้ที่นี่
@@ -2460,7 +2460,7 @@ Update now ||| อัปเดตทันที
 VIctory - Bogdy ||| VIctory - Bogdy
 Version: - ||| เวอร์ชัน: -
 ViceX ||| ViceX
-ViceX is a free story mode trainer for GTA VI: 438 options in 12 languages, no telemetry. Press ||| ViceX คือเทรนเนอร์ฟรีสำหรับโหมดเนื้อเรื่องของ GTA VI: 438 ตัวเลือกใน 12 ภาษา ไม่มีการส่งข้อมูลกลับ กด
+ViceX is a free story mode trainer for the game: 438 options in 12 languages, no telemetry. Press ||| ViceX คือเทรนเนอร์ฟรีสำหรับโหมดเนื้อเรื่องของ the game: 438 ตัวเลือกใน 12 ภาษา ไม่มีการส่งข้อมูลกลับ กด
 in the game to open the menu. ||| ในเกมเพื่อเปิดเมนู
 Vise Mod ||| Vise Mod
 Vise Mod is the script extender that the trainer menu, Luau scripts and many mods run on. Open the trainer menu in the game with ||| Vise Mod เป็นตัวขยายสคริปต์ที่เมนู trainer สคริปต์ Luau และม็อดจำนวนมากทำงานบนมัน เปิดเมนู trainer ในเกมด้วย
@@ -2688,7 +2688,7 @@ Could not check or update: ||| ตรวจสอบหรืออัปเด�
 All installed mods are up to date. ||| ม็อดที่ติดตั้งทั้งหมดเป็นเวอร์ชันล่าสุด
 Music in the game's radio ||| เพลงในวิทยุของเกม
 AI NPCs (VISE plugin) ||| NPC AI (ปลั๊กอิน VISE)
-AI NPCs for GTA VI story mode ||| NPC AI สำหรับโหมดเนื้อเรื่อง GTA VI
+AI NPCs for story mode ||| NPC AI สำหรับโหมดเนื้อเรื่อง the game
 ViceNET is a VISE plugin. Vise Mod must be installed in the runner first. ||| ViceNET เป็นปลั๊กอิน VISE ต้องติดตั้ง Vise Mod ก่อน
 NPC styles in shops ||| สไตล์ NPC ในร้านค้า
 NPC styles and clothes in shops ||| สไตล์และเสื้อผ้า NPC ในร้านค้า

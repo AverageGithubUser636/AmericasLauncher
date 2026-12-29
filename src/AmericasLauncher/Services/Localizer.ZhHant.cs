@@ -1039,7 +1039,7 @@ Pipeline / shared cache for Original CNF ||| Original CNF 的管線/共用快取
 Pipeline / shared cache for Larpcity ||| Larpcity 的管線/共用快取
 Pipeline / shared cache for Larp-AMD ||| Larp-AMD 的管線/共用快取
 Show your Americas Launcher status on Discord while the launcher is open. ||| 啟動器開啟時，在 Discord 上顯示 Americas Launcher 狀態。
-Show the active build name on Discord while a game is running. Turn this off to only show GTA VI. ||| 遊戲執行時在 Discord 上顯示目前版本名稱。關閉後僅顯示 GTA VI。
+Show the active build name on Discord while a game is running. Turn this off to only show Game Name. ||| 遊戲執行時在 Discord 上顯示目前版本名稱。關閉後僅顯示 Game Name。
 If Windows Security flags Original CNF, keep the file blocked. Check the download source and ask the runner’s maintainers to review the alert before running it. ||| 如果 Windows 安全性對 Original CNF 發出警示，請保持檔案封鎖狀態。請確認下載來源，並在執行前請執行器維護者檢查警示。
 Mods for CNF may not work yet. This has not been tested. ||| CNF 的模組可能暫時無法使用，尚未測試。
 %LOCALAPPDATA%\CNF-Larp\mods. The launcher creates it if it is missing. The folder cannot be changed here. ||| %LOCALAPPDATA%\CNF-Larp\mods。如果缺失，啟動器會建立它。此處無法更改該資料夾。
@@ -1349,7 +1349,7 @@ Re-Save brings back the saves from before Install for:  ||| Re-Save 會還原安
 Re-Save failed:  ||| Re-Save 失敗： 
 Select Version (+ Pre-Release) ||| 選取 Build(All)
 Show Runners Name: ON ||| 顯示執行器名稱：開啟
-Show the runner's name on Discord while a game is running. Turn this off to only show GTA VI. ||| 遊戲執行時在 Discord 上顯示執行器名稱。關閉後只顯示 GTA VI。
+Show the runner's name on Discord while a game is running. Turn this off to only show Game Name. ||| 遊戲執行時在 Discord 上顯示執行器名稱。關閉後只顯示 Game Name。
 Some files could not be deleted:\n ||| 部分檔案無法刪除：\n
 Stable Last ||| 最新穩定版
 Start  ||| 開始 
@@ -2459,7 +2459,7 @@ Update now ||| 立即更新
 VIctory - Bogdy ||| VIctory - Bogdy
 Version: - ||| 版本：-
 ViceX ||| ViceX
-ViceX is a free story mode trainer for GTA VI: 438 options in 12 languages, no telemetry. Press ||| ViceX 是適用於 GTA VI 劇情模式的免費修改器：438 個選項，支援 12 種語言，無遙測。在遊戲中按
+ViceX is a free story mode trainer for the game: 438 options in 12 languages, no telemetry. Press ||| ViceX 是適用於 the game 劇情模式的免費修改器：438 個選項，支援 12 種語言，無遙測。在遊戲中按
 in the game to open the menu. ||| 開啟選單。
 Vise Mod ||| Vise Mod
 Vise Mod is the script extender that the trainer menu, Luau scripts and many mods run on. Open the trainer menu in the game with ||| Vise Mod 是修改器選單、Luau 腳本與許多模組所依賴的腳本擴充器。在遊戲中開啟修改器選單的按鍵為
@@ -2687,7 +2687,7 @@ Could not check or update: ||| 無法檢查或更新：
 All installed mods are up to date. ||| 所有已安裝的模組都是最新版本。
 Music in the game's radio ||| 遊戲電台中的音樂
 AI NPCs (VISE plugin) ||| AI NPC（VISE 外掛）
-AI NPCs for GTA VI story mode ||| GTA VI 故事模式 AI NPC
+AI NPCs for story mode ||| the game 故事模式 AI NPC
 ViceNET is a VISE plugin. Vise Mod must be installed in the runner first. ||| ViceNET 是 VISE 外掛，必須先安裝 Vise Mod。
 NPC styles in shops ||| 商店中的 NPC 造型
 NPC styles and clothes in shops ||| 商店中的 NPC 造型與服裝

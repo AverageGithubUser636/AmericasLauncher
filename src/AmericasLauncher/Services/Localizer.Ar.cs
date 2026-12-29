@@ -1017,7 +1017,7 @@ Pipeline / shared cache for Original CNF ||| كاش البايبلاين / ال�
 Pipeline / shared cache for Larpcity ||| كاش البايبلاين / الكاش المشترك لـ Larpcity
 Pipeline / shared cache for Larp-AMD ||| كاش البايبلاين / الكاش المشترك لـ Larp-AMD
 Show your Americas Launcher status on Discord while the launcher is open. ||| اعرض حالتك في Americas Launcher على Discord أثناء فتح اللانشر.
-Show the active build name on Discord while a game is running. Turn this off to only show GTA VI. ||| اعرض اسم البناء النشط على Discord أثناء تشغيل اللعبة. أوقف هذا الخيار لعرض GTA VI فقط.
+Show the active build name on Discord while a game is running. Turn this off to only show Game Name. ||| اعرض اسم البناء النشط على Discord أثناء تشغيل اللعبة. أوقف هذا الخيار لعرض Game Name فقط.
 If Windows Security flags Original CNF, keep the file blocked. Check the download source and ask the runner’s maintainers to review the alert before running it. ||| إذا ظهر تحذير من أمن Windows بشأن Original CNF، فأبقِ الملف محظورًا. تحقق من مصدر التنزيل واطلب من القائمين على المشغّل مراجعة التحذير قبل تشغيله.
 Mods for CNF may not work yet. This has not been tested. ||| قد لا تعمل مودات CNF بعد. لم يتم اختبار ذلك.
 %LOCALAPPDATA%\CNF-Larp\mods. The launcher creates it if it is missing. The folder cannot be changed here. ||| ‎%LOCALAPPDATA%\CNF-Larp\mods‎. ينشئه اللانشر إذا لم يكن موجودًا. لا يمكن تغيير المجلد من هنا.
@@ -1301,7 +1301,7 @@ Re-Save brings back the saves from before Install for:  ||| «إعادة الح�
 Re-Save failed:  ||| فشلت إعادة الحفظ: 
 Select Version (+ Pre-Release) ||| اختيار البناء (الكل)
 Show Runners Name: ON ||| عرض اسم المشغّل: تشغيل
-Show the runner's name on Discord while a game is running. Turn this off to only show GTA VI. ||| اعرض اسم المشغّل على Discord أثناء تشغيل اللعبة. أوقف هذا الخيار لعرض GTA VI فقط.
+Show the runner's name on Discord while a game is running. Turn this off to only show Game Name. ||| اعرض اسم المشغّل على Discord أثناء تشغيل اللعبة. أوقف هذا الخيار لعرض Game Name فقط.
 Some files could not be deleted:\n ||| تعذّر حذف بعض الملفات:\n
 Stable Last ||| آخر إصدار مستقر
 Start  ||| شغّل 
@@ -2467,7 +2467,7 @@ Update now ||| التحديث الآن
 VIctory - Bogdy ||| VIctory - Bogdy
 Version: - ||| الإصدار: -
 ViceX ||| ViceX
-ViceX is a free story mode trainer for GTA VI: 438 options in 12 languages, no telemetry. Press ||| ViceX هو مدرب مجاني لوضع القصة في GTA VI: 438 خيارًا بـ 12 لغة، دون أي قياس عن بُعد. اضغط
+ViceX is a free story mode trainer for the game: 438 options in 12 languages, no telemetry. Press ||| ViceX هو مدرب مجاني لوضع القصة في the game: 438 خيارًا بـ 12 لغة، دون أي قياس عن بُعد. اضغط
 in the game to open the menu. ||| داخل اللعبة لفتح القائمة.
 Vise Mod ||| Vise Mod
 Vise Mod is the script extender that the trainer menu, Luau scripts and many mods run on. Open the trainer menu in the game with ||| Vise Mod هو موسّع السكربتات الذي تعمل عليه قائمة المدرب وسكربتات Luau وكثير من المودات. افتح قائمة المدرب داخل اللعبة باستخدام
@@ -2773,7 +2773,7 @@ Could not check or update: ||| تعذّر التحقق أو التحديث:
 All installed mods are up to date. ||| كل التعديلات المثبتة محدّثة.
 Music in the game's radio ||| موسيقى في راديو اللعبة
 AI NPCs (VISE plugin) ||| شخصيات ذكاء اصطناعي (إضافة VISE)
-AI NPCs for GTA VI story mode ||| شخصيات ذكاء اصطناعي لطور القصة في GTA VI
+AI NPCs for story mode ||| شخصيات ذكاء اصطناعي لطور القصة في the game
 ViceNET is a VISE plugin. Vise Mod must be installed in the runner first. ||| ViceNET هي إضافة VISE. يجب تثبيت Vise Mod أولاً في المشغّل.
 NPC styles in shops ||| أنماط الشخصيات في المتاجر
 NPC styles and clothes in shops ||| أنماط وملابس الشخصيات في المتاجر

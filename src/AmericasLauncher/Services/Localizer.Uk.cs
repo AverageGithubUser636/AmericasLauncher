@@ -1017,7 +1017,7 @@ Pipeline / shared cache for Original CNF ||| Спільний кеш конве�
 Pipeline / shared cache for Larpcity ||| Спільний кеш конвеєрів для Larpcity
 Pipeline / shared cache for Larp-AMD ||| Спільний кеш конвеєрів для Larp-AMD
 Show your Americas Launcher status on Discord while the launcher is open. ||| Показувати ваш статус Americas Launcher у Discord, поки лаунчер відкритий.
-Show the active build name on Discord while a game is running. Turn this off to only show GTA VI. ||| Показувати назву активної збірки в Discord, поки запущена гра. Вимкніть, щоб показувалося лише GTA VI.
+Show the active build name on Discord while a game is running. Turn this off to only show Game Name. ||| Показувати назву активної збірки в Discord, поки запущена гра. Вимкніть, щоб показувалося лише Game Name.
 If Windows Security flags Original CNF, keep the file blocked. Check the download source and ask the runner’s maintainers to review the alert before running it. ||| Якщо «Безпека Windows» попереджає про Original CNF, залиште файл заблокованим. Перевірте джерело завантаження й перед запуском попросіть розробників раннера розглянути попередження.
 Mods for CNF may not work yet. This has not been tested. ||| Моди для CNF можуть поки не працювати. Це не перевірялося.
 %LOCALAPPDATA%\CNF-Larp\mods. The launcher creates it if it is missing. The folder cannot be changed here. ||| %LOCALAPPDATA%\CNF-Larp\mods. Лаунчер створює її, якщо її немає. Папку тут змінити не можна.
@@ -1301,7 +1301,7 @@ Re-Save brings back the saves from before Install for:  ||| «Повернути
 Re-Save failed:  ||| Не вдалося повернути збереження: 
 Select Version (+ Pre-Release) ||| Вибрати збірку (усі)
 Show Runners Name: ON ||| Назва ранера: УВІМК.
-Show the runner's name on Discord while a game is running. Turn this off to only show GTA VI. ||| Показувати назву ранера в Discord, поки запущена гра. Вимкніть, щоб показувалося лише GTA VI.
+Show the runner's name on Discord while a game is running. Turn this off to only show Game Name. ||| Показувати назву ранера в Discord, поки запущена гра. Вимкніть, щоб показувалося лише Game Name.
 Some files could not be deleted:\n ||| Деякі файли не вдалося видалити:\n
 Stable Last ||| Остання стабільна
 Start  ||| Запустити 
@@ -2468,7 +2468,7 @@ Update now ||| Оновити зараз
 VIctory - Bogdy ||| VIctory - Bogdy
 Version: - ||| Версія: -
 ViceX ||| ViceX
-ViceX is a free story mode trainer for GTA VI: 438 options in 12 languages, no telemetry. Press ||| ViceX — безкоштовний трейнер для сюжетного режиму GTA VI: 438 опцій 12 мовами, без телеметрії. Натисніть
+ViceX is a free story mode trainer for the game: 438 options in 12 languages, no telemetry. Press ||| ViceX — безкоштовний трейнер для сюжетного режиму the game: 438 опцій 12 мовами, без телеметрії. Натисніть
 in the game to open the menu. ||| у грі, щоб відкрити меню.
 Vise Mod ||| Vise Mod
 Vise Mod is the script extender that the trainer menu, Luau scripts and many mods run on. Open the trainer menu in the game with ||| Vise Mod — розширювач скриптів, на якому працюють меню трейнера, скрипти Luau та багато модів. Відкрийте меню трейнера в грі клавішею
@@ -2774,7 +2774,7 @@ Could not check or update: ||| Не вдалося перевірити або �
 All installed mods are up to date. ||| Усі встановлені моди оновлені.
 Music in the game's radio ||| Музика в ігровому радіо
 AI NPCs (VISE plugin) ||| ШІ NPC (плагін VISE)
-AI NPCs for GTA VI story mode ||| ШІ NPC для сюжетного режиму GTA VI
+AI NPCs for story mode ||| ШІ NPC для сюжетного режиму the game
 ViceNET is a VISE plugin. Vise Mod must be installed in the runner first. ||| ViceNET — це плагін VISE. Спочатку встановіть Vise Mod.
 NPC styles in shops ||| Стилі NPC у магазинах
 NPC styles and clothes in shops ||| Стилі та одяг NPC у магазинах

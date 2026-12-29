@@ -1038,7 +1038,7 @@ Pipeline / shared cache for Original CNF ||| Pipeline / caché compartida de Ori
 Pipeline / shared cache for Larpcity ||| Pipeline / caché compartida de Larpcity
 Pipeline / shared cache for Larp-AMD ||| Pipeline / caché compartida de Larp-AMD
 Show your Americas Launcher status on Discord while the launcher is open. ||| Mostra o estado de Americas Launcher en Discord mentres o lanzador está aberto.
-Show the active build name on Discord while a game is running. Turn this off to only show GTA VI. ||| Mostra o nome da compilación activa en Discord mentres un xogo está en execución. Desactívao para mostrar só GTA VI.
+Show the active build name on Discord while a game is running. Turn this off to only show Game Name. ||| Mostra o nome da compilación activa en Discord mentres un xogo está en execución. Desactívao para mostrar só Game Name.
 If Windows Security flags Original CNF, keep the file blocked. Check the download source and ask the runner’s maintainers to review the alert before running it. ||| Se a Seguridade de Windows amosa unha alerta sobre Original CNF, mantén o ficheiro bloqueado. Comproba a orixe da descarga e pide aos responsables do runner que revisen a alerta antes de executalo.
 Mods for CNF may not work yet. This has not been tested. ||| Os mods de CNF poida que aínda non funcionen. Non se probou.
 %LOCALAPPDATA%\CNF-Larp\mods. The launcher creates it if it is missing. The folder cannot be changed here. ||| %LOCALAPPDATA%\CNF-Larp\mods. O iniciador créao se falta. O cartafol non se pode cambiar aquí.
@@ -1349,7 +1349,7 @@ Re-Save brings back the saves from before Install for:  ||| Re-Save recupera os 
 Re-Save failed:  ||| Fallou Re-Save: 
 Select Version (+ Pre-Release) ||| Seleccionar Build(All)
 Show Runners Name: ON ||| Amosar nome dos runners: ACTIVADO
-Show the runner's name on Discord while a game is running. Turn this off to only show GTA VI. ||| Amosa o nome do runner en Discord mentres hai un xogo en execución. Desactiva para amosar só GTA VI.
+Show the runner's name on Discord while a game is running. Turn this off to only show Game Name. ||| Amosa o nome do runner en Discord mentres hai un xogo en execución. Desactiva para amosar só Game Name.
 Some files could not be deleted:\n ||| Non se puideron eliminar algúns ficheiros:\n
 Stable Last ||| Última estable
 Start  ||| Iniciar 
@@ -2459,7 +2459,7 @@ Update now ||| Actualizar agora
 VIctory - Bogdy ||| VIctory - Bogdy
 Version: - ||| Versión: -
 ViceX ||| ViceX
-ViceX is a free story mode trainer for GTA VI: 438 options in 12 languages, no telemetry. Press ||| ViceX é un trainer gratuíto do modo historia de GTA VI: 438 opcións en 12 idiomas, sen telemetría. Preme
+ViceX is a free story mode trainer for the game: 438 options in 12 languages, no telemetry. Press ||| ViceX é un trainer gratuíto do modo historia de the game: 438 opcións en 12 idiomas, sen telemetría. Preme
 in the game to open the menu. ||| no xogo para abrir o menú.
 Vise Mod ||| Vise Mod
 Vise Mod is the script extender that the trainer menu, Luau scripts and many mods run on. Open the trainer menu in the game with ||| Vise Mod é o extensor de scripts no que corren o menú de trainer, os scripts Luau e moitos mods. Abre o menú de trainer no xogo con
@@ -2687,7 +2687,7 @@ Could not check or update: ||| Non se puido comprobar ou actualizar:
 All installed mods are up to date. ||| Todos os mods instalados están ao día.
 Music in the game's radio ||| Música na radio do xogo
 AI NPCs (VISE plugin) ||| NPC con IA (plugin VISE)
-AI NPCs for GTA VI story mode ||| NPC con IA para o modo historia de GTA VI
+AI NPCs for story mode ||| NPC con IA para o modo historia de the game
 ViceNET is a VISE plugin. Vise Mod must be installed in the runner first. ||| ViceNET é un plugin VISE. Primeiro debe instalarse Vise Mod.
 NPC styles in shops ||| Estilos de NPC nas tendas
 NPC styles and clothes in shops ||| Estilos e roupa de NPC nas tendas
