@@ -34,6 +34,7 @@ public partial class MainWindow
         ("Real Brands VI", ModPickBrands, BrandsRunnersText),
         ("Sawgrass", ModPickSawgrass, SawgrassRunnersText),
         ("Auto Indicators", ModPickAutoIndicators, AutoIndicatorsStatusText),
+        ("Tennis, Anyone?", ModPickTennisAnyone, TennisAnyoneStatusText),
         ("Immersive Lights", ModPickImmersiveLights, ImmersiveLightsStatusText),
         ("Radio Volume", ModPickRadioVolume, RadioVolumeStatusText),
         ("Realistic Damage", ModPickRealisticDamage, RealisticDamageStatusText),
