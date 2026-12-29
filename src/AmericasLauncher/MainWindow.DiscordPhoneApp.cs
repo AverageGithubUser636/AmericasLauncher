@@ -41,8 +41,8 @@ public partial class MainWindow
         var rows = DiscordPhoneInstalledRows();
         if (DiscordPhoneStatusText != null)
             DiscordPhoneStatusText.Text = rows.Count == 0
-                ? "Not installed"
-                : "Installed in: " + string.Join(", ", rows.Select(r => r.T.Runner.Title));
+                ? "Not installed for any runner."
+                : "Installed for: " + string.Join(", ", rows.Select(r => r.T.Runner.Title));
         if (DiscordPhoneDeleteButton != null)
             DiscordPhoneDeleteButton.IsEnabled = rows.Count > 0 && !_discordPhoneBusy;
         if (DiscordPhoneInstallButton != null)

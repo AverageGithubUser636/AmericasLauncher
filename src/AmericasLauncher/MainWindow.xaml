@@ -4246,7 +4246,7 @@
                                             <StackPanel>
                                                 <TextBlock Text="Discord Phone App" FontSize="{StaticResource Type.Title}" FontWeight="SemiBold" Foreground="{DynamicResource Text.Heading}"/>
                                                 <TextBlock Text="by CodeChrisB" FontSize="{StaticResource Type.Small}" Foreground="{DynamicResource Text.Secondary}" Margin="0,2,0,0"/>
-                                                <TextBlock x:Name="DiscordPhoneStatusText" Text="Not installed" FontSize="{StaticResource Type.Small}" Foreground="{DynamicResource Text.Muted}" Margin="0,10,0,0" TextWrapping="Wrap"/>
+                                                <TextBlock x:Name="DiscordPhoneStatusText" Text="Not installed for any runner." FontSize="{StaticResource Type.Small}" Foreground="{DynamicResource Text.Muted}" Margin="0,10,0,0" TextWrapping="Wrap"/>
                                                 <Border Background="{DynamicResource Badge.AttentionSurface}" CornerRadius="6" Padding="10,6" Margin="0,10,0,0">
                                                     <TextBlock Text="Requires VISE and Microsoft Edge WebView2 Runtime (built into Windows 11)." FontSize="{StaticResource Type.Small}" Foreground="{DynamicResource Status.WarningVivid}" TextWrapping="Wrap"/>
                                                 </Border>
