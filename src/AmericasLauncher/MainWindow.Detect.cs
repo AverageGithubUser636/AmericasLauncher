@@ -46,6 +46,7 @@ public partial class MainWindow
         void AddBuiltIn(BuiltInRunner runner, Func<string> exe) => Add(runner.Id, runner.Title, exe);
 
         AddBuiltIn(BuiltInRunners.Darner, () => DarnerExe);
+        AddBuiltIn(BuiltInRunners.Darner, () => DarnerExe is { Length: > 0 } d && Path.GetDirectoryName(d) is { } dir ? Path.Combine(dir, "native", "darner.exe") : "");
         AddBuiltIn(BuiltInRunners.Darner, () => DarnerExe is { Length: > 0 } d && Path.GetDirectoryName(d) is { } dir ? Path.Combine(dir, "game_scarlett_master.exe") : "");
         AddBuiltIn(BuiltInRunners.ReVictory, () => ReVIctoryExe);
         foreach (var cnf in Enum.GetValues<CnfRunner>())
