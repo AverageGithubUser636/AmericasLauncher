@@ -44,6 +44,7 @@ public partial class LmbPanel : UserControl
 
         _selection = LmbSelection();
         ThumbOffset.X = SlotOffset(_selection);
+        ApplyConsole(_selection);
 
         ShowState();
         _ = RefreshLatestAsync();
@@ -223,7 +224,19 @@ public partial class LmbPanel : UserControl
     {
         _selection = selection;
         ThumbOffset.X = SlotOffset(selection);
+        ApplyConsole(selection);
         LmbSaveSelection(selection);
+    }
+
+    /// <summary>Colours the five presets: the selected one stays white on the red thumb, the rest use the
+    /// theme's secondary text, so they stay readable in the light theme (as Vodka's console switch).</summary>
+    private void ApplyConsole(string selection)
+    {
+        SeriesSButton.SetResourceReference(Control.ForegroundProperty, selection == "S" ? "Text.OnAccent" : "Text.Secondary");
+        SeriesXButton.SetResourceReference(Control.ForegroundProperty, selection == "X" ? "Text.OnAccent" : "Text.Secondary");
+        Ps5ProButton.SetResourceReference(Control.ForegroundProperty, selection == "PS5P" ? "Text.OnAccent" : "Text.Secondary");
+        LowSpecButton.SetResourceReference(Control.ForegroundProperty, selection == "LOW8" ? "Text.OnAccent" : "Text.Secondary");
+        HighEndPcButton.SetResourceReference(Control.ForegroundProperty, selection == "HEPC" ? "Text.OnAccent" : "Text.Secondary");
     }
 
     private void Launch_Click(object sender, RoutedEventArgs e) => _ = Run(async () =>
