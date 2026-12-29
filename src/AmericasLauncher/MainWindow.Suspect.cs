@@ -332,11 +332,13 @@ public partial class MainWindow
                 SetSuspectPrompt(plain);
                 Dispatcher.BeginInvoke(() => RunnerConsole.FocusInputFor(RunnerIds.Suspect));
             }
-            var launchEnv = _launchStore.Get(RunnerIds.Suspect)?.Env is { Count: > 0 } saved
+            var launchOptions = _launchStore.Get(RunnerIds.Suspect);
+            var launchEnv = launchOptions?.Env is { Count: > 0 } saved
                 ? saved.ToDictionary(kv => kv.Key, kv => (string?)kv.Value, StringComparer.OrdinalIgnoreCase)
                 : null;
+            var fullArgs = string.IsNullOrWhiteSpace(launchOptions?.ExtraArgs) ? args : $"{args} {launchOptions.ExtraArgs.Trim()}";
             var code = await ProcessRunner.RunInteractiveAsync(
-                exe, args, Path.GetDirectoryName(exe), Line,
+                exe, fullArgs, Path.GetDirectoryName(exe), Line,
                 send => { _suspectSend = send; },
                 cts.Token,
                 environment: launchEnv,
