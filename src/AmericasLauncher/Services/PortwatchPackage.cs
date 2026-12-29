@@ -6,7 +6,8 @@ using System.Text.RegularExpressions;
 
 namespace AmericasLauncher.Services;
 
-internal sealed record PortwatchRunner(string Build, string Name, string Exe, string? Mods, bool AllowPlugins = true)
+internal sealed record PortwatchRunner(string Build, string Name, string Exe, string? Mods, bool AllowPlugins = true,
+    bool ViceHookUnknown = false)
 {
     // VISE loads plugins/scripts next to the executable. A runner's mods directory may be elsewhere.
     internal string Destination(string relative)
@@ -31,7 +32,7 @@ internal sealed record PortwatchRunner(string Build, string Name, string Exe, st
             area = ext switch
             {
                 ".dll" => "mods",
-                ".asi" when vise && !viceHook => "plugins",
+                ".asi" when vise && !viceHook && !ViceHookUnknown => "plugins",
                 ".asi" when viceHook && !vise => "mods",
                 ".asi" => throw new InvalidDataException("This ASI needs a single identifiable loader. Check the creator’s instructions for VISE or ViceHook."),
                 ".luau" => "scripts",
