@@ -101,7 +101,7 @@ public partial class MainWindow
 
         foreach (var (runnerName, runnerDir) in installed)
         {
-            var foundMods = new List<(string Label, RadioButton? Pick)>();
+            var foundMods = new List<(string Label, RadioButton? Pick, string? FilePath)>();
             var addedLabels = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
             // 1. Launcher-managed mods matching this runner's title inside their status text.
@@ -118,7 +118,7 @@ public partial class MainWindow
                                 && !status.Contains("Suspect Classic", StringComparison.OrdinalIgnoreCase)
                                 && !status.Contains("Suspect Native", StringComparison.OrdinalIgnoreCase));
                 if (match && addedLabels.Add(modName))
-                    foundMods.Add((modName, pick));
+                    foundMods.Add((modName, pick, null));
             }
 
             // 2. Also scan disk folders for loose .dll / .asi / .luau files not covered by text matching.
@@ -149,7 +149,7 @@ public partial class MainWindow
                                                  || stem.Replace("_", "").Replace("-", "").Contains(l.Replace(" ", ""), StringComparison.OrdinalIgnoreCase)))
                             continue;
                         if (addedLabels.Add(normalized))
-                            foundMods.Add((Path.GetFileName(file), null));
+                            foundMods.Add((Path.GetFileName(file), null, file));
                     }
                 }
                 catch { /* ignore unreadable folder */ }
@@ -159,7 +159,7 @@ public partial class MainWindow
         }
     }
 
-    private Border BuildRunnerModsCard(string runnerName, string runnerDir, List<(string Label, RadioButton? Pick)> mods)
+    private Border BuildRunnerModsCard(string runnerName, string runnerDir, List<(string Label, RadioButton? Pick, string? FilePath)> mods)
     {
         var header = new DockPanel { Margin = new Thickness(0, 0, 0, 10) };
 
@@ -227,7 +227,7 @@ public partial class MainWindow
         else
         {
             var wrap = new WrapPanel { Margin = new Thickness(0, 2, 0, 0) };
-            foreach (var (label, pick) in mods.OrderBy(m => m.Label, StringComparer.OrdinalIgnoreCase))
+            foreach (var (label, pick, filePath) in mods.OrderBy(m => m.Label, StringComparer.OrdinalIgnoreCase))
             {
                 var dot = new Border
                 {
@@ -238,48 +238,98 @@ public partial class MainWindow
                     Margin = new Thickness(0, 0, 7, 0),
                     VerticalAlignment = VerticalAlignment.Center,
                 };
-                var row = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center };
-                row.Children.Add(dot);
-                row.Children.Add(new TextBlock
+                var textBlock = new TextBlock
                 {
                     Text = label,
                     FontSize = 12.5,
                     Foreground = ThemeBrushes.Get("Text.Body"),
                     VerticalAlignment = VerticalAlignment.Center,
-                });
+                };
+                var row = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center };
+                row.Children.Add(dot);
+                row.Children.Add(textBlock);
 
-                if (pick != null)
+                var trash = new Button
                 {
-                    var chip = new Button
+                    Style = (Style)FindResource("FolderRowDangerButton"),
+                    Tag = "\uE74D",
+                    Width = 26,
+                    Height = 26,
+                    Margin = new Thickness(6, 0, 0, 0),
+                    VerticalAlignment = VerticalAlignment.Center,
+                    ToolTip = filePath != null ? $"Delete {label}" : $"Uninstall {label} on the Mods tab",
+                };
+                if (filePath != null)
+                {
+                    var pathCopy = filePath;
+                    trash.Click += (_, _) =>
                     {
-                        Content = row,
-                        Style = (Style)FindResource("SecondaryButton"),
-                        Padding = new Thickness(10, 5, 11, 5),
-                        Margin = new Thickness(0, 0, 8, 8),
-                        ToolTip = $"Open {label} on the Mods tab",
+                        if (LocBox.Show($"Delete {label} from {runnerName}?\n\n{pathCopy}",
+                                "Delete mod", MessageBoxButton.YesNo, MessageBoxImage.Warning) != MessageBoxResult.Yes) return;
+                        try
+                        {
+                            if (File.Exists(pathCopy)) File.Delete(pathCopy);
+                        }
+                        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+                        {
+                            LocBox.Show($"Could not delete {label}: {ex.Message}", "Delete mod", MessageBoxButton.OK, MessageBoxImage.Warning);
+                        }
+                        RefreshModsRunnersTab();
                     };
-                    chip.Click += (_, _) =>
+                }
+                else if (pick != null)
+                {
+                    var pickCopy = pick;
+                    trash.Click += (_, _) =>
                     {
                         ModsInstallerTab.IsChecked = true;
                         ModGroupAllTab.IsChecked = true;
-                        pick.IsChecked = true;
-                        pick.BringIntoView();
+                        pickCopy.IsChecked = true;
+                        pickCopy.BringIntoView();
                     };
-                    wrap.Children.Add(chip);
+                }
+
+                var chipContent = new DockPanel { LastChildFill = true };
+                DockPanel.SetDock(trash, Dock.Right);
+                chipContent.Children.Add(trash);
+
+                if (pick != null)
+                {
+                    var nameBtn = new Button
+                    {
+                        Content = row,
+                        Background = Brushes.Transparent,
+                        BorderThickness = new Thickness(0),
+                        Padding = new Thickness(0),
+                        Cursor = System.Windows.Input.Cursors.Hand,
+                        VerticalAlignment = VerticalAlignment.Center,
+                        ToolTip = $"Open {label} on the Mods tab",
+                    };
+                    var pickCopy = pick;
+                    nameBtn.Click += (_, _) =>
+                    {
+                        ModsInstallerTab.IsChecked = true;
+                        ModGroupAllTab.IsChecked = true;
+                        pickCopy.IsChecked = true;
+                        pickCopy.BringIntoView();
+                    };
+                    chipContent.Children.Add(nameBtn);
                 }
                 else
                 {
-                    wrap.Children.Add(new Border
-                    {
-                        Background = ThemeBrushes.Get("Surface.Card"),
-                        BorderBrush = ThemeBrushes.Get("Border.Card"),
-                        BorderThickness = new Thickness(1),
-                        CornerRadius = new CornerRadius(6),
-                        Padding = new Thickness(10, 5, 11, 5),
-                        Margin = new Thickness(0, 0, 8, 8),
-                        Child = row,
-                    });
+                    chipContent.Children.Add(row);
                 }
+
+                wrap.Children.Add(new Border
+                {
+                    Background = ThemeBrushes.Get("Surface.Card"),
+                    BorderBrush = ThemeBrushes.Get("Border.Card"),
+                    BorderThickness = new Thickness(1),
+                    CornerRadius = new CornerRadius(7),
+                    Padding = new Thickness(10, 3, 4, 3),
+                    Margin = new Thickness(0, 0, 8, 8),
+                    Child = chipContent,
+                });
             }
             body.Children.Add(wrap);
         }
