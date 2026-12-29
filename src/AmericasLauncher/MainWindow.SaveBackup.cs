@@ -88,9 +88,22 @@ public partial class MainWindow
             DataFolderSource(BuiltInRunners.CnfGimzzy, Path.Combine(GimzzyDataRoot, "data")),
             DataFolderSource(BuiltInRunners.Tequila, TequilaService.DataDir),
             DataFolderSource(BuiltInRunners.Coroq, Path.Combine(CoroqService.Dir, "data")),
-            new("Suspect Classic", FindSavesFolderIn(Path.Combine(SuspectPackage.ClassicDir, "data")), Path.Combine(SuspectPackage.ClassicDir, "data"), false),
-            new("Suspect Native", FindSavesFolderIn(Path.Combine(SuspectPackage.NativeDir, "data")), Path.Combine(SuspectPackage.NativeDir, "data"), false),
+            SuspectSaveSource("Suspect Classic", native: false),
+            SuspectSaveSource("Suspect Native", native: true),
         ];
+    }
+
+    private static BackupSource SuspectSaveSource(string label, bool native)
+    {
+        var local = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
+        var altData = Path.Combine(local, native ? "suspect-native" : "suspect-classic", "data");
+        var pkgData = Path.Combine(native ? SuspectPackage.NativeDir : SuspectPackage.ClassicDir, "data");
+        var altSaves = FindSavesFolderIn(altData);
+        if (altSaves != null) return new(label, altSaves, altData, false);
+        var pkgSaves = FindSavesFolderIn(pkgData);
+        if (pkgSaves != null) return new(label, pkgSaves, pkgData, false);
+        var hint = Directory.Exists(altData) ? altData : Directory.Exists(pkgData) ? pkgData : altData;
+        return new(label, null, hint, false);
     }
 
     private List<BackupSource> SaveBackupSources()
