@@ -3130,7 +3130,7 @@
                                             <Border DockPanel.Dock="Left" Style="{StaticResource ModTile}" Background="{StaticResource Mod.PcFixes}"><TextBlock Text="&#xE804;" Style="{StaticResource ModTileGlyph}"/></Border>
                                             <StackPanel VerticalAlignment="Center">
                                                 <TextBlock Text="Auto Indicators" FontSize="{StaticResource Type.Body}" FontWeight="SemiBold" Foreground="{DynamicResource Text.Heading}" TextTrimming="CharacterEllipsis"/>
-                                                <TextBlock Text="GPS turn signals (VISE)" FontSize="{StaticResource Type.Small}" Foreground="{DynamicResource Text.Secondary}" Margin="0,2,0,0" TextTrimming="CharacterEllipsis"/>
+                                                <TextBlock Text="{Binding Text, ElementName=AutoIndicatorsStatusText}" FontSize="{StaticResource Type.Small}" Foreground="{DynamicResource Text.Secondary}" Margin="0,2,0,0" TextTrimming="CharacterEllipsis"/>
                                             </StackPanel>
                                         </DockPanel>
                                     </RadioButton>
@@ -3142,7 +3142,7 @@
                                             <Border DockPanel.Dock="Left" Style="{StaticResource ModTile}" Background="{StaticResource Mod.PcFixes}"><TextBlock Text="&#xE706;" Style="{StaticResource ModTileGlyph}"/></Border>
                                             <StackPanel VerticalAlignment="Center">
                                                 <TextBlock Text="Immersive Lights" FontSize="{StaticResource Type.Body}" FontWeight="SemiBold" Foreground="{DynamicResource Text.Heading}" TextTrimming="CharacterEllipsis"/>
-                                                <TextBlock Text="Idle brake lights (VISE)" FontSize="{StaticResource Type.Small}" Foreground="{DynamicResource Text.Secondary}" Margin="0,2,0,0" TextTrimming="CharacterEllipsis"/>
+                                                <TextBlock Text="{Binding Text, ElementName=ImmersiveLightsStatusText}" FontSize="{StaticResource Type.Small}" Foreground="{DynamicResource Text.Secondary}" Margin="0,2,0,0" TextTrimming="CharacterEllipsis"/>
                                             </StackPanel>
                                         </DockPanel>
                                     </RadioButton>
@@ -3154,7 +3154,7 @@
                                             <Border DockPanel.Dock="Left" Style="{StaticResource ModTile}" Background="{StaticResource Mod.PcFixes}"><TextBlock Text="&#xE767;" Style="{StaticResource ModTileGlyph}"/></Border>
                                             <StackPanel VerticalAlignment="Center">
                                                 <TextBlock Text="Radio Volume" FontSize="{StaticResource Type.Body}" FontWeight="SemiBold" Foreground="{DynamicResource Text.Heading}" TextTrimming="CharacterEllipsis"/>
-                                                <TextBlock Text="Quick radio volume (VISE)" FontSize="{StaticResource Type.Small}" Foreground="{DynamicResource Text.Secondary}" Margin="0,2,0,0" TextTrimming="CharacterEllipsis"/>
+                                                <TextBlock Text="{Binding Text, ElementName=RadioVolumeStatusText}" FontSize="{StaticResource Type.Small}" Foreground="{DynamicResource Text.Secondary}" Margin="0,2,0,0" TextTrimming="CharacterEllipsis"/>
                                             </StackPanel>
                                         </DockPanel>
                                     </RadioButton>
@@ -3166,7 +3166,7 @@
                                             <Border DockPanel.Dock="Left" Style="{StaticResource ModTile}" Background="{StaticResource Mod.PcFixes}"><TextBlock Text="&#xE7BA;" Style="{StaticResource ModTileGlyph}"/></Border>
                                             <StackPanel VerticalAlignment="Center">
                                                 <TextBlock Text="Realistic Damage" FontSize="{StaticResource Type.Body}" FontWeight="SemiBold" Foreground="{DynamicResource Text.Heading}" TextTrimming="CharacterEllipsis"/>
-                                                <TextBlock Text="Vehicle deformation (VISE)" FontSize="{StaticResource Type.Small}" Foreground="{DynamicResource Text.Secondary}" Margin="0,2,0,0" TextTrimming="CharacterEllipsis"/>
+                                                <TextBlock Text="{Binding Text, ElementName=RealisticDamageStatusText}" FontSize="{StaticResource Type.Small}" Foreground="{DynamicResource Text.Secondary}" Margin="0,2,0,0" TextTrimming="CharacterEllipsis"/>
                                             </StackPanel>
                                         </DockPanel>
                                     </RadioButton>
@@ -3178,7 +3178,7 @@
                                             <Border DockPanel.Dock="Left" Style="{StaticResource ModTile}" Background="{StaticResource Mod.PcFixes}"><TextBlock Text="&#xE8F2;" Style="{StaticResource ModTileGlyph}"/></Border>
                                             <StackPanel VerticalAlignment="Center">
                                                 <TextBlock Text="ViceNET" FontSize="{StaticResource Type.Body}" FontWeight="SemiBold" Foreground="{DynamicResource Text.Heading}" TextTrimming="CharacterEllipsis"/>
-                                                <TextBlock Text="AI NPCs (VISE plugin)" FontSize="{StaticResource Type.Small}" Foreground="{DynamicResource Text.Secondary}" Margin="0,2,0,0" TextTrimming="CharacterEllipsis"/>
+                                                <TextBlock Text="{Binding Text, ElementName=ViceNetStatusText}" FontSize="{StaticResource Type.Small}" Foreground="{DynamicResource Text.Secondary}" Margin="0,2,0,0" TextTrimming="CharacterEllipsis"/>
                                             </StackPanel>
                                         </DockPanel>
                                     </RadioButton>
@@ -3190,7 +3190,7 @@
                                             <Border DockPanel.Dock="Left" Style="{StaticResource ModTile}" Background="{StaticResource Mod.PcFixes}"><TextBlock Text="&#xE719;" Style="{StaticResource ModTileGlyph}"/></Border>
                                             <StackPanel VerticalAlignment="Center">
                                                 <TextBlock Text="ExtendedShops" FontSize="{StaticResource Type.Body}" FontWeight="SemiBold" Foreground="{DynamicResource Text.Heading}" TextTrimming="CharacterEllipsis"/>
-                                                <TextBlock Text="NPC styles in shops" FontSize="{StaticResource Type.Small}" Foreground="{DynamicResource Text.Secondary}" Margin="0,2,0,0" TextTrimming="CharacterEllipsis"/>
+                                                <TextBlock Text="{Binding Text, ElementName=ExtendedShopsStatusText}" FontSize="{StaticResource Type.Small}" Foreground="{DynamicResource Text.Secondary}" Margin="0,2,0,0" TextTrimming="CharacterEllipsis"/>
                                             </StackPanel>
                                         </DockPanel>
                                     </RadioButton>
@@ -3202,7 +3202,7 @@
                                             <Border DockPanel.Dock="Left" Style="{StaticResource ModTile}" Background="{StaticResource Mod.PcFixes}"><TextBlock Text="&#xE7E8;" Style="{StaticResource ModTileGlyph}"/></Border>
                                             <StackPanel VerticalAlignment="Center">
                                                 <TextBlock Text="Exit Game" FontSize="{StaticResource Type.Body}" FontWeight="SemiBold" Foreground="{DynamicResource Text.Heading}" TextTrimming="CharacterEllipsis"/>
-                                                <TextBlock Text="Any runner" FontSize="{StaticResource Type.Small}" Foreground="{DynamicResource Text.Secondary}" Margin="0,2,0,0" TextTrimming="CharacterEllipsis"/>
+                                                <TextBlock Text="{Binding Text, ElementName=ExitGameStatusText}" FontSize="{StaticResource Type.Small}" Foreground="{DynamicResource Text.Secondary}" Margin="0,2,0,0" TextTrimming="CharacterEllipsis"/>
                                             </StackPanel>
                                         </DockPanel>
                                     </RadioButton>
@@ -3214,7 +3214,7 @@
                                             <Border DockPanel.Dock="Left" Style="{StaticResource ModTile}" Background="{StaticResource Mod.PcFixes}"><TextBlock Text="&#xE893;" Style="{StaticResource ModTileGlyph}"/></Border>
                                             <StackPanel VerticalAlignment="Center">
                                                 <TextBlock Text="Skip Player Inputs" FontSize="{StaticResource Type.Body}" FontWeight="SemiBold" Foreground="{DynamicResource Text.Heading}" TextTrimming="CharacterEllipsis"/>
-                                                <TextBlock Text="Any runner" FontSize="{StaticResource Type.Small}" Foreground="{DynamicResource Text.Secondary}" Margin="0,2,0,0" TextTrimming="CharacterEllipsis"/>
+                                                <TextBlock Text="{Binding Text, ElementName=SkipInputsStatusText}" FontSize="{StaticResource Type.Small}" Foreground="{DynamicResource Text.Secondary}" Margin="0,2,0,0" TextTrimming="CharacterEllipsis"/>
                                             </StackPanel>
                                         </DockPanel>
                                     </RadioButton>
@@ -3342,7 +3342,7 @@
                                             <Border DockPanel.Dock="Left" Style="{StaticResource ModTile}" Background="{StaticResource Mod.PhoneApps}"><TextBlock Text="&#xE8C7;" Style="{StaticResource ModTileGlyph}"/></Border>
                                             <StackPanel VerticalAlignment="Center">
                                                 <TextBlock Text="VICEHUSTLING" FontSize="{StaticResource Type.Body}" FontWeight="SemiBold" Foreground="{DynamicResource Text.Heading}" TextTrimming="CharacterEllipsis"/>
-                                                <TextBlock Text="TRAP phone app" FontSize="{StaticResource Type.Small}" Foreground="{DynamicResource Text.Secondary}" Margin="0,2,0,0" TextTrimming="CharacterEllipsis"/>
+                                                <TextBlock Text="{Binding Text, ElementName=ViceHustlingStatusText}" FontSize="{StaticResource Type.Small}" Foreground="{DynamicResource Text.Secondary}" Margin="0,2,0,0" TextTrimming="CharacterEllipsis"/>
                                             </StackPanel>
                                         </DockPanel>
                                     </RadioButton>
@@ -3354,7 +3354,7 @@
                                             <Border DockPanel.Dock="Left" Style="{StaticResource ModTile}" Background="{StaticResource Mod.PhoneApps}"><TextBlock Text="&#xE80A;" Style="{StaticResource ModTileGlyph}"/></Border>
                                             <StackPanel VerticalAlignment="Center">
                                                 <TextBlock Text="VISE More Tiles" FontSize="{StaticResource Type.Body}" FontWeight="SemiBold" Foreground="{DynamicResource Text.Heading}" TextTrimming="CharacterEllipsis"/>
-                                                <TextBlock Text="More phone app slots" FontSize="{StaticResource Type.Small}" Foreground="{DynamicResource Text.Secondary}" Margin="0,2,0,0" TextTrimming="CharacterEllipsis"/>
+                                                <TextBlock Text="{Binding Text, ElementName=MoreAppSlotsStatusText}" FontSize="{StaticResource Type.Small}" Foreground="{DynamicResource Text.Secondary}" Margin="0,2,0,0" TextTrimming="CharacterEllipsis"/>
                                             </StackPanel>
                                         </DockPanel>
                                     </RadioButton>
@@ -3366,7 +3366,7 @@
                                             <Border DockPanel.Dock="Left" Style="{StaticResource ModTile}" Background="{StaticResource Mod.PhoneApps}"><TextBlock Text="&#xE8BD;" Style="{StaticResource ModTileGlyph}"/></Border>
                                             <StackPanel VerticalAlignment="Center">
                                                 <TextBlock Text="Discord Phone App" FontSize="{StaticResource Type.Body}" FontWeight="SemiBold" Foreground="{DynamicResource Text.Heading}" TextTrimming="CharacterEllipsis"/>
-                                                <TextBlock Text="Discord on in-game phone" FontSize="{StaticResource Type.Small}" Foreground="{DynamicResource Text.Secondary}" Margin="0,2,0,0" TextTrimming="CharacterEllipsis"/>
+                                                <TextBlock Text="{Binding Text, ElementName=DiscordPhoneStatusText}" FontSize="{StaticResource Type.Small}" Foreground="{DynamicResource Text.Secondary}" Margin="0,2,0,0" TextTrimming="CharacterEllipsis"/>
                                             </StackPanel>
                                         </DockPanel>
                                     </RadioButton>
@@ -3461,7 +3461,7 @@
                                             <Border DockPanel.Dock="Left" Style="{StaticResource ModTile}" Background="{StaticResource Mod.Fun}"><TextBlock Text="&#xE76E;" Style="{StaticResource ModTileGlyph}"/></Border>
                                             <StackPanel VerticalAlignment="Center">
                                                 <TextBlock Text="VI Emotes" FontSize="{StaticResource Type.Body}" FontWeight="SemiBold" Foreground="{DynamicResource Text.Heading}" TextTrimming="CharacterEllipsis"/>
-                                                <TextBlock Text="Emote wheel (VISE plugin)" FontSize="{StaticResource Type.Small}" Foreground="{DynamicResource Text.Secondary}" Margin="0,2,0,0" TextTrimming="CharacterEllipsis"/>
+                                                <TextBlock Text="{Binding Text, ElementName=ViEmotesStatusText}" FontSize="{StaticResource Type.Small}" Foreground="{DynamicResource Text.Secondary}" Margin="0,2,0,0" TextTrimming="CharacterEllipsis"/>
                                             </StackPanel>
                                         </DockPanel>
                                     </RadioButton>
