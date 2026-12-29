@@ -161,6 +161,7 @@ public partial class MainWindow
             ? "Not installed for any runner."
             : "Installed for: " + string.Join(", ", installed.Select(row => row.Target.Runner.Title));
         if (VimpInstalledVersion() is { } version) VimpRunnersText.Text += $" Version {version}.";
+        if (VimpDeleteButton != null) VimpDeleteButton.IsEnabled = installed.Count > 0;
 
         // "Servers for VI:MP" is always shown, so players see what the mod brings, but it opens (and the mod's Servers
         // button shows) only once VI:MP is installed for a runner: without it, Join has nothing to start. When the last

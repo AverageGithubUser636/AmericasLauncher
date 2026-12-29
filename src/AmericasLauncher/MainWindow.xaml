@@ -4762,7 +4762,7 @@
                                                 <WrapPanel Margin="-6,10,0,0">
                                                     <Button x:Name="ModmeeCheckButton" Style="{StaticResource CompactDockButton}" Tag="&#xE895;" Content="Check for updates" Click="ModmeeCheck_Click"/>
                                                     <Button x:Name="ModmeeGitHubButton" Style="{StaticResource CompactDockButton}" Tag="&#xE8A7;" Content="GitHub" Click="ModmeeGitHub_Click"/>
-                                                    <Button x:Name="ModmeeDeleteButton" Style="{StaticResource FolderRowDangerButton}" Tag="&#xE74D;" ToolTip="Delete" Margin="2,0,0,0" Click="ModmeeDelete_Click"/>
+                                                    <Button x:Name="ModmeeDeleteButton" Style="{StaticResource FolderRowDangerButton}" Tag="&#xE74D;" ToolTip="Delete" Margin="2,0,0,0" IsEnabled="False" Click="ModmeeDelete_Click"/>
                                                 </WrapPanel>
                                                 <Border Height="1" Background="{DynamicResource Border.Divider}" Margin="0,14,0,16"/>
                                                 <TextBlock Text="About" Style="{StaticResource CardHeading}"/>
@@ -4800,7 +4800,7 @@
                                                     <Button x:Name="VarIableCheckButton" Style="{StaticResource CompactDockButton}" Tag="&#xE895;" Content="Check for updates" Click="VarIableCheck_Click"/>
                                                     <Button x:Name="VarIableGitHubButton" Style="{StaticResource CompactDockButton}" Tag="&#xE8A7;" Content="GitHub" Click="VarIableGitHub_Click"/>
                                                     <Button x:Name="VarIableSettingsButton" Style="{StaticResource CompactDockButton}" Tag="&#xE713;" Content="Weather Settings" ToolTip="Opens VarIableWeather.ini in the mods folder." Click="VarIableSettings_Click"/>
-                                                    <Button x:Name="VarIableDeleteButton" Style="{StaticResource FolderRowDangerButton}" Tag="&#xE74D;" ToolTip="Delete" Margin="2,0,0,0" Click="VarIableDelete_Click"/>
+                                                    <Button x:Name="VarIableDeleteButton" Style="{StaticResource FolderRowDangerButton}" Tag="&#xE74D;" ToolTip="Delete" Margin="2,0,0,0" IsEnabled="False" Click="VarIableDelete_Click"/>
                                                 </WrapPanel>
                                                 <Border Height="1" Background="{DynamicResource Border.Divider}" Margin="0,14,0,16"/>
                                                 <TextBlock Text="About" Style="{StaticResource CardHeading}"/>
@@ -4840,7 +4840,7 @@
                                                     <Button x:Name="VimpCheckButton" Style="{StaticResource CompactDockButton}" Tag="&#xE895;" Content="Check for updates" Click="VimpCheck_Click"/>
                                                     <Button x:Name="VimpGitHubButton" Style="{StaticResource CompactDockButton}" Tag="&#xE8A7;" Content="GitHub" Click="VimpGitHub_Click"/>
                                                     <Button x:Name="VimpHostButton" Style="{StaticResource CompactDockButton}" Tag="&#xE977;" Content="Host server" ToolTip="Opens the hosting guide." Click="VimpHost_Click"/>
-                                                    <Button x:Name="VimpDeleteButton" Style="{StaticResource FolderRowDangerButton}" Tag="&#xE74D;" ToolTip="Delete" Margin="2,0,0,0" Click="VimpDelete_Click"/>
+                                                    <Button x:Name="VimpDeleteButton" Style="{StaticResource FolderRowDangerButton}" Tag="&#xE74D;" ToolTip="Delete" Margin="2,0,0,0" IsEnabled="False" Click="VimpDelete_Click"/>
                                                 </WrapPanel>
                                                 <Border Height="1" Background="{DynamicResource Border.Divider}" Margin="0,14,0,16"/>
                                                 <TextBlock Text="About" Style="{StaticResource CardHeading}"/>
@@ -4907,7 +4907,7 @@
                                                 <WrapPanel Margin="-6,10,0,0">
                                                     <Button Style="{StaticResource CompactDockButton}" Tag="&#xE8A7;" Content="GitHub" Click="ViceXGitHub_Click"/>
                                                     <Button Style="{StaticResource CompactDockButton}" Tag="&#xE895;" Content="Check for updates" Click="ViceXCheck_Click"/>
-                                                    <Button Style="{StaticResource FolderRowDangerButton}" Tag="&#xE74D;" ToolTip="Remove the ViceX files (only the ones ViceX added)" Margin="2,0,0,0" Click="ViceXRemove_Click"/>
+                                                    <Button x:Name="ViceXDeleteButton" Style="{StaticResource FolderRowDangerButton}" Tag="&#xE74D;" ToolTip="Remove the ViceX files (only the ones ViceX added)" Margin="2,0,0,0" IsEnabled="False" Click="ViceXRemove_Click"/>
                                                 </WrapPanel>
                                                 <Border Height="1" Background="{DynamicResource Border.Divider}" Margin="0,14,0,16"/>
                                                 <TextBlock Text="About" Style="{StaticResource CardHeading}"/>
@@ -4934,7 +4934,7 @@
                                                 <WrapPanel Margin="-6,10,0,0">
                                                     <Button Style="{StaticResource CompactDockButton}" Tag="&#xE8A7;" Content="GitHub" Click="X3GpsGitHub_Click"/>
                                                     <Button Style="{StaticResource CompactDockButton}" Tag="&#xE895;" Content="Check for updates" Click="X3GpsCheck_Click"/>
-                                                    <Button Style="{StaticResource FolderRowDangerButton}" Tag="&#xE74D;" ToolTip="Remove x3GPS.dll (only the copy the launcher made)" Margin="2,0,0,0" Click="X3GpsRemove_Click"/>
+                                                    <Button x:Name="X3GpsDeleteButton" Style="{StaticResource FolderRowDangerButton}" Tag="&#xE74D;" ToolTip="Remove x3GPS.dll (only the copy the launcher made)" Margin="2,0,0,0" IsEnabled="False" Click="X3GpsRemove_Click"/>
                                                 </WrapPanel>
                                                 <Border Height="1" Background="{DynamicResource Border.Divider}" Margin="0,14,0,16"/>
                                                 <TextBlock Text="About" Style="{StaticResource CardHeading}"/>
