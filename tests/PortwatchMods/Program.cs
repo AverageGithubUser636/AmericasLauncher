@@ -187,6 +187,21 @@ try
     using var dll = PortwatchPackage.Prepare(zippedDll, "Example.zip", runner, default);
     dll.Install(() => runner, default);
     Check(File.ReadAllBytes(Path.Combine(runner.Mods!, "Example.dll")).SequenceEqual(library), "DLL missed the selected mods root.");
+    using var quitZip = Archive(("NativeQuit.ini", script), ("NativeQuit.asi", library), ("LICENSE", script));
+    using var quit = PortwatchPackage.Prepare(quitZip, "NativeQuit.zip", runner, default);
+    string quitIni = Path.Combine(plugins, "NativeQuit.ini");
+    Check(quit.Paths.Count() == 2 && quit.Paths.Contains(quitIni) && quit.Paths.Contains(Path.Combine(plugins, "NativeQuit.asi")),
+        "Paired INI must follow its VISE plugin even when first in the archive.");
+    using var unrelated = Archive(("Other.asi", library), ("unrelated.ini", script));
+    Reject(() => PortwatchPackage.Prepare(unrelated, "other.zip", runner, default).Dispose(), "Unmatched INI accepted.");
+    File.WriteAllText(quitIni, "player settings");
+    Reject(() => quit.Install(() => runner, default), "Existing INI overwritten.");
+    Check(File.ReadAllText(quitIni) == "player settings" && !File.Exists(Path.Combine(plugins, "NativeQuit.asi")),
+        "Failed install changed existing settings or left a plugin behind.");
+    File.Delete(quitIni);
+    quit.Install(() => runner, default);
+    Check(File.ReadAllBytes(quitIni).SequenceEqual(script) && File.ReadAllBytes(Path.Combine(plugins, "NativeQuit.asi")).SequenceEqual(library),
+        "Paired plugin and INI not installed together.");
     using var asi = PortwatchPackage.Prepare(new MemoryStream(library), "Plugin.asi", runner, default);
     Check(asi.Paths.Single() == Path.Combine(plugins, "Plugin.asi"), "VISE plugin path.");
     File.WriteAllText(Path.Combine(runner.Mods!, "ViceHook.dll"), "");
