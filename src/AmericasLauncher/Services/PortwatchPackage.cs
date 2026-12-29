@@ -101,7 +101,7 @@ internal sealed class PortwatchPackage : IDisposable
                 using var zip = new ZipArchive(file, ZipArchiveMode.Read, leaveOpen: true);
                 var entries = SelectFiles(zip);
                 var buffer = new byte[81920];
-                foreach (var (entry, relative) in entries)
+                foreach (var (entry, relative) in entries.OrderBy(e => IgnoreCase.Equals(Path.GetExtension(e.Relative), ".ini")))
                 {
                     token.ThrowIfCancellationRequested();
                     using var input = entry.Open();
@@ -192,9 +192,22 @@ internal sealed class PortwatchPackage : IDisposable
         return result;
     }
 
+    // A root-level INI can follow a same-name ASI only within this archive. Resolve the
+    // loader again at install time so a change since preview invalidates both paths.
+    private string Destination(string relative)
+    {
+        if (!relative.Contains('/') && IgnoreCase.Equals(Path.GetExtension(relative), ".ini"))
+        {
+            var plugin = Path.ChangeExtension(relative, ".asi");
+            if (_parts.Any(part => IgnoreCase.Equals(part.Relative, plugin)))
+                return Path.ChangeExtension(_runner.Destination(plugin), Path.GetExtension(relative));
+        }
+        return _runner.Destination(relative);
+    }
+
     private void Add(string relative, Action<Stream> extract)
     {
-        string target = _runner.Destination(relative);
+        string target = Destination(relative);
         if (_parts.Any(p => IgnoreCase.Equals(p.Target, target))) throw new InvalidDataException("Duplicate mod file in the archive.");
         CheckFree(target);
         var file = new FileStream(Path.Combine(Path.GetTempPath(), Path.GetRandomFileName()), FileMode.CreateNew,
@@ -253,7 +266,7 @@ internal sealed class PortwatchPackage : IDisposable
             CheckLinks(_runner.Exe);
             foreach (var part in _parts)
             {
-                if (!IgnoreCase.Equals(_runner.Destination(part.Relative), part.Target))
+                if (!IgnoreCase.Equals(Destination(part.Relative), part.Target))
                     throw new IOException("The runner’s mod loader changed. Review the files again.");
                 CheckFree(part.Target);
             }
