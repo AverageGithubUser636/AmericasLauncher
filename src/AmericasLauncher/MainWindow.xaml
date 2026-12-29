@@ -4108,22 +4108,32 @@
                                         </Border>
                                         <Border x:Name="ModDetailTennisAnyone" Visibility="Collapsed" Padding="24,22,24,22" BorderBrush="{DynamicResource Border.Divider}" BorderThickness="0">
                                             <StackPanel>
-                                                <TextBlock Text="Tennis, Anyone?" FontSize="{StaticResource Type.Title}" FontWeight="SemiBold" Foreground="{DynamicResource Text.Heading}"/>
-                                                <TextBlock Text="by JCdaLord" FontSize="{StaticResource Type.Small}" Foreground="{DynamicResource Text.Secondary}" Margin="0,2,0,0"/>
-                                                <TextBlock x:Name="TennisAnyoneStatusText" Text="Not installed for any runner." FontSize="{StaticResource Type.Small}" Foreground="{DynamicResource Text.Muted}" Margin="0,10,0,0" TextWrapping="Wrap"/>
-                                                <Border Background="{DynamicResource Badge.AttentionSurface}" CornerRadius="6" Padding="10,6" Margin="0,10,0,0">
-                                                    <TextBlock Text="Requires VISE 1.0.0 or newer with its scripts/lib folder. Restart the game after installing so new animations load." FontSize="{StaticResource Type.Small}" Foreground="{DynamicResource Status.WarningVivid}" TextWrapping="Wrap"/>
+                                                <DockPanel>
+                                                    <Button DockPanel.Dock="Right" x:Name="TennisAnyoneInstallButton" Style="{StaticResource CompactPrimaryButton}" Content="Install" Height="40" MinWidth="132" Margin="16,0,0,0" VerticalAlignment="Center" Click="TennisAnyoneInstall_Click"/>
+                                                    <Border DockPanel.Dock="Left" Style="{StaticResource ModTile}" Width="56" Height="56" CornerRadius="14" Margin="0,0,16,0" Background="{StaticResource Mod.PcFixes}"><TextBlock Text="&#xE76E;" Style="{StaticResource ModTileGlyph}" FontSize="24"/></Border>
+                                                    <StackPanel VerticalAlignment="Center">
+                                                        <TextBlock Text="Tennis, Anyone?" Style="{StaticResource PanelTitle}" TextWrapping="Wrap"/>
+                                                        <TextBlock Text="by JCdaLord · Playable tennis &amp; tournaments" Style="{StaticResource StatLabel}" Margin="0,2,0,0"/>
+                                                    </StackPanel>
+                                                </DockPanel>
+                                                <Border Background="{DynamicResource Surface.Inset}" CornerRadius="12" Padding="16,14" Margin="0,18,0,0">
+                                                    <DockPanel>
+                                                        <TextBlock DockPanel.Dock="Left" Text="&#xE7B8;" FontFamily="{DynamicResource Font.Icon}" FontWeight="Normal" TextOptions.TextFormattingMode="Display" FontSize="13"
+                                                                   Foreground="{DynamicResource Text.Tertiary}" Margin="0,2,10,0" VerticalAlignment="Top"/>
+                                                        <TextBlock x:Name="TennisAnyoneStatusText" Text="Not installed for any runner." Style="{StaticResource PanelStatus}" Foreground="{DynamicResource Text.Muted}" TextWrapping="Wrap"/>
+                                                    </DockPanel>
                                                 </Border>
-                                                <WrapPanel Margin="0,14,0,0">
-                                                    <Button x:Name="TennisAnyoneInstallButton" Content="Install" Style="{StaticResource PatriotBlueButton}" Padding="16,7,16,7" Margin="0,0,8,8" Click="TennisAnyoneInstall_Click"/>
-                                                    <Button x:Name="TennisAnyoneCheckButton" Content="Check for updates" Style="{StaticResource SecondaryButton}" Padding="14,7,14,7" Margin="0,0,8,8" Click="TennisAnyoneCheck_Click"/>
-                                                    <Button Content="GitHub" Style="{StaticResource SecondaryButton}" Padding="14,7,14,7" Margin="0,0,8,8" Click="TennisAnyoneGitHub_Click"/>
-                                                    <Button x:Name="TennisAnyoneDeleteButton" Content="Delete" Style="{StaticResource SecondaryButton}" Padding="14,7,14,7" Margin="0,0,8,8" IsEnabled="False" Click="TennisAnyoneDelete_Click"/>
+                                                <WrapPanel Margin="-6,10,0,0">
+                                                    <Button x:Name="TennisAnyoneCheckButton" Style="{StaticResource CompactDockButton}" Tag="&#xE895;" Content="Check for updates" Margin="4,2,0,2" Click="TennisAnyoneCheck_Click"/>
+                                                    <Button Style="{StaticResource CompactDockButton}" Tag="&#xE8A7;" Content="GitHub" ToolTip="https://github.com/JCdaLord/tennis-anyone" Margin="4,2,0,2" Click="TennisAnyoneGitHub_Click"/>
+                                                    <Button x:Name="TennisAnyoneDeleteButton" Style="{StaticResource FolderRowDangerButton}" Tag="&#xE74D;" ToolTip="Remove Tennis, Anyone? from the runners" Margin="4,2,0,2" IsEnabled="False" Click="TennisAnyoneDelete_Click"/>
                                                 </WrapPanel>
                                                 <TextBlock x:Name="TennisAnyoneLogText" Text="" FontSize="{StaticResource Type.Small}" Foreground="{DynamicResource Text.Secondary}" Margin="0,6,0,0" TextWrapping="Wrap"/>
-                                                <TextBlock Text="About" FontSize="{StaticResource Type.BodyStrong}" FontWeight="SemiBold" Foreground="{DynamicResource Text.Heading}" Margin="0,16,0,4"/>
-                                                <TextBlock Text="Adds playable tennis to story mode without modifying game files. Play matches, the Leonida Open tournament, or practice as Jason or Lucia against each other or locals, with real rules (faults, deuce, tie-breaks, umpire calls), four shot types, custom stroke animations, stadium crowds, line judges, tennis outfits, TV replays, and selectable scoreboards. Step into a yellow circle at a court or press T (even on open flat ground to set up a net). Copies scripts and 44 animation files into the chosen runner's VISE folder." FontSize="{StaticResource Type.Body}" Foreground="{DynamicResource Text.Body}" TextWrapping="Wrap"/>
-                                                <TextBlock Text="Works with: Vodka, Vodka-RDNA, Vodka Continued, Darner, Tequila, Suspect, Larp More Better, and other VISE-capable runners." FontSize="{StaticResource Type.Small}" Foreground="{DynamicResource Text.Muted}" Margin="0,10,0,0" TextWrapping="Wrap"/>
+                                                <Border Height="1" Background="{DynamicResource Border.Divider}" Margin="0,14,0,16"/>
+                                                <TextBlock Text="About" Style="{StaticResource CardHeading}"/>
+                                                <TextBlock Text="Adds playable tennis to story mode without modifying game files. Play matches, the Leonida Open tournament, or practice as Jason or Lucia against each other or locals, with real rules (faults, deuce, tie-breaks, umpire calls), four shot types, custom stroke animations, stadium crowds, line judges, tennis outfits, TV replays, and selectable scoreboards. Step into a yellow circle at a court or press T (even on open flat ground to set up a net). Copies scripts and 44 animation files into the chosen runner's VISE folder." TextWrapping="Wrap" FontSize="{StaticResource Type.Body}" Foreground="{DynamicResource Text.Body}" LineHeight="21" MaxWidth="640" HorizontalAlignment="Left" Margin="0,8,0,0"/>
+                                                <TextBlock Text="Tennis, Anyone? is a VISE mod. Requires VISE 1.0.0 or newer with its scripts/lib folder. Restart the game after installing so new animations load." TextWrapping="Wrap" FontSize="{StaticResource Type.Body}" Foreground="#FFD60A" FontWeight="SemiBold" LineHeight="21" MaxWidth="640" HorizontalAlignment="Left" Margin="0,8,0,0"/>
+                                                <TextBlock Text="Works with: Vodka, Vodka-RDNA, Vodka Continued, Larpcity (Community), Larp More Better, Larp-AMD, MiniXS, Gimzzy, ReVIctory, Darner, VIctory - Bogdy, Tequila, Suspect" FontSize="{StaticResource Type.Body}" Foreground="{DynamicResource Text.Body}" TextWrapping="Wrap" Margin="0,12,0,0"/>
                                             </StackPanel>
                                         </Border>
                                         <Border x:Name="ModDetailAutoIndicators" Visibility="Collapsed" Padding="24,22,24,22" BorderBrush="{DynamicResource Border.Divider}" BorderThickness="0">
@@ -4244,22 +4254,32 @@
                                         </Border>
                                         <Border x:Name="ModDetailDiscordPhoneApp" Visibility="Collapsed" Padding="24,22,24,22" BorderBrush="{DynamicResource Border.Divider}" BorderThickness="0">
                                             <StackPanel>
-                                                <TextBlock Text="Discord Phone App" FontSize="{StaticResource Type.Title}" FontWeight="SemiBold" Foreground="{DynamicResource Text.Heading}"/>
-                                                <TextBlock Text="by CodeChrisB" FontSize="{StaticResource Type.Small}" Foreground="{DynamicResource Text.Secondary}" Margin="0,2,0,0"/>
-                                                <TextBlock x:Name="DiscordPhoneStatusText" Text="Not installed for any runner." FontSize="{StaticResource Type.Small}" Foreground="{DynamicResource Text.Muted}" Margin="0,10,0,0" TextWrapping="Wrap"/>
-                                                <Border Background="{DynamicResource Badge.AttentionSurface}" CornerRadius="6" Padding="10,6" Margin="0,10,0,0">
-                                                    <TextBlock Text="Requires VISE and Microsoft Edge WebView2 Runtime (built into Windows 11)." FontSize="{StaticResource Type.Small}" Foreground="{DynamicResource Status.WarningVivid}" TextWrapping="Wrap"/>
+                                                <DockPanel>
+                                                    <Button DockPanel.Dock="Right" x:Name="DiscordPhoneInstallButton" Style="{StaticResource CompactPrimaryButton}" Content="Install" Height="40" MinWidth="132" Margin="16,0,0,0" VerticalAlignment="Center" Click="DiscordPhoneInstall_Click"/>
+                                                    <Border DockPanel.Dock="Left" Style="{StaticResource ModTile}" Width="56" Height="56" CornerRadius="14" Margin="0,0,16,0" Background="{StaticResource Mod.PhoneApps}"><TextBlock Text="&#xE8BD;" Style="{StaticResource ModTileGlyph}" FontSize="24"/></Border>
+                                                    <StackPanel VerticalAlignment="Center">
+                                                        <TextBlock Text="Discord Phone App" Style="{StaticResource PanelTitle}" TextWrapping="Wrap"/>
+                                                        <TextBlock Text="by CodeChrisB · Discord on the in-game phone" Style="{StaticResource StatLabel}" Margin="0,2,0,0"/>
+                                                    </StackPanel>
+                                                </DockPanel>
+                                                <Border Background="{DynamicResource Surface.Inset}" CornerRadius="12" Padding="16,14" Margin="0,18,0,0">
+                                                    <DockPanel>
+                                                        <TextBlock DockPanel.Dock="Left" Text="&#xE7B8;" FontFamily="{DynamicResource Font.Icon}" FontWeight="Normal" TextOptions.TextFormattingMode="Display" FontSize="13"
+                                                                   Foreground="{DynamicResource Text.Tertiary}" Margin="0,2,10,0" VerticalAlignment="Top"/>
+                                                        <TextBlock x:Name="DiscordPhoneStatusText" Text="Not installed for any runner." Style="{StaticResource PanelStatus}" Foreground="{DynamicResource Text.Muted}" TextWrapping="Wrap"/>
+                                                    </DockPanel>
                                                 </Border>
-                                                <WrapPanel Margin="0,14,0,0">
-                                                    <Button x:Name="DiscordPhoneInstallButton" Content="Install" Style="{StaticResource PatriotBlueButton}" Padding="16,7,16,7" Margin="0,0,8,8" Click="DiscordPhoneInstall_Click"/>
-                                                    <Button x:Name="DiscordPhoneCheckButton" Content="Check for updates" Style="{StaticResource SecondaryButton}" Padding="14,7,14,7" Margin="0,0,8,8" Click="DiscordPhoneCheck_Click"/>
-                                                    <Button Content="GitHub" Style="{StaticResource SecondaryButton}" Padding="14,7,14,7" Margin="0,0,8,8" Click="DiscordPhoneGitHub_Click"/>
-                                                    <Button x:Name="DiscordPhoneDeleteButton" Content="Delete" Style="{StaticResource SecondaryButton}" Padding="14,7,14,7" Margin="0,0,8,8" IsEnabled="False" Click="DiscordPhoneDelete_Click"/>
+                                                <WrapPanel Margin="-6,10,0,0">
+                                                    <Button x:Name="DiscordPhoneCheckButton" Style="{StaticResource CompactDockButton}" Tag="&#xE895;" Content="Check for updates" Margin="4,2,0,2" Click="DiscordPhoneCheck_Click"/>
+                                                    <Button Style="{StaticResource CompactDockButton}" Tag="&#xE8A7;" Content="GitHub" ToolTip="https://github.com/CodeChrisB/DiscordPhoneMod" Margin="4,2,0,2" Click="DiscordPhoneGitHub_Click"/>
+                                                    <Button x:Name="DiscordPhoneDeleteButton" Style="{StaticResource FolderRowDangerButton}" Tag="&#xE74D;" ToolTip="Remove Discord Phone App from the runners" Margin="4,2,0,2" IsEnabled="False" Click="DiscordPhoneDelete_Click"/>
                                                 </WrapPanel>
                                                 <TextBlock x:Name="DiscordPhoneLogText" Text="" FontSize="{StaticResource Type.Small}" Foreground="{DynamicResource Text.Secondary}" Margin="0,6,0,0" TextWrapping="Wrap"/>
-                                                <TextBlock Text="About" FontSize="{StaticResource Type.BodyStrong}" FontWeight="SemiBold" Foreground="{DynamicResource Text.Heading}" Margin="0,16,0,4"/>
-                                                <TextBlock Text="Adds Discord as an app on the in-game phone. Chat, join voice calls, share your gameplay with sound, use gameplay or the phone camera as a webcam, and upload photos from the camera roll. Hold Y to put the phone away while staying in a call. Works alongside Real Web Browser with a separate login. Never share your phone_discord_data folder." FontSize="{StaticResource Type.Body}" Foreground="{DynamicResource Text.Body}" TextWrapping="Wrap"/>
-                                                <TextBlock Text="Works with: Vodka, Vodka-RDNA, Vodka Continued, Darner, Tequila, Suspect, Larp More Better, and other VISE-capable runners." FontSize="{StaticResource Type.Small}" Foreground="{DynamicResource Text.Muted}" Margin="0,10,0,0" TextWrapping="Wrap"/>
+                                                <Border Height="1" Background="{DynamicResource Border.Divider}" Margin="0,14,0,16"/>
+                                                <TextBlock Text="About" Style="{StaticResource CardHeading}"/>
+                                                <TextBlock Text="Adds Discord as an app on the in-game phone. Chat, join voice calls, share your gameplay with sound, use gameplay or the phone camera as a webcam, and upload photos from the camera roll. Hold Y to put the phone away while staying in a call. Works alongside Real Web Browser with a separate login. Never share your phone_discord_data folder." TextWrapping="Wrap" FontSize="{StaticResource Type.Body}" Foreground="{DynamicResource Text.Body}" LineHeight="21" MaxWidth="640" HorizontalAlignment="Left" Margin="0,8,0,0"/>
+                                                <TextBlock Text="Discord Phone App is a VISE plugin. Requires VISE and Microsoft Edge WebView2 Runtime (built into Windows 11)." TextWrapping="Wrap" FontSize="{StaticResource Type.Body}" Foreground="#FFD60A" FontWeight="SemiBold" LineHeight="21" MaxWidth="640" HorizontalAlignment="Left" Margin="0,8,0,0"/>
+                                                <TextBlock Text="Works with: Vodka, Vodka-RDNA, Vodka Continued, Larpcity (Community), Larp More Better, Larp-AMD, MiniXS, Gimzzy, ReVIctory, Darner, VIctory - Bogdy, Tequila, Suspect" FontSize="{StaticResource Type.Body}" Foreground="{DynamicResource Text.Body}" TextWrapping="Wrap" Margin="0,12,0,0"/>
                                             </StackPanel>
                                         </Border>
                                         <Border x:Name="ModDetailViEmotes" Visibility="Collapsed" Padding="24,22,24,22" BorderBrush="{DynamicResource Border.Divider}" BorderThickness="0">
