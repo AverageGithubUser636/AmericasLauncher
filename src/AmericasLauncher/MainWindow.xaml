@@ -3016,6 +3016,7 @@
                             <Border Style="{StaticResource PageTabBar}">
                                 <StackPanel Orientation="Horizontal">
                                     <RadioButton x:Name="ModsInstallerTab" GroupName="ModsTabs" Style="{StaticResource PageTab}" Content="Mods" IsChecked="True" Checked="ModsTab_Checked"/>
+                                    <RadioButton x:Name="ModsRunnersTab" GroupName="ModsTabs" Style="{StaticResource PageTab}" Content="Runners" Checked="ModsTab_Checked"/>
                                     <RadioButton x:Name="ModsFoldersTab" GroupName="ModsTabs" Style="{StaticResource PageTab}" Content="Folders" Checked="ModsTab_Checked"/>
                                     <!-- Always there so players see what VI:MP offers; it opens once VI:MP is installed for a runner (MainWindow.Vimp.cs) -->
                                     <RadioButton x:Name="ModsServersTab" GroupName="ModsTabs" Style="{StaticResource PageTab}" Content="Servers for VI:MP" IsEnabled="False"
@@ -4977,6 +4978,20 @@
                                     </DockPanel>
                                 </Border>
                             </Grid>
+                            <!-- RUNNERS: installed runners as cards showing which mods each runner has (MainWindow.ModsRunners.cs) -->
+                            <ScrollViewer x:Name="ModsRunnersPanel" PanningMode="VerticalOnly" Visibility="Collapsed" Style="{StaticResource PageScroller}" VerticalScrollBarVisibility="Auto" Padding="0,0,18,0">
+                                <StackPanel Margin="0,4,0,16">
+                                    <DockPanel Margin="0,0,0,14">
+                                        <Button DockPanel.Dock="Right" Content="Refresh" Style="{StaticResource CompactSecondaryButton}" Padding="14,6,14,6" Click="ModsRunnersRefresh_Click"/>
+                                        <TextBlock Text="Installed runners and the mods currently found in each one. Click a launcher mod to jump to its card."
+                                                   Style="{StaticResource PageNote}" VerticalAlignment="Center" TextWrapping="Wrap"/>
+                                    </DockPanel>
+                                    <TextBlock x:Name="ModsRunnersEmptyText" Visibility="Collapsed"
+                                               Text="No runners are installed yet. Install a runner on the Launch Game page first."
+                                               FontSize="{StaticResource Type.Body}" Foreground="{DynamicResource Text.Muted}" Margin="0,12,0,0"/>
+                                    <WrapPanel x:Name="ModsRunnersGrid"/>
+                                </StackPanel>
+                            </ScrollViewer>
                             <!-- FOLDERS: where each runner loads mods from, one card per runner -->
                             <ScrollViewer x:Name="ModsFoldersPanel" PanningMode="VerticalOnly" Visibility="Collapsed" Style="{StaticResource PageScroller}" VerticalScrollBarVisibility="Auto" Padding="0,0,18,0">
                                 <Border Style="{StaticResource FolderListCard}" VerticalAlignment="Top">

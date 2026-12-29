@@ -9,10 +9,12 @@ public partial class MainWindow
 {
     private void ModsTab_Checked(object sender, RoutedEventArgs e)
     {
-        if (ModsInstallerPanel == null || ModsFoldersPanel == null || ModsServersPanel == null) return;   // still loading
+        if (ModsInstallerPanel == null || ModsRunnersPanel == null || ModsFoldersPanel == null || ModsServersPanel == null) return;   // still loading
         ModsInstallerPanel.Visibility = ModsInstallerTab.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
+        ModsRunnersPanel.Visibility = ModsRunnersTab.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
         ModsFoldersPanel.Visibility = ModsFoldersTab.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
         ModsServersPanel.Visibility = ModsServersTab.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
+        if (ModsRunnersTab.IsChecked == true) RefreshModsRunnersTab();
         if (ModsServersTab.IsChecked == true && ReferenceEquals(sender, ModsServersTab)) _ = OpenServersPageAsync();
         if (Services.Localizer.Translating) Services.Localizer.ApplyAll();
     }
