@@ -295,6 +295,12 @@ public partial class MainWindow
         root.Children.Add(status);
 
         var heapBtn = new Button { Content = "Nvidia Shader Heap", Style = (Style)FindResource("SecondaryButton"), Padding = new Thickness(14, 7, 14, 7), Margin = new Thickness(0, 0, 8, 0) };
+        if (!_config.SeenNewTags.Contains("suspect:nvheap"))
+        {
+            heapBtn.SetResourceReference(Control.BackgroundProperty, "Badge.AttentionSurface");
+            heapBtn.SetResourceReference(Control.ForegroundProperty, "Status.AttentionStrong");
+            heapBtn.SetResourceReference(Control.BorderBrushProperty, "Accent.Gold");
+        }
         var openBtn = new Button { Content = "Open settings.ini", Style = (Style)FindResource("SecondaryButton"), Padding = new Thickness(14, 7, 14, 7), Margin = new Thickness(0, 0, 8, 0) };
         var saveBtn = new Button { Content = "Save", Style = (Style)FindResource("PatriotBlueButton"), Padding = new Thickness(20, 7, 20, 7), Margin = new Thickness(0, 0, 8, 0), IsDefault = true };
         var closeBtn = new Button { Content = "Close", Style = (Style)FindResource("SecondaryButton"), Padding = new Thickness(16, 7, 16, 7), IsCancel = true };
@@ -319,6 +325,10 @@ public partial class MainWindow
 
         heapBtn.Click += async (_, _) =>
         {
+            Opened("suspect:nvheap");
+            heapBtn.ClearValue(Control.BackgroundProperty);
+            heapBtn.ClearValue(Control.ForegroundProperty);
+            heapBtn.ClearValue(Control.BorderBrushProperty);
             if (_runnerRegistry.FindProfile(RunnerIds.Suspect) is not { } sp) return;
             heapBtn.IsEnabled = false;
             try

@@ -282,7 +282,11 @@ public partial class MainWindow
             {
                 Opened("runtime:suspect");
                 UpdateRuntimeButtonColor(suspectProfile);
-                Dispatcher.BeginInvoke(() => ShowVodkaRuntimeDialog(suspectProfile));
+                Dispatcher.BeginInvoke(() =>
+                {
+                    ShowVodkaRuntimeDialog(suspectProfile);
+                    ShowSuspectGameSettings();
+                });
             }
         }
         catch (Exception ex)
