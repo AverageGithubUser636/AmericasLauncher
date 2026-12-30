@@ -266,6 +266,8 @@ public partial class MainWindow
                 ], "top_left"),
                 MakeCheckRow("Frame Warp", "display", "frame_warp", false),
                 MakeCheckRow("Show WingVIn overlay HUD", "display", "hud", false),
+                MakeSliderRow("HUD scale", "display", "perf_hud_scale", 0.5, 2.0, 0.05, 1.0),
+                MakeSliderRow("HUD background opacity", "display", "perf_hud_background", 0.0, 1.0, 0.05, 1.0),
             ])
         );
 
@@ -323,6 +325,10 @@ public partial class MainWindow
                 MakeCheckRow("Ray regeneration", "display", "ray_regeneration", false),
                 MakeCheckRow("Planar car mirrors", "display", "planar_car_mirrors", false),
                 MakeCheckRow("Radiance cache", "display", "radiance_cache", false),
+                MakeCheckRow("Smoother hair (FSR 4)", "display", "smoother_hair", false),
+                MakeCheckRow("Clean detail changes", "display", "clean_detail_changes", false),
+                MakeCheckRow("Enhanced car paint", "display", "car_paint", false),
+                MakeSliderRow("Car paint strength", "display", "car_paint_strength", 0.0, 1.0, 0.05, 0.5),
             ])
         );
 
@@ -385,6 +391,7 @@ public partial class MainWindow
                 MakeCheckRow("First-person mode", "title", "first_person", true),
                 MakeCheckRow("Free-roam rain", "title", "free_roam_rain", false),
                 MakeCheckRow("Phone extras", "title", "phone_extras", false),
+                MakeCheckRow("Phone navigation keys", "display", "phone_navigation", false),
                 MakeCheckRow("Fast simulation", "title", "fast_simulation", false),
                 MakeCheckRow("Discord Rich Presence", "discord", "status", false),
                 MakeCheckRow("Discord: show mission", "discord", "mission", true),
@@ -427,6 +434,11 @@ public partial class MainWindow
                 MakeSliderRow("Window glass distance (m)", "display", "window_glass_distance", 0.0, 50.0, 1.0, 6.0),
                 MakeCheckRow("Smooth reflection shadows", "display", "smooth_reflection_shadows", false),
                 MakeCheckRow("Sharp reflection shadows", "display", "sharp_reflection_shadows", false),
+                MakeCheckRow("Small light occlusion", "dev", "small_light_occlusion", false),
+                MakeCheckRow("Fast BC pack compression", "dev", "fast_bcpack", true),
+                MakeCheckRow("Compute lanes optimization", "dev", "compute_lanes", true),
+                MakeCheckRow("Use RT cores", "dev", "rt_cores", true),
+                MakeCheckRow("Recoded shaders", "dev", "recoded_shaders", true),
             ])
         );
 
@@ -448,6 +460,8 @@ public partial class MainWindow
                 MakeCheckRow("Refresh slots (frame gen)", "display", "refresh_slots", true),
                 MakeCheckRow("XeFG async compute", "display", "xefg_async", true),
                 MakeCheckRow("Frame catch-up", "display", "frame_catch_up", true),
+                MakeCheckRow("Adaptive stock shaders", "run", "adaptive_stock", true),
+                MakeCheckRow("Keep performance history", "run", "performance_history", false),
             ]),
             MakeCard("Audio & Input", "Sound output, keyboard/mouse and controller support.",
             [
@@ -464,6 +478,12 @@ public partial class MainWindow
                 MakeCheckRow("Keyboard input for mods", "input", "keyboard_to_title", false),
                 MakeCheckRow("Mouse capture for mods", "input", "mouse_capture", false),
                 MakeCheckRow("Steam Controller HD haptics", "input", "steam_haptics", true),
+                MakeCheckRow("Adaptive triggers (DualSense)", "input", "adaptive_triggers", true),
+                MakeCheckRow("Walk & drive in phone apps", "input", "phone_walk", true),
+                MakeCheckRow("Vehicle camera auto-center", "input", "vehicle_camera_centers", true),
+                MakeCheckRow("Drive with left stick", "input", "drive_with_stick", false),
+                MakeCheckRow("Allow gamepad in background", "input", "background_gamepad", false),
+                MakeCheckRow("Nintendo button layout by label", "input", "nintendo_by_label", true),
             ])
         );
 

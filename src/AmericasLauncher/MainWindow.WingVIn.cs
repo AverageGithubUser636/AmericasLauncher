@@ -252,7 +252,10 @@ public partial class MainWindow
             UpdatePageRunnerUi();
         }
         if (installed && first)
+        {
+            WingVInGameSettings_Click(this, new RoutedEventArgs());
             OfferSaveCopyOnFirstInstall(BuiltInRunners.WingVIn.Title, WingVInService.SavesDir, WingVInLog);
+        }
     }
 
     private string? ResolveWingVInGameFolder()
