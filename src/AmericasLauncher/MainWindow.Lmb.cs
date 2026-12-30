@@ -97,7 +97,8 @@ public partial class MainWindow
     {
         if (_lmbPanel != null) return;
         var log = _runnerLogs.Get(RunnerIds.Lmb);
-        var panel = new LmbPanel(_keyArtCover, () => _config.GameFolder, () => _config.GameExe, ApiHttp, LmbPickVersion, log);
+        var panel = new LmbPanel(_keyArtCover, () => _config.GameFolder, () => _config.GameExe, ApiHttp, LmbPickVersion, log,
+            () => _launchStore.Get(RunnerIds.Lmb));
         panel.MoveFolderRequested = MoveLmbFolder;
         panel.StateChanged += RefreshLmbCard;
         panel.RuntimeRequested += ShowLmbRuntimeDialog;
@@ -174,15 +175,30 @@ public partial class MainWindow
             Padding = new Thickness(18, 8, 18, 8), Margin = new Thickness(0, 0, 8, 8),
             ToolTip = "Sets the NVIDIA shader heap to 2048 MB. Windows asks for administrator permission."
         };
+        var dlcRemoved = LmbService.UsesNativeSetup;
         var ultimate = new System.Windows.Controls.CheckBox
         {
-            Content = "DLC: Ultimate Edition", IsChecked = LmbToml.Read(LmbToml.UltimateEdition),
-            Foreground = Themed("Text.Body"), Margin = new Thickness(0, 0, 14, 8), VerticalAlignment = VerticalAlignment.Center
+            Content = "DLC: Ultimate Edition",
+            IsChecked = !dlcRemoved && LmbToml.Read(LmbToml.UltimateEdition),
+            IsEnabled = !dlcRemoved,
+            Foreground = Themed(dlcRemoved ? "Text.Muted" : "Text.Body"),
+            Margin = new Thickness(0, 0, 14, 8),
+            VerticalAlignment = VerticalAlignment.Center,
+            ToolTip = dlcRemoved
+                ? "LMB v0.9.0+ removed DLC/add-on ownership support ([addons] and LARP_OWNED). Only supported on v0.8.x and earlier."
+                : "Writes [addons] ultimate_edition = true into lmb.toml."
         };
         var vice = new System.Windows.Controls.CheckBox
         {
-            Content = "DLC: Vice City", IsChecked = LmbToml.Read(LmbToml.ViceCityPack),
-            Foreground = Themed("Text.Body"), Margin = new Thickness(0, 0, 14, 8), VerticalAlignment = VerticalAlignment.Center
+            Content = "DLC: Vice City",
+            IsChecked = !dlcRemoved && LmbToml.Read(LmbToml.ViceCityPack),
+            IsEnabled = !dlcRemoved,
+            Foreground = Themed(dlcRemoved ? "Text.Muted" : "Text.Body"),
+            Margin = new Thickness(0, 0, 14, 8),
+            VerticalAlignment = VerticalAlignment.Center,
+            ToolTip = dlcRemoved
+                ? "LMB v0.9.0+ removed DLC/add-on ownership support ([addons] and LARP_OWNED). Only supported on v0.8.x and earlier."
+                : "Writes [addons] vice_city_pack = true into lmb.toml."
         };
 
         async System.Threading.Tasks.Task HeapAsync()
@@ -409,6 +425,12 @@ public partial class MainWindow
         top.Children.Add(note);
         top.Children.Add(intro);
         top.Children.Add(tools);
+        if (dlcRemoved)
+        {
+            var dlcNotice = Txt("DLC toggles are unavailable on LMB v0.9.0+: LMB itself removed [addons] and LARP_OWNED support (supported on v0.8.x and earlier only).", 12, "Text.Muted");
+            dlcNotice.Margin = new Thickness(0, 0, 0, 10);
+            top.Children.Add(dlcNotice);
+        }
         var list = new System.Windows.Controls.ScrollViewer { Content = rows, VerticalScrollBarVisibility = System.Windows.Controls.ScrollBarVisibility.Auto };
         var body = new System.Windows.Controls.Grid();
         body.RowDefinitions.Add(new System.Windows.Controls.RowDefinition { Height = GridLength.Auto });
@@ -443,7 +465,8 @@ public partial class MainWindow
         _argGameStarted = true;
         var lmbLog = _runnerLogs.WriterFor(RunnerIds.Lmb);
         lmbLog($"Launching {LmbPanel.LabelFor(selection)}...");
-        var code = await LmbService.PlayAsync(LmbPanel.ProfileFor(selection), lmbLog, "The game has closed.");
+        var options = _launchStore.Get(RunnerIds.Lmb);
+        var code = await LmbService.PlayAsync(LmbPanel.ProfileFor(selection), lmbLog, "The game has closed.", options?.Env, options?.ExtraArgs);
         lmbLog(code == 0 ? "Launch finished." : $"Launch ended with exit code {code}.");
         CommandLineGameEnded();
     }
@@ -460,7 +483,8 @@ public partial class MainWindow
         var selection = LmbPanel.LmbSelection();
         var lmbLog = _runnerLogs.WriterFor(RunnerIds.Lmb);
         lmbLog($"Launching {LmbPanel.LabelFor(selection)}...");
-        var code = await LmbService.PlayAsync(LmbPanel.ProfileFor(selection), lmbLog, "The game has closed.");
+        var options = _launchStore.Get(RunnerIds.Lmb);
+        var code = await LmbService.PlayAsync(LmbPanel.ProfileFor(selection), lmbLog, "The game has closed.", options?.Env, options?.ExtraArgs);
         lmbLog(code == 0 ? "Launch finished." : $"Launch ended with exit code {code}.");
     }
 }

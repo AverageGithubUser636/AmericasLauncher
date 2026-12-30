@@ -18,11 +18,12 @@ public partial class LmbPanel : UserControl
 {
     private readonly Func<string> _gameFolder;
     private readonly Func<string> _gameExe;
+    private readonly Func<RunnerLaunchOptions?>? _getLaunchOptions;
     private readonly HttpClient _http;
     private readonly Func<List<LmbService.Release>, LmbService.Package?> _pickVersion;
     private readonly RunnerLog _log;
     private bool _busy;
-    /// <summary>The selected console: "S", "X", "PS5P" or "HEPC" (the file lmb-series.txt).</summary>
+    /// <summary>The selected console: "S", "X", "PS5P", "LOW8" or "HEPC" (the file lmb-series.txt).</summary>
     private string _selection = "S";
 
     /// <summary>Raised when the installed state or version changes, so the card can update.</summary>
@@ -31,12 +32,14 @@ public partial class LmbPanel : UserControl
     public bool IsBusy => _busy;
 
     internal LmbPanel(ImageSource? cover, Func<string> gameFolder, Func<string> gameExe, HttpClient http,
-        Func<List<LmbService.Release>, LmbService.Package?> pickVersion, RunnerLog log)
+        Func<List<LmbService.Release>, LmbService.Package?> pickVersion, RunnerLog log,
+        Func<RunnerLaunchOptions?>? getLaunchOptions = null)
     {
         InitializeComponent();
         _log = log;
         _gameFolder = gameFolder;
         _gameExe = gameExe;
+        _getLaunchOptions = getLaunchOptions;
         _http = http;
         _pickVersion = pickVersion;
 
@@ -62,7 +65,7 @@ public partial class LmbPanel : UserControl
         try
         {
             var v = File.Exists(SeriesFile) ? File.ReadAllText(SeriesFile).Trim() : "";
-            return v is "X" or "PS5P" or "HEPC" ? v : "S";
+            return v is "X" or "PS5P" or "LOW8" or "HEPC" ? v : "S";
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { return "S"; }
     }
@@ -247,7 +250,8 @@ public partial class LmbPanel : UserControl
             return;
         }
         Say("Launching " + LabelFor(_selection) + "...");
-        var code = await LmbService.PlayAsync(ProfileFor(_selection), Say, "The game has closed.");
+        var options = _getLaunchOptions?.Invoke();
+        var code = await LmbService.PlayAsync(ProfileFor(_selection), Say, "The game has closed.", options?.Env, options?.ExtraArgs);
         Say(code == 0 ? "Launch finished." : $"Launch ended with exit code {code}.");
     });
 

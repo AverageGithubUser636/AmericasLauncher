@@ -1377,8 +1377,9 @@ public partial class MainWindow : Window
 
         // Larp-AMD is a CNF package, but its launch options (env rows) go to the game like any other runner's.
         bool UsesLaunchOptionsEditor(RunnerProfile profile) =>
-            (profile.Definition.Cnf == null || profile.Definition.Cnf == CnfRunner.Amd)
-            && (DedicatedActionsFor(profile) == null || profile.Id is RunnerIds.Suspect or RunnerIds.Tequila);
+            profile.Id == RunnerIds.Lmb
+            || ((profile.Definition.Cnf == null || profile.Definition.Cnf == CnfRunner.Amd)
+                && (DedicatedActionsFor(profile) == null || profile.Id is RunnerIds.Suspect or RunnerIds.Tequila));
 
         var installed = ActiveExecutableProfiles.Where(RunnerInstalled).ToList();
         if (_runnerRegistry.FindProfile(RunnerIds.Suspect) is { } suspect
@@ -1389,6 +1390,8 @@ public partial class MainWindow : Window
             && TequilaService.IsInstalled
             && installed.All(p => p.Id != RunnerIds.Tequila))
             installed.Add(tequila);
+        if (LmbService.IsInstalled && installed.All(p => p.Id != RunnerIds.Lmb))
+            installed.Add(new RunnerProfile { Id = RunnerIds.Lmb });
         var requested = _launchOptionsTarget;
         _launchOptionsTarget = null;
         // Quick Play and a card's settings button can both target an uninstalled runner.

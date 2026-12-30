@@ -74,7 +74,8 @@ public static class LmbService
     /// own reading, and without it frame generation is not offered), and --profile is passed only when the preset
     /// differs from the one applied last, so the settings changed in the game (F10) are kept.
     /// </summary>
-    public static async Task<int> PlayAsync(string profile, Action<string> log, string pauseMessage)
+    public static async Task<int> PlayAsync(string profile, Action<string> log, string pauseMessage,
+        IReadOnlyDictionary<string, string>? environment = null, string? extraArgs = null)
     {
         // Before Native Setup there is no game to start, and after an update larp.exe is the old one:
         // open LMB's own window, which runs the setup.
@@ -96,6 +97,11 @@ public static class LmbService
             args.Add("--profile");
             args.Add(profile);
         }
+        if (!string.IsNullOrWhiteSpace(extraArgs))
+        {
+            foreach (var match in Regex.Matches(extraArgs, "\"([^\"]*)\"|(\\S+)").Cast<Match>())
+                args.Add(match.Groups[1].Success ? match.Groups[1].Value : match.Groups[2].Value);
+        }
         // An update made outside this launcher is only known from LMB's own error message.
         var outdated = false;
         void Watch(string line)
@@ -103,7 +109,7 @@ public static class LmbService
             if (line.Contains("run setup again", StringComparison.OrdinalIgnoreCase)) outdated = true;
             log(line);
         }
-        var run = LmbProcess.RunExeAsync(LauncherExe, args, Root, Watch, pauseMessage);
+        var run = LmbProcess.RunExeAsync(LauncherExe, args, Root, Watch, pauseMessage, environment);
         await FollowLogsAsync(run, Watch);
         var code = await run;
         if (outdated && UsesNativeSetup)
