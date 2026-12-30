@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-only
+using System.Globalization;
 using System.IO;
 using System.Windows;
 using System.Windows.Controls;
@@ -9,7 +10,8 @@ namespace AmericasLauncher;
 
 /// <summary>
 /// Modern tabbed Game Settings dialog for WingVIn (%LOCALAPPDATA%\wingvin\config.toml).
-/// Organizes the most useful settings into Display, Graphics, Quality of Life, Advanced Graphics, and General &amp; System.
+/// Organizes display, graphics, DLSS 5 / neural rendering, quality-of-life, advanced graphics, and system settings.
+/// Uses ComboBoxItem directly so labels always render properly under ModernComboBox templates.
 /// </summary>
 public partial class MainWindow
 {
@@ -32,79 +34,12 @@ public partial class MainWindow
             values.TryGetValue((sec, key), out var v)
                 ? (string.Equals(v, "true", StringComparison.OrdinalIgnoreCase) || v == "1")
                 : fallback;
+        double GetDouble(string sec, string key, double fallback) =>
+            values.TryGetValue((sec, key), out var v) && double.TryParse(v, NumberStyles.Float, CultureInfo.InvariantCulture, out var d)
+                ? d
+                : fallback;
 
         var pending = new List<Func<(string Section, string Key, string RawTomlValue)>>();
-
-        UIElement MakeComboRow(string label, string sec, string key, (string Value, string Label)[] items, string fallback, string? tip = null)
-        {
-            var current = GetStr(sec, key, fallback);
-            var box = new ComboBox
-            {
-                Width = 220,
-                Height = 32,
-                DisplayMemberPath = "Label",
-                SelectedValuePath = "Value",
-                ItemsSource = items.Select(i => new { i.Value, i.Label }).ToList(),
-                ToolTip = tip
-            };
-            var match = items.FirstOrDefault(i => string.Equals(i.Value, current, StringComparison.OrdinalIgnoreCase));
-            box.SelectedValue = match.Value ?? fallback;
-            pending.Add(() => (sec, key, $"\"{(string)(box.SelectedValue ?? fallback)}\""));
-            return SettingsRow(label, box, tip);
-        }
-
-        UIElement MakeIntComboRow(string label, string sec, string key, (string Value, string Label)[] items, string fallback, string? tip = null)
-        {
-            var current = GetStr(sec, key, fallback);
-            var box = new ComboBox
-            {
-                Width = 220,
-                Height = 32,
-                DisplayMemberPath = "Label",
-                SelectedValuePath = "Value",
-                ItemsSource = items.Select(i => new { i.Value, i.Label }).ToList(),
-                ToolTip = tip
-            };
-            var match = items.FirstOrDefault(i => string.Equals(i.Value, current, StringComparison.OrdinalIgnoreCase));
-            box.SelectedValue = match.Value ?? fallback;
-            pending.Add(() => (sec, key, (string)(box.SelectedValue ?? fallback)));
-            return SettingsRow(label, box, tip);
-        }
-
-        UIElement MakeCheckRow(string label, string sec, string key, bool fallback, string? tip = null)
-        {
-            var cb = new CheckBox
-            {
-                Content = label,
-                IsChecked = GetBool(sec, key, fallback),
-                Foreground = ThemeBrushes.Get("Text.Primary"),
-                FontSize = 13,
-                Margin = new Thickness(0, 0, 0, 10),
-                ToolTip = tip
-            };
-            pending.Add(() => (sec, key, cb.IsChecked == true ? "true" : "false"));
-            return cb;
-        }
-
-        UIElement MakeTextRow(string label, string sec, string key, string fallback, string? tip = null)
-        {
-            var tb = new TextBox
-            {
-                Text = GetStr(sec, key, fallback),
-                Width = 220,
-                Height = 32,
-                VerticalContentAlignment = VerticalAlignment.Center,
-                Padding = new Thickness(8, 0, 8, 0),
-                ToolTip = tip
-            };
-            pending.Add(() =>
-            {
-                var text = tb.Text.Trim();
-                if (text.Length == 0) text = fallback;
-                return (sec, key, $"\"{text.Replace("\\", "\\\\").Replace("\"", "\\\"")}\"");
-            });
-            return SettingsRow(label, tb, tip);
-        }
 
         UIElement SettingsRow(string label, FrameworkElement control, string? tip)
         {
@@ -125,6 +60,108 @@ public partial class MainWindow
             grid.Children.Add(tb);
             grid.Children.Add(control);
             return grid;
+        }
+
+        ComboBox BuildCombo((string Value, string Label)[] items, string current, string fallback, string? tip, double width = 230)
+        {
+            var box = new ComboBox
+            {
+                Width = width,
+                Height = 32,
+                ToolTip = tip
+            };
+            var list = items.ToList();
+            if (!list.Any(i => string.Equals(i.Value, current, StringComparison.OrdinalIgnoreCase))
+                && !string.IsNullOrWhiteSpace(current))
+                list.Insert(0, (current, current));
+
+            ComboBoxItem? selected = null;
+            foreach (var (val, lbl) in list)
+            {
+                var item = new ComboBoxItem { Content = lbl, Tag = val };
+                box.Items.Add(item);
+                if (selected == null && string.Equals(val, current, StringComparison.OrdinalIgnoreCase))
+                    selected = item;
+            }
+            box.SelectedItem = selected ?? box.Items.OfType<ComboBoxItem>().FirstOrDefault(i =>
+                string.Equals(i.Tag as string, fallback, StringComparison.OrdinalIgnoreCase))
+                ?? (box.Items.Count > 0 ? box.Items[0] : null);
+            return box;
+        }
+
+        string SelectedTag(ComboBox box, string fallback) =>
+            (box.SelectedItem as ComboBoxItem)?.Tag as string ?? fallback;
+
+        UIElement MakeComboRow(string label, string sec, string key, (string Value, string Label)[] items, string fallback, string? tip = null)
+        {
+            var box = BuildCombo(items, GetStr(sec, key, fallback), fallback, tip);
+            pending.Add(() => (sec, key, $"\"{SelectedTag(box, fallback)}\""));
+            return SettingsRow(label, box, tip);
+        }
+
+        UIElement MakeRawComboRow(string label, string sec, string key, (string Value, string Label)[] items, string fallback, string? tip = null)
+        {
+            var box = BuildCombo(items, GetStr(sec, key, fallback), fallback, tip);
+            pending.Add(() => (sec, key, SelectedTag(box, fallback)));
+            return SettingsRow(label, box, tip);
+        }
+
+        UIElement MakeComboRowRawWrite(string label, string sec, string key, (string Value, string Label)[] items, string fallback, string? tip = null)
+        {
+            var box = BuildCombo(items, GetStr(sec, key, fallback), fallback, tip);
+            pending.Add(() =>
+            {
+                var v = SelectedTag(box, fallback);
+                return (sec, key, v is "true" or "false" ? v : $"\"{v}\"");
+            });
+            return SettingsRow(label, box, tip);
+        }
+
+        UIElement MakeCheckRow(string label, string sec, string key, bool fallback, string? tip = null)
+        {
+            var cb = new CheckBox
+            {
+                Content = label,
+                IsChecked = GetBool(sec, key, fallback),
+                Foreground = ThemeBrushes.Get("Text.Primary"),
+                FontSize = 13,
+                Margin = new Thickness(0, 0, 0, 10),
+                ToolTip = tip
+            };
+            pending.Add(() => (sec, key, cb.IsChecked == true ? "true" : "false"));
+            return cb;
+        }
+
+        UIElement MakeSliderRow(string label, string sec, string key, double min, double max, double step, double fallback, string? tip = null)
+        {
+            var val = Math.Clamp(GetDouble(sec, key, fallback), min, max);
+            var panel = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center };
+            var slider = new Slider
+            {
+                Minimum = min,
+                Maximum = max,
+                TickFrequency = step,
+                IsSnapToTickEnabled = true,
+                Value = val,
+                Width = 175,
+                VerticalAlignment = VerticalAlignment.Center,
+                ToolTip = tip
+            };
+            var readout = new TextBlock
+            {
+                Text = val.ToString("0.00", CultureInfo.InvariantCulture),
+                Width = 44,
+                TextAlignment = TextAlignment.Right,
+                FontSize = 12.5,
+                Foreground = ThemeBrushes.Get("Text.Body"),
+                VerticalAlignment = VerticalAlignment.Center,
+                Margin = new Thickness(8, 0, 0, 0)
+            };
+            slider.ValueChanged += (_, _) => readout.Text = slider.Value.ToString("0.00", CultureInfo.InvariantCulture);
+            panel.Children.Add(slider);
+            panel.Children.Add(readout);
+            pending.Add(() => (sec, key, slider.Value.ToString("0.00", CultureInfo.InvariantCulture)));
+            return SettingsRow(label, panel, tip);
         }
 
         Border MakeCard(string title, string subtitle, IEnumerable<UIElement> children)
@@ -164,24 +201,49 @@ public partial class MainWindow
 
         // ── Tab 1: Display ──
         var displayTab = TwoColumn(
-            MakeCard("Screen & Window", "Resolution, fullscreen mode, aspect ratio and VSync.",
+            MakeCard("Screen & Window", "Resolution, fullscreen mode, aspect ratio, HDR and cutscenes.",
             [
-                MakeTextRow("Output resolution", "display", "output", "monitor", "e.g. monitor, 1920x1080, 2560x1440, 3840x2160"),
+                MakeComboRow("Output resolution", "display", "output",
+                [
+                    ("monitor", "Match Monitor"),
+                    ("1280x720", "1280 × 720 (HD)"),
+                    ("1600x900", "1600 × 900"),
+                    ("1920x1080", "1920 × 1080 (FHD)"),
+                    ("1920x1200", "1920 × 1200"),
+                    ("2560x1080", "2560 × 1080 (Ultrawide)"),
+                    ("2560x1440", "2560 × 1440 (QHD)"),
+                    ("2560x1600", "2560 × 1600"),
+                    ("3440x1440", "3440 × 1440 (Ultrawide)"),
+                    ("3840x1080", "3840 × 1080 (Super UW)"),
+                    ("3840x1600", "3840 × 1600"),
+                    ("3840x2160", "3840 × 2160 (4K UHD)"),
+                    ("5120x1440", "5120 × 1440 (Dual QHD)"),
+                    ("5120x2160", "5120 × 2160 (5K2K)")
+                ], "monitor", "Choose the output resolution or Match Monitor."),
                 MakeComboRow("Aspect ratio", "display", "aspect_ratio",
                 [
                     ("auto", "Match Monitor"), ("16:9", "16:9"), ("16:10", "16:10"),
                     ("21:9", "21:9"), ("32:9", "32:9")
                 ], "auto"),
+                MakeComboRow("Cutscenes framing", "display", "cutscenes",
+                [
+                    ("full_width", "Full Width"), ("original", "Original"), ("fill", "Fill Screen")
+                ], "full_width"),
+                MakeComboRow("HUD placement", "display", "hud_placement",
+                [
+                    ("edges", "Screen Edges"), ("centered", "Centered")
+                ], "edges"),
                 MakeCheckRow("Fullscreen (borderless)", "display", "fullscreen", true),
                 MakeCheckRow("VSync", "display", "vsync", false, "Stops tearing; adds some input lag."),
+                MakeCheckRow("HDR10 output", "display", "hdr", false, "Requires Windows HDR enabled on your display."),
             ]),
-            MakeCard("Pacing & Overlay", "Frame pacing, menu FPS cap, Anti-Lag 2 and performance HUD.",
+            MakeCard("Pacing, AA & Overlay", "Frame pacing, Anti-Lag 2, menu FPS cap and performance HUD.",
             [
                 MakeComboRow("Frame start", "display", "frame_start",
                 [
                     ("anti_lag", "AMD Anti-Lag 2"), ("present_timed", "Present Timed"), ("off", "Off")
                 ], "anti_lag"),
-                MakeIntComboRow("Frame latency", "display", "frame_latency",
+                MakeRawComboRow("Frame latency", "display", "frame_latency",
                 [
                     ("1", "1 (Lowest latency)"), ("2", "2 (Smoother pipelining)")
                 ], "1"),
@@ -202,12 +264,14 @@ public partial class MainWindow
                     ("top_left", "Top Left"), ("top_middle", "Top Middle"), ("top_right", "Top Right"),
                     ("bottom_left", "Bottom Left"), ("bottom_middle", "Bottom Middle"), ("bottom_right", "Bottom Right")
                 ], "top_left"),
+                MakeCheckRow("Frame Warp", "display", "frame_warp", false),
+                MakeCheckRow("Show WingVIn overlay HUD", "display", "hud", false),
             ])
         );
 
         // ── Tab 2: Graphics ──
         var graphicsTab = TwoColumn(
-            MakeCard("Upscaling & Frame Generation", "FSR 4 / FSR 3, XeFG and neural rendering options.",
+            MakeCard("Upscaling & Frame Generation", "FSR 4 / FSR 3, XeFG, DLSS frame gen and texture detail.",
             [
                 MakeComboRow("Upscaler", "display", "upscaler",
                 [
@@ -223,14 +287,20 @@ public partial class MainWindow
                     ("off", "Off"), ("fsr", "AMD FSR"), ("xefg", "Intel XeFG"),
                     ("lite", "DLSS Lite"), ("full", "DLSS Full")
                 ], "off"),
+                MakeRawComboRow("MFG lean", "display", "mfg_lean",
+                [
+                    ("1", "1 (By time)"), ("2", "2 (Default)"), ("3", "3"),
+                    ("4", "4"), ("6", "6"), ("12", "12 (Nearest)")
+                ], "2", "Higher leans generated frames harder toward the nearer rendered frame."),
                 MakeComboRow("Texture detail", "display", "texture_detail",
                 [
                     ("full", "100% (Full)"), ("half", "50% (Half)"), ("quarter", "25% (Quarter)")
                 ], "full"),
-                MakeCheckRow("Neural rendering (DLSSNR-AMD)", "display", "neural_rendering", false, "RDNA 3/4 only; requires setup files."),
                 MakeCheckRow("Frame generation guard", "display", "frame_generation_guard", false),
+                MakeCheckRow("FSR paced presentation", "display", "fsr_paced", false),
+                MakeCheckRow("FSR graphics queue present", "display", "fsr_graphics_present", false),
             ]),
-            MakeCard("Ray Tracing & Reflections", "Ray-traced lighting, reflections and regeneration.",
+            MakeCard("Ray Tracing & Reflections", "Ray-traced lighting, shadows, reflections and regeneration.",
             [
                 MakeComboRow("Ray tracing", "display", "ray_tracing",
                 [
@@ -240,15 +310,63 @@ public partial class MainWindow
                 [
                     ("console", "Console"), ("high", "High"), ("ultra", "Ultra")
                 ], "console"),
+                MakeComboRow("Ray regeneration quality", "display", "regeneration_quality",
+                [
+                    ("native", "Native AA"), ("ultra_quality", "Ultra Quality"), ("quality", "Quality"),
+                    ("balanced", "Balanced"), ("performance", "Performance"), ("ultra_performance", "Ultra Performance")
+                ], "performance"),
                 MakeCheckRow("Ray-traced reflections", "display", "ray_traced_reflections", true),
                 MakeCheckRow("Ray-traced lighting", "display", "ray_traced_lighting", true),
+                MakeCheckRow("Ray-traced shadows", "display", "ray_traced_shadows", true),
+                MakeCheckRow("Sharp sun shadows", "display", "sharp_sun_shadows", false),
                 MakeCheckRow("Full reflections", "display", "full_reflections", false),
                 MakeCheckRow("Ray regeneration", "display", "ray_regeneration", false),
-                MakeCheckRow("Planar car mirrors", "display", "planar_car_mirrors", false, "Draw car mirrors directly with the mirror pass."),
+                MakeCheckRow("Planar car mirrors", "display", "planar_car_mirrors", false),
+                MakeCheckRow("Radiance cache", "display", "radiance_cache", false),
             ])
         );
 
-        // ── Tab 3: Quality of Life ──
+        // ── Tab 3: DLSS 5 & Neural Rendering ──
+        var neuralTab = TwoColumn(
+            MakeCard("DLSS 5 Neural Rendering (DLSSNR-AMD)", "Requires RDNA 3 or 4 and downloaded DLSSNR files.",
+            [
+                MakeCheckRow("Enable Neural Rendering", "display", "neural_rendering", false, "Turns on DLSSNR-AMD on RDNA 3/4 GPUs."),
+                MakeComboRow("Neural model", "display", "neural_model",
+                [
+                    ("small_fp8", "Small FP8"),
+                    ("small_fp8_optimized", "Small FP8 Optimized"),
+                    ("silver_aardwold", "Silver Aardwold"),
+                    ("silver_aardwold_optimized", "Silver Aardwold Optimized")
+                ], "small_fp8"),
+                MakeComboRow("Neural layers", "display", "neural_layers",
+                [
+                    ("quality", "Quality"), ("balanced", "Balanced"),
+                    ("performance", "Performance"), ("ultra_performance", "Ultra Performance")
+                ], "quality"),
+                MakeComboRow("Neural style", "display", "neural_style",
+                [
+                    ("standard", "Standard"), ("natural", "Natural"), ("cinematic", "Cinematic")
+                ], "standard"),
+                MakeCheckRow("Style grade", "display", "neural_style_grade", true),
+                MakeCheckRow("Grade acceleration", "display", "neural_grade_acceleration", true),
+                MakeCheckRow("Automatic mask", "display", "neural_automatic_mask", true),
+                MakeCheckRow("Skin linked to structure", "display", "neural_skin_linked", true),
+                MakeCheckRow("Fixed seed", "display", "neural_seed_fixed", false),
+                MakeCheckRow("Use pre-history", "display", "neural_pre_history", true),
+                MakeCheckRow("FP16 history buffer", "display", "neural_history_f16", true),
+            ]),
+            MakeCard("Neural Strength & Blending", "Fine-tune intensity, tone, local structure, skin and history weight.",
+            [
+                MakeSliderRow("Intensity", "display", "neural_intensity", 0.0, 2.0, 0.05, 1.0),
+                MakeSliderRow("Local tone", "display", "neural_local_tone", 0.0, 2.0, 0.05, 1.0),
+                MakeSliderRow("Local structure", "display", "neural_local_structure", 0.0, 2.0, 0.05, 1.0),
+                MakeSliderRow("Skin structure", "display", "neural_skin_structure", 0.0, 2.0, 0.05, 1.0),
+                MakeSliderRow("History strength", "display", "neural_history_strength", 0.0, 1.0, 0.05, 1.0),
+                MakeSliderRow("FSR sharpness", "display", "fsr_sharpness", 0.0, 1.0, 0.05, 0.0),
+            ])
+        );
+
+        // ── Tab 4: Quality of Life ──
         var qolTab = TwoColumn(
             MakeCard("Startup & Gameplay", "Skip intros, fast boot options and gameplay conveniences.",
             [
@@ -275,7 +393,7 @@ public partial class MainWindow
             ])
         );
 
-        // ── Tab 4: Advanced Graphics ──
+        // ── Tab 5: Advanced Graphics ──
         var advTab = TwoColumn(
             MakeCard("Post-Processing & Atmosphere", "Camera effects, clouds, fog, rain and colour grading.",
             [
@@ -286,6 +404,7 @@ public partial class MainWindow
                 MakeCheckRow("Softer highlights", "display", "softer_highlights", false),
                 MakeCheckRow("Detailed clouds", "display", "detailed_clouds", false),
                 MakeCheckRow("Remove warm colour filter", "display", "colour_filter", false),
+                MakeCheckRow("Cleaner uncovered ground", "display", "cleaner_uncovered_ground", false),
                 MakeComboRow("Fog smoothing", "display", "fog_smoothing",
                 [
                     ("filter", "Filter (Default)"), ("full", "Full"), ("off", "Off")
@@ -293,7 +412,7 @@ public partial class MainWindow
             ]),
             MakeCard("Shaders, Water & Detail", "Fine-grained rendering quality and shader replacements.",
             [
-                MakeComboRow("Fast shaders", "display", "fast_shaders",
+                MakeComboRowRawWrite("Fast shaders", "display", "fast_shaders",
                 [
                     ("auto", "Auto"), ("true", "On (All compatible)"), ("false", "Off")
                 ], "auto"),
@@ -304,13 +423,14 @@ public partial class MainWindow
                 MakeCheckRow("Water reflection filter", "display", "water_filter", true),
                 MakeCheckRow("Stronger water reflections", "display", "stronger_water_reflections", false),
                 MakeCheckRow("Realistic window glass", "display", "window_glass", false),
+                MakeSliderRow("Window glass strength", "display", "window_glass_strength", 0.05, 1.0, 0.05, 0.5),
+                MakeSliderRow("Window glass distance (m)", "display", "window_glass_distance", 0.0, 50.0, 1.0, 6.0),
                 MakeCheckRow("Smooth reflection shadows", "display", "smooth_reflection_shadows", false),
                 MakeCheckRow("Sharp reflection shadows", "display", "sharp_reflection_shadows", false),
-                MakeCheckRow("Radiance cache", "display", "radiance_cache", false),
             ])
         );
 
-        // ── Tab 5: General & System ──
+        // ── Tab 6: General & System ──
         var generalTab = TwoColumn(
             MakeCard("Console, Shaders & GPU", "Console target, shader precompilation and AMD options.",
             [
@@ -322,6 +442,8 @@ public partial class MainWindow
                 [
                     ("all", "All shaders"), ("smart", "Essential shaders first"), ("first", "Previously used"), ("off", "Off")
                 ], "all"),
+                MakeCheckRow("Load cached shader objects at startup", "run", "warm_objects", true),
+                MakeCheckRow("Keep invalid shader cache", "run", "keep_invalid_cache", false),
                 MakeCheckRow("Memory compression (Radeon RX 9000)", "driver", "memory_compression", true),
                 MakeCheckRow("Refresh slots (frame gen)", "display", "refresh_slots", true),
                 MakeCheckRow("XeFG async compute", "display", "xefg_async", true),
@@ -329,9 +451,16 @@ public partial class MainWindow
             ]),
             MakeCard("Audio & Input", "Sound output, keyboard/mouse and controller support.",
             [
+                MakeComboRow("Controller icons", "input", "controller_icons",
+                [
+                    ("auto", "Auto"), ("xbox", "Xbox"), ("playstation", "PlayStation"),
+                    ("nintendo", "Nintendo Switch"), ("steam", "Steam Controller")
+                ], "auto"),
                 MakeCheckRow("Mute audio", "audio", "mute", false),
                 MakeCheckRow("DualSense speaker", "audio", "controller_speaker", true),
                 MakeCheckRow("Keyboard & mouse enabled", "input", "keyboard_mouse", true),
+                MakeCheckRow("Mouse invert Y", "input", "mouse_invert_y", false),
+                MakeCheckRow("Keep mouse in window", "input", "mouse_in_window", true),
                 MakeCheckRow("Keyboard input for mods", "input", "keyboard_to_title", false),
                 MakeCheckRow("Mouse capture for mods", "input", "mouse_capture", false),
                 MakeCheckRow("Steam Controller HD haptics", "input", "steam_haptics", true),
@@ -342,6 +471,7 @@ public partial class MainWindow
         {
             ("Display", displayTab),
             ("Graphics", graphicsTab),
+            ("DLSS 5 & Neural", neuralTab),
             ("Quality of Life", qolTab),
             ("Advanced Graphics", advTab),
             ("General & System", generalTab),
@@ -369,7 +499,7 @@ public partial class MainWindow
             var btn = new ToggleButton
             {
                 Content = pages[i].Label,
-                Padding = new Thickness(16, 7, 16, 7),
+                Padding = new Thickness(15, 7, 15, 7),
                 Margin = new Thickness(0, 0, 8, 6),
                 FontSize = 13,
                 FontWeight = FontWeights.SemiBold,
@@ -382,12 +512,13 @@ public partial class MainWindow
         }
         SelectTab(0);
 
-        var win = NewDialog("WingVIn — Game Settings", 980, 620);
-        win.SizeToContent = SizeToContent.Height;
-        win.MaxHeight = 760;
+        var win = NewDialog("WingVIn — Game Settings", 1040, 760);
+        win.MinWidth = 860;
+        win.MinHeight = 560;
+        win.ResizeMode = ResizeMode.CanResize;
 
         var statusText = Txt("Changes apply on the next launch. You can also adjust settings in-game from the WingVIn pause menu page.", 12, "Text.Muted");
-        statusText.Margin = new Thickness(0, 6, 0, 0);
+        statusText.Margin = new Thickness(0, 8, 0, 0);
 
         var openBtn = new Button
         {
@@ -449,18 +580,31 @@ public partial class MainWindow
         pathText.Margin = new Thickness(0, 2, 0, 0);
         header.Children.Add(pathText);
 
-        var root = new StackPanel { Margin = new Thickness(22, 18, 22, 18) };
-        root.Children.Add(header);
-        root.Children.Add(tabBar);
-        root.Children.Add(new ScrollViewer
+        var layout = new Grid { Margin = new Thickness(22, 18, 22, 18) };
+        layout.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+        layout.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+        layout.RowDefinitions.Add(new RowDefinition { Height = new GridLength(1, GridUnitType.Star) });
+        layout.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+        layout.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+
+        Grid.SetRow(header, 0);
+        Grid.SetRow(tabBar, 1);
+        var scroller = new ScrollViewer
         {
             Content = contentHost,
-            MaxHeight = 460,
-            VerticalScrollBarVisibility = ScrollBarVisibility.Auto
-        });
-        root.Children.Add(statusText);
-        root.Children.Add(footer);
-        win.Content = root;
+            VerticalScrollBarVisibility = ScrollBarVisibility.Auto,
+            HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled
+        };
+        Grid.SetRow(scroller, 2);
+        Grid.SetRow(statusText, 3);
+        Grid.SetRow(footer, 4);
+
+        layout.Children.Add(header);
+        layout.Children.Add(tabBar);
+        layout.Children.Add(scroller);
+        layout.Children.Add(statusText);
+        layout.Children.Add(footer);
+        win.Content = layout;
         win.ShowDialog();
     }
 }
