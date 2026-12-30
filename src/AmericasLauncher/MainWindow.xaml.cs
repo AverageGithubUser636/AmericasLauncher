@@ -157,6 +157,7 @@ public partial class MainWindow : Window
 
         Loaded += (_, _) => { LoadReleaseNotes(); UpdateOneClickState(); Localizer.ApplyAll(); };   // the launcher opens on Home
         Loaded += (_, _) => SyncLmbGameDir();   // LMB reads its game folder from lmb.toml; refresh it from Settings (MainWindow.Lmb.cs)
+        Loaded += (_, _) => _ = SyncDarnerTagFromLogsAsync();   // Keep DarnerTag aligned with the actual verified darner.exe build (issue #1337)
         if (_runnerRegistry.SkippedProfiles.Count > 0) Loaded += ShowSkippedRunnerProfiles;
         ReadCommandLine(args);   // --play <runner> from a shortcut (MainWindow.CommandLine.cs)
         Loaded += async (_, _) => await AutoCheckUpdateAsync();
@@ -465,6 +466,34 @@ public partial class MainWindow : Window
 
     private void DarnerLog(string msg) => _runnerLogs.Get(RunnerIds.Darner).Write(msg);
 
+    /// <summary>Updates the saved Darner release tag when the installed executable is verified to be a different build.</summary>
+    private void ApplyDetectedDarnerTag(string tag, string expectedExe)
+    {
+        if (!DarnerBuildInfo.IsReleaseTag(tag)) return;
+        if (string.IsNullOrWhiteSpace(expectedExe) || !string.Equals(DarnerExe, expectedExe, StringComparison.OrdinalIgnoreCase)) return;
+        if (string.Equals(_config.DarnerTag, tag, StringComparison.OrdinalIgnoreCase)) return;
+        _config.DarnerTag = tag;
+        _configService.Save(_config);
+        UpdateDarnerState();
+        if (QuickPlayProfile != null && IsDarnerProfile(QuickPlayProfile))
+        {
+            _quickPlayUpdateReady = false;
+            UpdateOneClickState();
+        }
+    }
+
+    private static Task<string?> DetectDarnerTagFromLogsAsync(string exe) =>
+        Task.Run(() => DarnerBuildInfo.TryDetectFromLogs(exe, DarnerBuildInfo.LogDirectories(exe)));
+
+    private async Task SyncDarnerTagFromLogsAsync(bool allowWhileBusy = false)
+    {
+        if ((!allowWhileBusy && _darnerBusy) || !DarnerInstalled) return;
+        var exe = DarnerExe;
+        var detected = await DetectDarnerTagFromLogsAsync(exe);
+        if (detected != null && (allowWhileBusy || !_darnerBusy))
+            ApplyDetectedDarnerTag(detected, exe);
+    }
+
     /// <summary>Reads a JSON answer of the Darner releases API (on the release host).</summary>
     private static async Task<System.Text.Json.JsonElement> GetDarnerApiAsync(string path)
     {
@@ -671,6 +700,11 @@ public partial class MainWindow : Window
             _darnerBusy = false;
             UpdateDarnerState();
             if (failure != null) DarnerStatusText.Text = failure;
+            else if (QuickPlayProfile != null && IsDarnerProfile(QuickPlayProfile))
+            {
+                _quickPlayUpdateReady = false;
+                UpdateOneClickState();
+            }
         }
         // The first download opens Runtime, so the DLSS, FSR and controller files can be fetched right away.
         if (failure == null && firstInstall) ShowDarnerRuntimeDialog();
@@ -709,8 +743,10 @@ public partial class MainWindow : Window
         string? problem = null;
         try
         {
-            using (var fs = File.OpenRead(path))
+            tag = await DetectDarnerTagFromLogsAsync(path) ?? "";
+            if (tag.Length == 0)
             {
+                using var fs = File.OpenRead(path);
                 var hash = Convert.ToHexString(await System.Security.Cryptography.SHA256.HashDataAsync(fs)).ToLowerInvariant();
                 tag = await FindDarnerReleaseByHashAsync(hash) ?? "unknown";
             }
@@ -777,6 +813,7 @@ public partial class MainWindow : Window
         string message;
         try
         {
+            await SyncDarnerTagFromLogsAsync(allowWhileBusy: true);
             var latest = (await GetLatestDarnerAsync()).Tag;
             if (_runnerRegistry.FindProfile(RunnerIds.Darner) is { } darner)
                 UpdatePageRelease(darner, latest);
@@ -825,6 +862,8 @@ public partial class MainWindow : Window
             {
                 DarnerLog(line);
                 diagnosis.Watch(line);
+                if (DarnerBuildInfo.TryParseBuildTag(TerminalText.StripControlSequences(line)) is { } detected)
+                    Dispatcher.BeginInvoke(() => ApplyDetectedDarnerTag(detected, exe));
                 lastShown = null;
                 SetDarnerPrompt("");
             }

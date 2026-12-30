@@ -81,7 +81,18 @@ public partial class MainWindow
         IsRunning: () => _darnerRunning,
         GetExecutablePath: () => DarnerExe,
         GetVersionTag: () => _config.DarnerTag,
-        CheckInstalledVersionAsync: async tag => RunnerUpdateCheck.CompareTags(tag, (await GetLatestDarnerAsync()).Tag),
+        CheckInstalledVersionAsync: async tag =>
+        {
+            var exe = DarnerExe;
+            var effectiveTag = tag;
+            if (exe != "" && await DetectDarnerTagFromLogsAsync(exe) is { } detected)
+            {
+                effectiveTag = detected;
+                if (!string.Equals(detected, tag, StringComparison.OrdinalIgnoreCase))
+                    _ = Dispatcher.BeginInvoke(() => ApplyDetectedDarnerTag(detected, exe));
+            }
+            return RunnerUpdateCheck.CompareTags(effectiveTag, (await GetLatestDarnerAsync()).Tag);
+        },
         ShowStatus: ShowDarnerStatus,
         Install: () => DarnerInstall_Click(this, new RoutedEventArgs()),
         CheckForUpdatesAsync: CheckDarnerAsync,
