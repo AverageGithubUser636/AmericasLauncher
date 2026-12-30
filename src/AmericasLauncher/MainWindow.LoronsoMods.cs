@@ -131,7 +131,11 @@ public partial class MainWindow
         foreach (var r in rows) panel.Children.Add(r.Box);
         win.Content = DialogLayout(new ScrollViewer { Content = panel, VerticalScrollBarVisibility = ScrollBarVisibility.Auto }, ok, cancel);
         win.ShowDialog();
-        return picked ? rows.Where(r => r.Box.IsChecked == true).Select(r => r.T).ToList() : null;
+        if (!picked) return null;
+        var chosen = rows.Where(r => r.Box.IsChecked == true).Select(r => r.T).ToList();
+        if (chosen.Any(t => t.Runner.Id == RunnerIds.WingVIn))
+            WarnWingVInModSupport(title: mod.Caption);
+        return chosen;
     }
 
     private async Task LoronsoInstallAsync(LoronsoMod mod, Action refresh)

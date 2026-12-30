@@ -53,6 +53,9 @@ public partial class MainWindow
         if (TequilaService.IsInstalled)
             list.Add(new ExitGameTarget(BuiltInRunners.Tequila, TequilaService.ModsDir));
 
+        if (WingVInService.IsInstalled)
+            list.Add(new ExitGameTarget(BuiltInRunners.WingVIn, WingVInService.ModsDir));
+
         if (SuspectPackage.IsInstalled(SuspectIsNative))
             list.Add(new ExitGameTarget(BuiltInRunners.Suspect, SuspectPackage.ModsDir));
         return list;
@@ -125,6 +128,7 @@ public partial class MainWindow
         cancel.Click += (_, _) => win.Close();
         win.Content = DialogLayout(stack, cancel);
         win.ShowDialog();
+        if (picked?.Runner.Id == RunnerIds.WingVIn) WarnWingVInModSupport(title: "Exit Game");
         return picked;
     }
 

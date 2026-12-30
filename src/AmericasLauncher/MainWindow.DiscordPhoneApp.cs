@@ -137,6 +137,8 @@ public partial class MainWindow
         win.ShowDialog();
         var picked = pickedFlag ? rows.Where(r => r.Box.IsChecked == true).Select(r => (r.T, r.Dir)).ToList() : new List<(ViseTarget T, string Dir)>();
         if (picked.Count == 0) return;
+        if (picked.Any(p => p.T.Runner.Id == RunnerIds.WingVIn))
+            WarnWingVInModSupport(title: "Discord Phone App");
 
         _discordPhoneBusy = true;
         RefreshDiscordPhone();

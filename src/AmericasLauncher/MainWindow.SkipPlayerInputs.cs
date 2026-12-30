@@ -54,6 +54,9 @@ public partial class MainWindow
         if (File.Exists(TequilaService.EngineExe))
             list.Add(new SkipInputsTarget(BuiltInRunners.Tequila, TequilaService.ModsDir));
 
+        if (WingVInService.IsInstalled)
+            list.Add(new SkipInputsTarget(BuiltInRunners.WingVIn, WingVInService.ModsDir));
+
         if (SuspectPackage.IsInstalled(SuspectIsNative))
             list.Add(new SkipInputsTarget(BuiltInRunners.Suspect, SuspectPackage.ModsDir));
         return list;
@@ -127,6 +130,7 @@ public partial class MainWindow
         cancel.Click += (_, _) => win.Close();
         win.Content = DialogLayout(stack, cancel);
         win.ShowDialog();
+        if (picked?.Runner.Id == RunnerIds.WingVIn) WarnWingVInModSupport(title: "Skip Player Inputs");
         return picked;
     }
 

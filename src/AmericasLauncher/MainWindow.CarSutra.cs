@@ -35,6 +35,7 @@ public partial class MainWindow
         RunnerIds.Lmb,
         RunnerIds.CnfAmd,
         RunnerIds.Tequila,
+        RunnerIds.WingVIn,
         RunnerIds.Suspect,
     ];
 
@@ -167,6 +168,7 @@ public partial class MainWindow
             (RunnerIds.Lmb, RunnerBox(BuiltInRunners.Lmb)),
             (RunnerIds.CnfAmd, RunnerBox(BuiltInRunners.CnfAmd)),
             (RunnerIds.Tequila, RunnerBox(BuiltInRunners.Tequila)),
+            (RunnerIds.WingVIn, RunnerBox(BuiltInRunners.WingVIn)),
             (RunnerIds.Suspect, RunnerBox(BuiltInRunners.Suspect)),
         };
 
@@ -191,7 +193,10 @@ public partial class MainWindow
         win.ShowDialog();
         if (!picked) return null;
 
-        return boxes.Where(b => b.Box.IsChecked == true).Select(b => b.Id).ToList();
+        var chosen = boxes.Where(b => b.Box.IsChecked == true).Select(b => b.Id).ToList();
+        if (chosen.Contains(RunnerIds.WingVIn))
+            WarnWingVInModSupport(title: "CarSutra: Mod Shop");
+        return chosen;
     }
 
     private async void CarSutraInstall_Click(object sender, RoutedEventArgs e)

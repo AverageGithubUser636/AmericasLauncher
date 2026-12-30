@@ -42,6 +42,7 @@ public partial class MainWindow
         new(BuiltInRunners.Darner, () => _config.DarnerFolder, "darner.exe"),
         new(BuiltInRunners.ReVictory, () => _config.ReVIctoryFolder, "victory.exe"),
         new(BuiltInRunners.Tequila, () => TequilaService.Dir, "tequila.exe"),
+        new(BuiltInRunners.WingVIn, () => WingVInService.Dir, "WingVIn.exe"),
         new(BuiltInRunners.Suspect, () => SuspectPackage.NativeDir, Path.GetFileName(SuspectPackage.ExePathFor(true) ?? "Suspect-Native.exe")),
     ];
 
@@ -93,6 +94,8 @@ public partial class MainWindow
         body.AddRange(radios);
         win.Content = DialogLayout(body, ok, cancel);
         win.ShowDialog();
+        if (chosen is { } picked && picked.Item1.Runner.Id == RunnerIds.WingVIn)
+            WarnWingVInModSupport(title: title);
         return chosen;
     }
 
@@ -171,6 +174,8 @@ public partial class MainWindow
         };
         win.Content = DialogLayout(new UIElement[] { columns }, ok, cancel);
         win.ShowDialog();
+        if (chosen is { } picked && picked.Item1.Runner.Id == RunnerIds.WingVIn)
+            WarnWingVInModSupport(title: title);
         return chosen;
     }
 

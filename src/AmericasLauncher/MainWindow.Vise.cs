@@ -45,6 +45,7 @@ public partial class MainWindow
             new(BuiltInRunners.ReVictory, ViseJoin(_config.ReVIctoryFolder, "victory.exe")),
             new(BuiltInRunners.Bogdy, BogdyPackage.ExePath),
             new(BuiltInRunners.Tequila, TequilaService.EngineExe),
+            new(BuiltInRunners.WingVIn, WingVInService.ExePath),
             new(BuiltInRunners.Suspect, SuspectPackage.ExePathFor(SuspectIsNative)),
         ];
     }
@@ -178,7 +179,10 @@ public partial class MainWindow
         win.Content = DialogLayout(body, ok, cancel);
         win.ShowDialog();
         if (!picked) return null;
-        return rows.Where(r => r.Box.IsChecked == true).Select(r => r.T).ToList();
+        var chosen = rows.Where(r => r.Box.IsChecked == true).Select(r => r.T).ToList();
+        if (chosen.Any(t => t.Runner.Id == RunnerIds.WingVIn))
+            WarnWingVInModSupport(title: "Vise Mod");
+        return chosen;
     }
 
     /// <summary>Runs Install-VISE.cmd with the given arguments, hidden, and writes its output to a log. Returns the exit code.</summary>

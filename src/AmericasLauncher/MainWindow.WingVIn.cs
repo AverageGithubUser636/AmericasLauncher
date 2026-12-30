@@ -351,4 +351,11 @@ public partial class MainWindow
 
     private Spot WingVInSpot() => new(RunnerIds.WingVIn, BuiltInRunners.WingVIn.Title, WingVInService.Dir,
         WingVInService.IsInstalled ? SpotState.Installed : SpotState.NotInstalled, null, null, []);
+
+    private void WarnWingVInModSupport(Window? owner = null, string title = "WingVIn Mod Support")
+    {
+        const string msg = "WingVIn mod support is not tested yet and may not work for all mods. Developers are actively improving it through updates.";
+        if (owner != null) LocBox.Show(owner, msg, title, MessageBoxButton.OK, MessageBoxImage.Warning);
+        else LocBox.Show(msg, title, MessageBoxButton.OK, MessageBoxImage.Warning);
+    }
 }

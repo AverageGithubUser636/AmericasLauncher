@@ -54,6 +54,9 @@ public partial class MainWindow
         if (TequilaService.IsInstalled)
             list.Add(new JfTarget(BuiltInRunners.Tequila, TequilaService.Dir, TequilaService.ModsDir, false));
 
+        if (WingVInService.IsInstalled)
+            list.Add(new JfTarget(BuiltInRunners.WingVIn, WingVInService.Dir, WingVInService.ModsDir, false));
+
         if (SuspectPackage.IsInstalled(SuspectIsNative))
             list.Add(new JfTarget(BuiltInRunners.Suspect, SuspectPackage.DirFor(SuspectIsNative), SuspectPackage.ModsDir, false));
         return list;
@@ -140,6 +143,7 @@ public partial class MainWindow
         foreach (var b in buttons) stack.Children.Add(b);
         win.Content = DialogLayout(stack, cancel);
         win.ShowDialog();
+        if (picked?.Runner.Id == RunnerIds.WingVIn) WarnWingVInModSupport(title: "JF PC Native Controls");
         return picked;
     }
 

@@ -46,6 +46,7 @@ public partial class MainWindow
         new(BuiltInRunners.ReVictory, () => _config.ReVIctoryFolder, "victory.exe", KeroseneService.Kind.Victory, false),
         new(BuiltInRunners.Bogdy, () => BogdyPackage.Root, BogdyPackage.Exe, KeroseneService.Kind.Larp, false),
         new(BuiltInRunners.Tequila, () => TequilaService.Dir, "tequila.exe", KeroseneService.Kind.Larp, false),
+        new(BuiltInRunners.WingVIn, () => WingVInService.Dir, "WingVIn.exe", KeroseneService.Kind.Larp, false),
         new(BuiltInRunners.Suspect, () => SuspectPackage.NativeDir, Path.GetFileName(SuspectPackage.ExePathFor(true) ?? "Suspect-Native.exe"), KeroseneService.Kind.Larp, false),
     ];
 
@@ -89,6 +90,8 @@ public partial class MainWindow
         body.AddRange(radios);
         win.Content = DialogLayout(body, ok, cancel);
         win.ShowDialog();
+        if (chosen is { } picked && picked.Item1.Runner.Id == RunnerIds.WingVIn)
+            WarnWingVInModSupport(title: "Install Kerosene");
         return chosen;
     }
 
