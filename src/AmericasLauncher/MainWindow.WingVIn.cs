@@ -35,7 +35,7 @@ public partial class MainWindow
         Install: ShowWingVInInstallMenu,
         CheckForUpdatesAsync: CheckWingVInAsync,
         Play: WingVInPlay_Click,
-        OpenSettings: _ => OpenWingVInConfig(),
+        OpenSettings: _ => WingVInGameSettings_Click(this, new RoutedEventArgs()),
         Stop: WingVInStop_Click,
         ReleasesUrl: WingVInService.ReleasesPage)
     {
@@ -348,4 +348,7 @@ public partial class MainWindow
     private void WingVInStop_Click(object sender, RoutedEventArgs e) => WingVInStop();
 
     private void WingVInStop() => _wingVinCts?.Cancel();
+
+    private Spot WingVInSpot() => new(RunnerIds.WingVIn, BuiltInRunners.WingVIn.Title, WingVInService.Dir,
+        WingVInService.IsInstalled ? SpotState.Installed : SpotState.NotInstalled, null, null, []);
 }

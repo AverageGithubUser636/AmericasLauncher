@@ -1421,6 +1421,11 @@
                                                             Content="Game Settings" Visibility="Collapsed"
                                                             ToolTip="Coroq's Game Settings: quick settings, graphics, display, controls, sound, overlay and system."
                                                             Click="CoroqGameSettings_Click"/>
+                                                    <!-- WingVIn only: its modern tabbed Game Settings dialog (MainWindow.WingVInSettings.cs) -->
+                                                    <Button x:Name="WingVInGameSettingsButton" Style="{StaticResource DockButton}" Tag="&#xE713;"
+                                                            Content="Game Settings" Visibility="Collapsed"
+                                                            ToolTip="WingVIn's Game Settings: display, graphics, quality of life, advanced graphics and general system settings."
+                                                            Click="WingVInGameSettings_Click"/>
                                                 </WrapPanel>
                                             </Border>
 <!-- Darner: its own actions, on its card (MainWindow.RunnerList.cs). Same buttons and handlers as before. -->

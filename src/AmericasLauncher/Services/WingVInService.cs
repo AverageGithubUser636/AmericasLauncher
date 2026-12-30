@@ -97,6 +97,79 @@ public static class WingVInService
         File.WriteAllLines(ConfigPath, lines, new UTF8Encoding(false));
     }
 
+    /// <summary>Reads key/value entries from <c>config.toml</c>, keyed by (section, key) in lowercase.</summary>
+    public static Dictionary<(string Section, string Key), string> ReadConfig()
+    {
+        var result = new Dictionary<(string, string), string>();
+        if (!File.Exists(ConfigPath)) return result;
+        var section = "";
+        var headerRx = new Regex(@"^\s*\[([^\]]+)\]\s*$", RegexOptions.CultureInvariant);
+        var kvRx = new Regex(@"^\s*([A-Za-z0-9_.-]+)\s*=\s*(.+?)\s*$", RegexOptions.CultureInvariant);
+        foreach (var raw in File.ReadAllLines(ConfigPath))
+        {
+            var trimmed = raw.Trim();
+            if (trimmed.Length == 0 || trimmed.StartsWith('#')) continue;
+            if (headerRx.Match(raw) is { Success: true } h)
+            {
+                section = h.Groups[1].Value.Trim().ToLowerInvariant();
+                continue;
+            }
+            if (kvRx.Match(raw) is { Success: true } kv)
+            {
+                var value = StripTomlComment(kv.Groups[2].Value).Trim();
+                if (value.Length >= 2 && value[0] == '"' && value[^1] == '"')
+                    value = value[1..^1].Replace("\\\\", "\\").Replace("\\\"", "\"");
+                result[(section, kv.Groups[1].Value.Trim().ToLowerInvariant())] = value;
+            }
+        }
+        return result;
+    }
+
+    private static string StripTomlComment(string raw)
+    {
+        var inQuotes = false;
+        var escape = false;
+        for (var i = 0; i < raw.Length; i++)
+        {
+            var c = raw[i];
+            if (escape) { escape = false; continue; }
+            if (inQuotes && c == '\\') { escape = true; continue; }
+            if (c == '"') { inQuotes = !inQuotes; continue; }
+            if (!inQuotes && c == '#') return raw[..i];
+        }
+        return raw;
+    }
+
+    /// <summary>Updates or inserts typed TOML values inside their sections in <c>config.toml</c>, preserving other lines.</summary>
+    public static void WriteConfig(IEnumerable<(string Section, string Key, string RawTomlValue)> updates)
+    {
+        Directory.CreateDirectory(Dir);
+        var lines = File.Exists(ConfigPath) ? File.ReadAllLines(ConfigPath).ToList() : new List<string>();
+        foreach (var (section, key, rawValue) in updates)
+        {
+            var header = "[" + section + "]";
+            var lineText = $"{key} = {rawValue}";
+            var keyRx = new Regex(@"^\s*" + Regex.Escape(key) + @"\s*=", RegexOptions.CultureInvariant);
+
+            var secIdx = lines.FindIndex(l => string.Equals(l.Trim(), header, StringComparison.OrdinalIgnoreCase));
+            if (secIdx >= 0)
+            {
+                var nextSec = lines.FindIndex(secIdx + 1, l => l.TrimStart().StartsWith('['));
+                var end = nextSec < 0 ? lines.Count : nextSec;
+                var found = lines.FindIndex(secIdx + 1, end - (secIdx + 1), l => keyRx.IsMatch(l));
+                if (found >= 0) lines[found] = lineText;
+                else lines.Insert(end, lineText);
+            }
+            else
+            {
+                if (lines.Count > 0 && lines[^1].Trim().Length > 0) lines.Add("");
+                lines.Add(header);
+                lines.Add(lineText);
+            }
+        }
+        File.WriteAllLines(ConfigPath, lines, new UTF8Encoding(false));
+    }
+
     /// <summary>Lists non-draft releases that ship WingVIn-windows-x64.zip.</summary>
     public static async Task<List<Release>> GetReleasesAsync()
     {
