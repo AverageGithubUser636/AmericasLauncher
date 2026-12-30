@@ -115,9 +115,10 @@ internal sealed class RunnerStoragePolicy(AppConfig config, RunnerStorageResolve
             return CheckCache(folder);
 
         var coroq = request is { RunnerId: RunnerIds.Coroq, Target: StorageTarget.Installation };
+        var wingVin = request is { RunnerId: RunnerIds.WingVIn, Target: StorageTarget.Installation };
         var continued = request.Target == StorageTarget.Release
             && registry.FindProfile(request.RunnerId)?.Definition.Id == RunnerIds.VodkaContinued;
-        if (coroq || continued)
+        if (coroq || wingVin || continued)
         {
             // Vodka's release can move independently of the data root in InstallationRoots.
             var release = RunnerService.VodkaReleaseDir;
@@ -125,7 +126,7 @@ internal sealed class RunnerStoragePolicy(AppConfig config, RunnerStorageResolve
             if (!paths.HasBuildFiles(request.RunnerId, folder)) return StorageBlockReason.Missing;
         }
         // A redirected release may exactly match a different runner's local installation.
-        if ((!coroq && AtOrUnder(folder, paths.CoroqRoot)) || (!continued && AtOrUnder(folder, paths.ContinuedRoot)))
+        if ((!coroq && AtOrUnder(folder, paths.CoroqRoot)) || (!wingVin && AtOrUnder(folder, paths.WingVInRoot)) || (!continued && AtOrUnder(folder, paths.ContinuedRoot)))
             return StorageBlockReason.Overlap;
 
         if (request.Target == StorageTarget.Installation)
@@ -161,7 +162,7 @@ internal sealed class RunnerStoragePolicy(AppConfig config, RunnerStorageResolve
     [
         .. Enum.GetValues<CnfRunner>().Select(paths.CnfFolder),
         paths.FoxHoundRoot, paths.Local(RunnerIds.ReVictory), RunnerService.VodkaRootDirectory,
-        paths.CoroqRoot, paths.ContinuedRoot,
+        paths.CoroqRoot, paths.WingVInRoot, paths.ContinuedRoot,
         paths.Local("darner"), paths.Local("victory"), paths.Local("xcl")
     ];
 

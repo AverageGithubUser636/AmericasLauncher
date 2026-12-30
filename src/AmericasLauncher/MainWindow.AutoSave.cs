@@ -25,7 +25,7 @@ public partial class MainWindow
     private static readonly BuiltInRunner[] AutoSaveRunners =
     [
         BuiltInRunners.Darner, BuiltInRunners.Vodka, BuiltInRunners.VodkaRdna,
-        BuiltInRunners.VodkaContinued, BuiltInRunners.Tequila, BuiltInRunners.Coroq,
+        BuiltInRunners.VodkaContinued, BuiltInRunners.Tequila, BuiltInRunners.Coroq, BuiltInRunners.WingVIn,
         BuiltInRunners.Suspect, BuiltInRunners.ReVictory, BuiltInRunners.MiniXs,
         BuiltInRunners.CnfOriginal, BuiltInRunners.CnfCommunity, BuiltInRunners.CnfAmd,
         BuiltInRunners.CnfGimzzy, BuiltInRunners.Bogdy, BuiltInRunners.Lmb
@@ -34,7 +34,7 @@ public partial class MainWindow
     private static readonly string[] AutoSaveSourceIds =
     [
         RunnerIds.Darner, SaveSourceIds.VictoryBased, RunnerIds.Vodka, RunnerIds.VodkaRdna, RunnerIds.VodkaContinued,
-        RunnerIds.Tequila, RunnerIds.Coroq, RunnerIds.Suspect, RunnerIds.ReVictory, RunnerIds.MiniXs,
+        RunnerIds.Tequila, RunnerIds.Coroq, RunnerIds.WingVIn, RunnerIds.Suspect, RunnerIds.ReVictory, RunnerIds.MiniXs,
         RunnerIds.Lmb, RunnerIds.Bogdy, RunnerIds.CnfOriginal, RunnerIds.CnfCommunity,
         RunnerIds.CnfAmd, RunnerIds.CnfGimzzy
     ];
@@ -94,6 +94,7 @@ public partial class MainWindow
             RunnerIds.VodkaContinued => ResolveData(Path.Combine(RunnerService.VodkaContinuedRoot, "data"), forWrite),
             RunnerIds.Tequila => ResolveData(TequilaService.DataDir, forWrite),
             RunnerIds.Coroq => ResolveData(Path.Combine(CoroqService.Dir, "data"), forWrite),
+            RunnerIds.WingVIn => ResolveData(WingVInService.SavesDir, forWrite),
             RunnerIds.ReVictory => ResolveData(Path.Combine(_config.ReVIctoryFolder, "data"), forWrite),
             RunnerIds.MiniXs => ResolveData(Path.Combine(MiniXsService.Dir, "data"), forWrite),
             RunnerIds.Bogdy => ResolveData(Path.Combine(BogdyPackage.RootFor(RunnerService.BogdyNvidia), "data"), forWrite),
@@ -114,6 +115,7 @@ public partial class MainWindow
         RunnerIds.VodkaContinued => RuntimeVodkaContinuedProfile() is { } vc && RunnerInstalled(vc),
         RunnerIds.Tequila => TequilaService.IsInstalled,
         RunnerIds.Coroq => CoroqService.IsInstalled,
+        RunnerIds.WingVIn => WingVInService.IsInstalled,
         RunnerIds.Suspect => SuspectPackage.IsInstalled(false) || SuspectPackage.IsInstalled(true),
         RunnerIds.ReVictory => !string.IsNullOrWhiteSpace(_config.ReVIctoryFolder) && File.Exists(Path.Combine(_config.ReVIctoryFolder, "victory.exe")),
         RunnerIds.MiniXs => !string.IsNullOrWhiteSpace(MiniXsService.Exe) && File.Exists(MiniXsService.Exe),

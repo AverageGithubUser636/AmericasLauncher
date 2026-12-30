@@ -61,6 +61,8 @@ internal sealed class RunnerRegistry
             launcherOptions: new(CanCloseOnStart: false, CanCloseOnExit: false)),
         new(RunnerIds.Coroq, RunnerPage.LaunchGame, [DedicatedRelease],
             launcherOptions: new(CanCloseOnStart: true, CanCloseOnExit: true)),
+        new(RunnerIds.WingVIn, RunnerPage.LaunchGame, [DedicatedRelease],
+            launcherOptions: new(CanCloseOnStart: true, CanCloseOnExit: true)),
         new(RunnerIds.Darner, RunnerPage.LaunchGame, [DedicatedRelease],
             launcherOptions: new(CanCloseOnStart: false, CanCloseOnExit: false),
             existingInstallation: new(Folder, "darner.exe", AllowEmptyFolder: true)),
@@ -284,6 +286,11 @@ internal sealed class RunnerRegistry
         {
             Id = RunnerIds.Coroq, Author = "  by InternalEXE", IsNew = true, GitUrl = "https://git.gtahub.st/InternalEXE/coroq",
             Notes = "Installs Coroq-windows-x64.zip into %LOCALAPPDATA%\\coroq. Launch Game starts native\\coroq-engine.exe directly with your Game Executable from Settings."
+        });
+        AddDefault(new RunnerProfile
+        {
+            Id = RunnerIds.WingVIn, Author = "  by wingvindev", IsNew = true, GitUrl = "https://git.gtahub.st/wingvindev/WingVIn",
+            Notes = "WingVIn is PengVIn for Windows. It follows PengVIn's own changes closely and still builds for Linux. It plays your own dump of the title; nothing of the title is in here or comes with it."
         });
         AddDefault(new RunnerProfile
         {

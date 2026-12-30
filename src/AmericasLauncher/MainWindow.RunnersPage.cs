@@ -117,6 +117,8 @@ public partial class MainWindow
                 [Path.Combine(local, "suspect-native", "cache-next"), Path.Combine(local, "suspect-native", "cache")]);
         if (CoroqService.IsInstalled)
             Add(RunnerIds.Coroq, BuiltInRunners.Coroq.Title, CoroqService.Dir);
+        if (WingVInService.IsInstalled)
+            Add(RunnerIds.WingVIn, BuiltInRunners.WingVIn.Title, WingVInService.Dir, [WingVInService.CacheDir]);
 
         return list;
     }

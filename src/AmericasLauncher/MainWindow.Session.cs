@@ -105,6 +105,7 @@ public partial class MainWindow
         if (key == RunnerIds.Lmb) return LmbService.Root;
         if (key == RunnerIds.Tequila) return TequilaService.Dir;
         if (key == RunnerIds.Coroq) return CoroqService.Dir;
+        if (key == RunnerIds.WingVIn) return WingVInService.Dir;
         if (SessionCnf(key) is { } cnf) return CnfFolderFor(cnf);
         return SessionProfile(key) is { } profile ? RunnerService.RunDir(profile) : "";
     }
@@ -194,6 +195,7 @@ public partial class MainWindow
             : key == RunnerIds.Lmb ? LmbService.InstalledVersion()
             : key == RunnerIds.Tequila ? TequilaService.LoadState().Tag
             : key == RunnerIds.Coroq ? CoroqService.LoadState().Tag
+            : key == RunnerIds.WingVIn ? WingVInService.LoadState().Tag
             : SessionCnf(key) switch
             {
                 CnfRunner.Original => _config.CnfTag,
@@ -342,6 +344,7 @@ public partial class MainWindow
         else if (key == RunnerIds.ReVictory) ReVIctoryStop_Click(sender, e);
         else if (key == RunnerIds.Tequila) TequilaStop();
         else if (key == RunnerIds.Coroq) CoroqStop();
+        else if (key == RunnerIds.WingVIn) WingVInStop();
         else if (SessionCnf(key) != null) CnfStop_Click(sender, e);
         else StopGame();
     }
@@ -389,6 +392,7 @@ public partial class MainWindow
     private string? SessionModsFolder(string key)
     {
         if (key == RunnerIds.Darner) return Path.Combine(VictoryHome(), "mods");
+        if (key == RunnerIds.WingVIn) return WingVInService.ModsDir;
         if (SessionCnf(key) is { } cnf) return Path.Combine(CnfFolderFor(cnf), "mods");
         if (SessionProfile(key) is not { IsCustom: false } profile) return null;
         return RunnerService.SeparateModsFolder(profile) ?? Path.Combine(VictoryBasedHome(), "mods");

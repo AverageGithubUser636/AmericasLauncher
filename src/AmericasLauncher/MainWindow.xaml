@@ -5239,6 +5239,21 @@
                                     <StackPanel>
                                         <DockPanel>
                                             <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                                                <Button Style="{StaticResource FolderRowButton}" x:Name="ModsWingVInOpenButton" Tag="&#xE838;" ToolTip="Open mods folder" Click="ModsWingVInOpen_Click"/>
+                                                <Button Style="{StaticResource FolderRowButton}" Tag="&#xE72C;" ToolTip="Refresh" Click="ModsWingVInRefresh_Click"/>
+                                                <Button Style="{StaticResource FolderRowDangerButton}" Tag="&#xE74D;" ToolTip="Clear all mods" Click="ModsWingVInClear_Click"/>
+                                            </StackPanel>
+                                            <Ellipse Style="{StaticResource FolderDot}" Tag="{Binding IsEnabled, ElementName=ModsWingVInOpenButton}"/>
+                                            <TextBlock Text="WingVIn Mods Folder" Style="{StaticResource FolderRowTitle}" TextWrapping="Wrap" Margin="0,0,4,0"/>
+                                            <TextBlock Style="{StaticResource FolderRowInfo}" ToolTip="The mods folder of WingVIn (%LOCALAPPDATA%\wingvin\mods). Shown once WingVIn is installed. The folder cannot be changed here."/>
+                                        </DockPanel>
+                                        <controls:PathChip x:Name="ModsWingVInPathBox" Margin="20,6,0,0"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Style="{StaticResource FolderListRow}">
+                                    <StackPanel>
+                                        <DockPanel>
+                                            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
                                                 <Button Style="{StaticResource FolderRowButton}" x:Name="ModsAmdOpenButton" Tag="&#xE838;" ToolTip="Open mods folder" Click="ModsAmdOpen_Click"/>
                                                 <Button Style="{StaticResource FolderRowButton}" Tag="&#xE72C;" ToolTip="Refresh" Click="ModsAmdRefresh_Click"/>
                                                 <Button Style="{StaticResource FolderRowDangerButton}" Tag="&#xE74D;" ToolTip="Clear all mods" Click="ModsAmdClear_Click"/>

@@ -186,6 +186,7 @@ public partial class MainWindow
         SetModsBox(CnfModsPathBox, CnfModsOpenButton, CnfModsPath, onlyWhenInstalled: true);
         SetModsBox(ModsCommunityPathBox, ModsCommunityOpenButton, CnfCommunityModsPath, onlyWhenInstalled: true);
         SetModsBox(ModsLmbPathBox, ModsLmbOpenButton, LmbModsPath, onlyWhenInstalled: true);
+        SetModsBox(ModsWingVInPathBox, ModsWingVInOpenButton, WingVInService.ModsDir, onlyWhenInstalled: true);
         SetModsBox(ModsAmdPathBox, ModsAmdOpenButton, CnfAmdModsPath, onlyWhenInstalled: true);
         SetModsBox(ModsGimzzyPathBox, ModsGimzzyOpenButton, CnfGimzzyModsPath, onlyWhenInstalled: true);
     }
@@ -214,6 +215,16 @@ public partial class MainWindow
 
     private void ModsLmbClear_Click(object sender, RoutedEventArgs e) =>
         ClearModsFolder(LmbModsPath, BuiltInRunners.Lmb.Title, () => { _config.WorldSmithInstalled.Remove(RunnerIds.Lmb); _config.AchievementsInstalled.Remove(RunnerIds.Lmb); });
+
+    private void ModsWingVInOpen_Click(object sender, RoutedEventArgs e)
+    {
+        if (Directory.Exists(WingVInService.ModsDir)) OpenFolder(WingVInService.ModsDir);
+    }
+
+    private void ModsWingVInRefresh_Click(object sender, RoutedEventArgs e) => RefreshCnfModsBoxes();
+
+    private void ModsWingVInClear_Click(object sender, RoutedEventArgs e) =>
+        ClearModsFolder(WingVInService.ModsDir, BuiltInRunners.WingVIn.Title, null);
 
     private void ModsAmdOpen_Click(object sender, RoutedEventArgs e)
     {
@@ -270,7 +281,7 @@ public partial class MainWindow
     private bool DedicatedModsFolder(string folder, string? rdnaRoot = null)
     {
         var roots = new[] { VictoryHome(), VictoryBasedHome(), RunnerService.VodkaRootDirectory, CnfOriginalFolder,
-            CnfCommunityFolder, LmbService.Root, CnfAmdFolder, CnfGimzzyFolder, MiniXsService.Dir };
+            CnfCommunityFolder, LmbService.Root, WingVInService.Dir, CnfAmdFolder, CnfGimzzyFolder, MiniXsService.Dir };
         var installation = Paths.IsPortable && AtOrUnder(folder, Paths.DataHome) ? null : AppContext.BaseDirectory;
         var protectedPaths = new[] { _config.GameFolder, _config.GameExe, Paths.Root, installation, VodkaDataHome(), RedirectedVodkaRoot(RuntimeVodkaProfile()),
             _config.DarnerFolder, _config.ReVIctoryFolder, ReVIctoryLocalFolder, FoxHoundRoot,

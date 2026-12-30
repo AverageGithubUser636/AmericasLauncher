@@ -92,6 +92,7 @@ public partial class MainWindow
         if (SuspectPackage.IsInstalled(false)) TryAdd("Suspect Classic", SuspectPackage.DirFor(false), isDir: true);
         if (SuspectPackage.IsInstalled(true)) TryAdd("Suspect Native", SuspectPackage.DirFor(true), isDir: true);
         if (CoroqService.IsInstalled) TryAdd(BuiltInRunners.Coroq.Title, CoroqService.Dir, isDir: true);
+        if (WingVInService.IsInstalled) TryAdd(BuiltInRunners.WingVIn.Title, WingVInService.Dir, isDir: true);
 
         if (installed.Count == 0)
         {
