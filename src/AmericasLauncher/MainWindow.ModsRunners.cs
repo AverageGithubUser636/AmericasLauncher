@@ -41,6 +41,7 @@ public partial class MainWindow
         ("Discord Phone App", ModPickDiscordPhoneApp, DiscordPhoneStatusText),
         ("VI-Emotes", ModPickViEmotes, ViEmotesStatusText),
         ("Realistic Guns and Sounds", ModPickRealisticGuns, RealisticGunsStatusText),
+        ("CarSutra: Mod Shop", ModPickCarSutra, CarSutraStatusText),
         ("ViceHustling", ModPickViceHustling, ViceHustlingStatusText),
         ("VISE More Tiles", ModPickMoreAppSlots, MoreAppSlotsStatusText),
         ("Extended Shops", ModPickExtendedShops, ExtendedShopsStatusText),

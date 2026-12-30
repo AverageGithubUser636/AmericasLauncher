@@ -223,6 +223,9 @@ public sealed class AppConfig
     /// <summary>World Smith Trainer VI: runner ID -> installed release tag.</summary>
     public Dictionary<string, string> WorldSmithInstalled { get; set; } = new();
 
+    /// <summary>CarSutra: Mod Shop: runner ID -> installed release tag.</summary>
+    public Dictionary<string, string> CarSutraInstalled { get; set; } = new();
+
     /// <summary>MK Trainer VI: runner ID -> installed release tag.</summary>
     public Dictionary<string, string> MkTrainerInstalled { get; set; } = new();
     public Dictionary<string, string> SnowInstalled { get; set; } = new();
